@@ -1,0 +1,65 @@
+dialog.studyTour {
+  --tour-edge-x: max(12px, env(safe-area-inset-right));
+  --tour-edge-left: max(12px, env(safe-area-inset-left));
+  --tour-edge-top: max(12px, env(safe-area-inset-top));
+  --tour-edge-bottom: max(12px, env(safe-area-inset-bottom));
+  --tour-shade: #11111578;
+  --tour-ring: white;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: var(--tour-edge-top) var(--tour-edge-x) var(--tour-edge-bottom) var(--tour-edge-left);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  color: var(--app-text);
+}
+dialog.studyTour::backdrop {background: transparent;backdrop-filter: none}
+dialog.studyTour.tourNoTarget {background-color: var(--tour-shade)}
+.studyTour .tourRing {
+  position: absolute;
+  border: 2px solid var(--tour-ring);
+  border-radius: 12px;
+  box-shadow: 0 0 0 200vmax var(--tour-shade);
+  pointer-events: none;
+}
+.studyTour .tourCard {
+  position: absolute;
+  box-sizing: border-box;
+  width: min(340px, calc(100% - var(--tour-edge-left) - var(--tour-edge-x)));
+  max-height: calc(100% - var(--tour-edge-top) - var(--tour-edge-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px 12px;
+  border: 1px solid var(--app-line);
+  border-radius: 16px;
+  background: var(--app-panel);
+  box-shadow: 0 8px 32px #16161824;
+  text-align: left;
+}
+.studyTour .tourTop, .studyTour .tourControls {display:flex;align-items:center;gap:8px}
+.studyTour .tourTop {justify-content:space-between}
+.studyTour .tourCount {font-size:12px;font-weight:620;color:var(--app-muted)}
+.studyTour h2 {color:var(--app-text);font-size:21px;font-weight:700;letter-spacing:-.045em;line-height:1.35;margin:0}
+.studyTour h2:focus {outline:0}
+.studyTour .tourCopy {color:var(--app-text);font-size:14px;line-height:1.55;margin:7px 0 10px;word-break:keep-all}
+.studyTour button {display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;padding:0 5px;color:var(--app-muted);font-size:13px;font-weight:580;background:transparent;border:0;cursor:pointer}
+.studyTour button[hidden], .studyTour .tourRing[hidden] {display:none}
+.studyTour button:focus-visible {outline:2px solid var(--app-link);outline-offset:2px;border-radius:8px}
+.studyTour .tourTop button {margin-right:-5px}
+.studyTour [data-tour-action="previous"] {margin-left:-5px}
+.studyTour [data-tour-action="capture"] {color:var(--app-link)}
+.studyTour [data-tour-action="next"] {margin-left:auto;min-width:62px;padding:0 14px;color:var(--app-bg);background:var(--app-text);background-clip:padding-box;border:4px solid transparent;border-radius:12px}
+@media(prefers-color-scheme:dark){
+  dialog.studyTour{--tour-shade:#000a;--tour-ring:#dbd8de}
+}
+@media(forced-colors:active){
+  .studyTour .tourRing{border-color:Highlight}
+  .studyTour [data-tour-action="next"]{outline:1px solid ButtonText}
+}

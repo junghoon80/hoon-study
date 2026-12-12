@@ -1,0 +1,22 @@
+{
+  "name": "hoon-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "학생 학습 기록, 펜슬 수학 풀이와 학원 성적 상담 도구",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/model.test.mjs tests/pen-model.test.mjs tests/student/*.test.mjs tests/student-guide.test.mjs",
+    "test:browser": "npm run build && node --test --test-concurrency=1 tests/*browser.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/kor": "1.0.0",
+    "playwright": "1.66.0",
+    "tesseract.js": "7.0.0"
+  }
+}

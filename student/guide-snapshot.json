@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "refreshedAt": "2026-12-12T04:54:36.361Z",
+  "schools": {
+    "hana": {
+      "online": true,
+      "checkedAt": "2026-12-12T04:54:36.361Z",
+      "documents": [
+        {
+          "year": 2027,
+          "title": "[신입학] 2027학년도 하나고등학교 신입생 입학전형 요강",
+          "url": "https://www.hana.hs.kr/admission/noticeDetail.do?bbs_idx=59787",
+          "listedOn": "2026-12-12"
+        },
+        {
+          "year": 2026,
+          "title": "2026학년도 하나고등학교 신입생 입학전형 요강",
+          "url": "https://www.hana.hs.kr/board/bbsDetail.do?bbs_idx=59527&page=admission",
+          "listedOn": null
+        }
+      ]
+    },
+    "ggsh": {
+      "online": true,
+      "checkedAt": "2026-12-12T04:54:36.361Z",
+      "documents": [
+        {
+          "year": 2027,
+          "title": "경기과학고_2027 입학전형.pdf",
+          "url": "https://www.goesw.kr/dext5editordata/2026/04/20260402_151825822_26726.pdf",
+          "listedOn": "2026-12-12"
+        },
+        {
+          "year": 2026,
+          "title": "2026학년도 경기과학고등학교 입학전형 요항",
+          "url": "https://www.goesw.kr/images/web/gs-h/sub/%EA%B2%BD%EA%B8%B0%EA%B3%BC%ED%95%99%EA%B3%A0_2026%20%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95.pdf",
+          "listedOn": null
+        }
+      ]
+    },
+    "snu": {
+      "online": true,
+      "checkedAt": "2026-12-12T04:54:36.361Z",
+      "documents": [
+        {
+          "year": 2027,
+          "title": "2027학년도 대학 신입학생 수시모집 안내",
+          "url": "https://admission.snu.ac.kr/materials/guides/guides?bbsidx=170741&md=v",
+          "listedOn": "2026-12-12"
+        },
+        {
+          "year": 2026,
+          "title": "2026학년도 대학 신입학생 수시모집 안내",
+          "url": "https://admission.snu.ac.kr/materials/guides/guides?bbsidx=156547&md=v",
+          "listedOn": null
+        }
+      ]
+    },
+    "yonsei": {
+      "online": true,
+      "checkedAt": "2026-12-12T04:54:36.361Z",
+      "documents": [
+        {
+          "year": 2027,
+          "title": "[수시모집] 2027학년도 신입학 수시모집요강 및 서식 내려받기",
+          "url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/dataView.asp?BBS_NO=3505",
+          "listedOn": "2026-12-12"
+        },
+        {
+          "year": 2026,
+          "title": "2026학년도 신입생 수시모집 요강",
+          "url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/dataView.asp?BBS_NO=3366",
+          "listedOn": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153f35">
+  <meta name="description" content="학원 선생님을 위한 반별 시험 기록과 학생 상담표">
+  <title>Hoon 클래스룸</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 바로가기</a>
+  <div id="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brandmark" aria-hidden="true">H</span><div><strong>Hoon</strong><span>클래스룸</span></div></div>
+      <nav aria-label="주 메뉴" id="nav"></nav>
+      <div class="sidebar-foot"><a href="../" class="sibling">학생 학습 공간 ↗</a><span class="status"><span class="status-dot"></span> 브라우저 보관</span></div>
+    </aside>
+    <main id="content" tabindex="-1">
+      <header class="mast"><span>선생님 작업실 <span aria-hidden="true">/</span> <b id="crumb">반 현황</b></span><time id="today"></time></header>
+      <div id="workspace"><p>이 기기의 기록을 열고 있습니다.</p></div>
+      <noscript>이 도구를 사용하려면 브라우저에서 자바스크립트를 켜세요.</noscript>
+    </main>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="print-area"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
