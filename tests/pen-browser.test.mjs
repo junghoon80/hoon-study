@@ -68,7 +68,7 @@ test('사진과 펜 획을 분리 보관하고 후보를 고친 뒤만 평가하
   assert.ok(await page.locator('#hints').isHidden()); assert.ok(await page.locator('#check').isDisabled())
   await line.fill('2x−3=8'); await page.locator('#confirmed').check(); await page.locator('#check').click()
   await page.locator('#hint-list [data-status="different"]').waitFor()
-  assert.match(await page.locator('#hints').innerText(),/−3에도 2/)
+  assert.match(await page.locator('#hints').innerText(),/2 × \(−3\)/)
   await page.locator('[data-layer="revised"]').click(); assert.ok(await page.locator('#hints').isHidden())
   await ink(page,paths.slice(0,2)); await page.locator('#undo').click()
   await page.locator('#manual').click(); await line.fill('2x−6=8')

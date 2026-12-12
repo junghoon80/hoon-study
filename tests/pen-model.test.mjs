@@ -41,7 +41,8 @@ test('빈 획·잘못된 좌표·한 점을 처리하고 원본 좌표를 보존
 test('배분 누락 줄을 찾고 올바르게 고친 풀이와 항등 전개를 구분한다', () => {
   const wrong = checkSteps(['2(x−3)=8', '2x−3=8'])
   assert.equal(wrong[1].status, 'different')
-  assert.match(wrong[1].hint, /−3에도 2/)
+  assert.match(wrong[1].hint, /2 × \(−3\)/)
+  assert.match(checkSteps(['−2(x−3)=8', '−2x−3=8'])[1].hint, /−2 × \(−3\)/)
   assert.deepEqual(statuses(['2(x−3)=8', '2x−6=8', '2x=14', 'x=7']), ['start','equivalent','equivalent','equivalent'])
   assert.deepEqual(statuses(['(x+1)(x-1)', 'x²−1', 'x²+1']), ['start','equivalent','different'])
 })

@@ -118,12 +118,13 @@ function readLine(line) {
 function differenceHint(previous, current) {
   const compact = text => text.replace(/\s/g, '').replace(/[−–]/g, '-').replace(/[×*]/g, '').toLowerCase()
   const original = compact(previous)
-  const expansion = /(\d+(?:\.\d+)?)\(x([+-])(\d+(?:\.\d+)?)\)/
+  const expansion = /(-?\d+(?:\.\d+)?)\(x([+-])(\d+(?:\.\d+)?)\)/
   const match = original.match(expansion)
   // A specific hint requires evidence that this factor was applied to x alone.
   if (match && original.replace(expansion, '$1x$2$3') === compact(current)) {
     const sign = match[2] === '+' ? '+' : '−'
-    return `괄호 안의 ${sign}${match[3]}에도 ${match[1]}을 곱하면 어떻게 될까요?`
+    const factor = match[1].replace('-', '−')
+    return `괄호 안의 ${sign}${match[3]}에도 같은 수를 곱해 보세요. ${factor} × (${sign}${match[3]})은 얼마인가요?`
   }
   return '이 줄에서 식의 뜻이 달라졌어요. 옮긴 항의 부호, 나눈 수와 계산 순서를 다시 확인해 보세요.'
 }
