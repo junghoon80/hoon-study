@@ -80,6 +80,11 @@ async function seed(page, size=0) {
     const {deviceAction}=await import('./device.mjs')
     const {studyExample}=await import('./study-example.mjs')
     const data=studyExample()
+    // Include both earlier completed work and a pending assignment for today.
+    const math=data.lessons.find(item=>item.id==='example-lesson-math-2')
+    const date=data.mistakes.find(item=>item.id==='example-mistake-math').date
+    data.lessons.push({...math,id:'lesson-today',date,homework:'오늘 수업 문제 3개',done:false})
+    math.done=true
     if(count) data.mistakes=Array.from({length:count},(_,index)=>({
       ...data.mistakes[1], id:'case-'+index, text:'합성함수 연습 '+index, done:index%2===0
     }))
@@ -152,7 +157,8 @@ test('두 탭에서 수정 알림을 반영하고 열린 입력창과 주차별 
   const other=await page.context().newPage()
   await other.goto(base)
   await other.locator('.journalHeadline').waitFor()
-  await page.locator('.taskCheck').click()
+  assert.equal(await page.locator('.taskCheck').getAttribute('data-id'),'lesson-today')
+  await page.locator('.taskCheck').tap()
   await other.locator('.taskCheck[aria-pressed=true]').waitFor({timeout:4000})
   await other.locator('.journalTask .journalNoteRow').click()
   const field=other.locator('#form [name=homework]')

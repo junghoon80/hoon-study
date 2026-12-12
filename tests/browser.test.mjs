@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import { once } from 'node:events'
 import { chromium } from 'playwright'
 
-const appRoot = new URL(process.env.HOON_PREVIEW_NAME==='classroom' ? '../dist-classroom/classroom/' : '../dist/classroom/', import.meta.url)
+const appRoot = new URL('../dist/classroom/', import.meta.url)
 const basePath = '/hoon-study/classroom/'
 const mimeTypes = {
   html: 'text/html; charset=utf-8', css: 'text/css', mjs: 'text/javascript',

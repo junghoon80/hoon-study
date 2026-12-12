@@ -8,7 +8,7 @@ import { chromium, webkit, devices } from 'playwright'
 const apple = process.env.HOON_TEST_WEBKIT === '1'
 
 const base = '/hoon-study/pen/'
-const root = new URL(process.env.HOON_PREVIEW_NAME === 'pen' ? '../dist-pen/pen/' : '../dist/pen/', import.meta.url)
+const root = new URL('../dist/pen/', import.meta.url)
 let server, address, browser
 before(async () => {
   server = createServer(async (req, res) => {
