@@ -2,7 +2,7 @@ import {deviceAction} from './device.mjs'
 import {blank,subjects,reasons,types,check,compare,line,fmt,sequence,id,today,plus,validate,mergeChanges,parseScores,reportDetails,ocrLines,lessonSuggestions} from './core.mjs'
 import {feedTrend,overviewTrend,chart,demo,diff,esc as h,icon as ic,logo,styleFor} from './ui.mjs'
 import {readCalendar,lesson,exportCalendar,planSchedule} from './calendar.mjs'
-import {sanitizeProfile} from './curriculum.mjs'
+import {sanitizeProfile,recommend} from './curriculum.mjs'
 import {newDraft,changeDraft,setupScreen,planScreen,guidePanel,weekGuideAction} from './planner.mjs'
 import {schools} from './admissions.mjs'
 import {studyHome,studyWelcome} from './study-home.mjs'
@@ -21,9 +21,10 @@ if(feedView)document.body.classList.add('feedView')
 if(studyView)document.body.classList.add('studyView')
 if(focusView)document.body.classList.add('focusView')
 const practice=exampleMode?{data:studyExample(),rev:0}:null
-let welcomeExample
+const reviewPageSize=24
+let reviewQuery='', reviewScope='all', reviewLimit=reviewPageSize
 let expandedExam='',expandedSubject=''
-let db=blank(), rev=-1, page='home', examID='', subject='수학', sample=false, saving=false, toastTimer, currentForm=0, lastAction, dialogOrigin, activeTrigger, changed=false, pollLocked=false
+let db=blank(), rev=-1, page='home', examID='', subject='수학', sample=false, saving=false, toastTimer, currentForm=0, lastAction, dialogOrigin, activeTrigger, changed=false
 let undoReceipt=null,unconfirmedRestore=null
 let planDraft=null,planBase='',planStep=1,guideKey='',guideState=null,guideTicket=0
 function prefersPersonalRecords(){
@@ -143,6 +144,7 @@ function close(force=false){
   if(!force&&(saving||(changed&&!confirm('저장하지 않고 닫을까요?'))))return
   ++currentForm;changed=false;lastAction=null;dlg.close();dlg.innerHTML=''
   restoreFocus(dialogOrigin);dialogOrigin=null
+  if(syncPending)queueMicrotask(syncRecords)
 }
 dlg.addEventListener('cancel',e=>{e.preventDefault();close()})
 function clearFormError(){
@@ -179,6 +181,7 @@ dlg.addEventListener('submit',async e=>{
 window.addEventListener('beforeunload',e=>{if(changed||saving){e.preventDefault();e.returnValue=''}})
 function activate(name){
   page=name;render({main:true});window.scrollTo(0,0)
+  if(syncPending)queueMicrotask(syncRecords)
 }
 function applyRecords(state){
   db=validate(state.data);rev=state.rev
@@ -224,8 +227,9 @@ async function save(change,msg,after,{replace=false}={}){
       }
     }
     rev=result.rev;db=data;sample=false;undoReceipt=null;unconfirmedRestore=null;rememberRecordMode(true)
-    close(true);if(after)after();render(previousPage===page?origin:{main:true});toast(exampleMode?'예시 기록에 반영했어요.':msg||'저장했어요.')
-  }finally{saving=false}
+    if(!exampleMode)notifyTabs()
+    close(true);if(after)after();render(previousPage===page?origin:{main:true});toast((exampleMode?'예시 · ':'')+(msg||'저장했어요.'))
+  }finally{saving=false;if(syncPending)queueMicrotask(syncRecords)}
 }
 function upsert(d,k,x){
   const i=d[k].findIndex(v=>v.id===x.id)
@@ -483,6 +487,7 @@ function feedHome(){
   return '<div class="feedGrid"><div class="feedColumn"><h1 class="sr">내 학습 피드</h1>'+examPost(data,exam)+
     (feedTab==='subjects'?'':activity+(goal?feedGoalPost(data,goal):''))+'</div>'+(context?'<aside class="feedContext" aria-label="관련 학습 기록">'+context+'</aside>':'')+'</div>'
 }
+let expandedWeeks
 function plannerPage(){
   if(!db.profile||planDraft){
     if(!planDraft){planDraft=newDraft(null);planBase=JSON.stringify(null)}
@@ -496,7 +501,9 @@ function plannerPage(){
       queueMicrotask(()=>refreshGuide(key))
     }
   }
-  return planScreen(db.profile,db,guideState)
+  const screen=planScreen(db.profile,db,guideState,expandedWeeks)
+  expandedWeeks=undefined
+  return screen
 }
 function studentSpace(){
   const welcome=page==='home'&&empty(db)
@@ -505,15 +512,15 @@ function studentSpace(){
   const activePage=page==='goals'?'plan':page
   const nav=Object.entries(menu).map(([key,icon])=>btn('page',ic(icon,21,1.65)+'<span>'+labels[key]+'</span>',
     'feedNavLink',key,labels[key],key===activePage?{current:page==='goals'?'location':'page'}:{})).join('')
-  const mode=exampleMode?btn('exampleExit','<span class="studioExampleLabel">예시 학생</span><span>내 공간</span>'+ic('right',12),'studioSwitch','','예시 종료 · 내 공간으로'):''
+  const mode=exampleMode?btn('exampleExit','<span class="studioExampleLabel">예시 학생</span><span class="studioSwitchText">내 공간</span><span class="studioShort">예시 종료</span>'+ic('right',12),'studioSwitch','','예시 종료 · 내 공간으로'):''
   const help=welcome?'':btn('tourStart',ic('help',18,1.6),'feedIconBtn','','사용법 보기')
   const capture=btn('feedCapture',ic('camera',18,1.7)+'<span>기록</span>','studioCapture','','사진으로 기록 추가')
-  const notebook='<a class="studioPen" href="./pen/">'+ic('pen',17,1.8)+'<span>펜슬 노트</span></a>'
+  const notebook='<a class="studioPen" aria-label="펜슬 노트" href="./pen/">'+ic('pen',17,1.8)+'<span>펜슬 노트</span></a>'
   const header='<header class="feedHead"><div class="feedHeadInner">'+btn('page',feedWordmark(),'feedBrand','home','Hoon 홈')+
     '<div class="feedHeadTools">'+notebook+mode+help+capture+btn('settings',ic('gear',17,1.65),'feedIconBtn','','설정')+'</div></div></header>'
   let content
-  if(welcome)content=studyWelcome(welcomeExample??=studyExample())
-  else if(page==='home')content=studyHome(db,{example:exampleMode})
+  if(welcome)content=studyWelcome()
+  else if(page==='home')content=studyHome(db)
   else if(page==='plan')content=plannerPage()+(db.profile&&!planDraft?btn('page',ic('target',16)+'시험 목표 보기','studioGoalsLink','goals'):'')
   else content=({grades,academy,mistakes,goals})[page]()
   if(page==='home') content+='<div class="classroomEntry"><a href="./classroom/">선생님용 학원 상담 도구 '+ic('arrow',13)+'</a></div>'
@@ -546,6 +553,12 @@ function redrawPlanForm(focusName){
   else $('#main-content')?.focus({preventScroll:true})
 }
 app.addEventListener('input',e=>{
+  if(e.target.id==='reviewSearch'){
+    reviewQuery=e.target.value
+    reviewLimit=reviewPageSize
+    $('#reviewList').innerHTML=reviewList()
+    return
+  }
   if(!planDraft||!e.target.closest('#planForm')||e.target.tagName!=='INPUT')return
   changeDraft(planDraft,e.target.name,e.target.value)
 })
@@ -565,7 +578,9 @@ app.addEventListener('submit',async e=>{
     if(planBase!==JSON.stringify(db.profile??null))throw Object.assign(Error('다른 탭에서 학습 목표를 변경했어요.'),{conflict:true})
     const profile=sanitizeProfile(planDraft)
     button.disabled=true
-    await save(d=>{d.profile=profile},'학습 계획을 저장했어요.',()=>{planDraft=null;planStep=1;guideKey='';page='plan'})
+    const resetProgress=db.completedWeeks?.length&&JSON.stringify(profile)!==planBase
+    if(resetProgress&&!confirm('목표를 바꾸면 주차별 완료 표시와 이전 활동 내용이 초기화돼요. 새 계획을 만들까요?'))return
+    await save(d=>{d.profile=profile;if(resetProgress)delete d.completedWeeks},'학습 계획을 저장했어요.',()=>{planDraft=null;planStep=1;guideKey='';page='plan'})
     $('#main-content')?.focus({preventScroll:true});window.scrollTo(0,0)
   }catch(err){
     const error=$('#planError')
@@ -579,7 +594,7 @@ function studentFeed(){
   const menu=pages
   const nav=Object.entries(menu).map(([key,[,icon]])=>btn('page',ic(icon,21,1.6)+'<span>'+feedLabels[key]+'</span>','feedNavLink',key,feedLabels[key],key===page?{current:'page'}:{})).join('')
   const sampleLink=sample?btn('start','예시 피드 <span>· 내 기록 시작</span>','feedSample','','내 기록 시작'):''
-  const notebook='<a class="studioPen" href="./pen/">'+ic('pen',17,1.8)+'<span>펜슬 노트</span></a>'
+  const notebook='<a class="studioPen" aria-label="펜슬 노트" href="./pen/">'+ic('pen',17,1.8)+'<span>펜슬 노트</span></a>'
   const header='<header class="feedHead"><div class="feedHeadInner">'+btn('page',feedWordmark(),'feedBrand','home','Hoon 홈')+'<div class="feedHeadTools">'+notebook+sampleLink+
     btn('feedCapture','<span class="composeIcon">'+ic('plus',13,2)+'</span>','feedIconBtn','','기록 추가')+btn('settings',ic('gear',18,1.65),'feedIconBtn','','내 기록 설정')+'</div></div></header>'
   const content=page==='plan'?plannerPage():page==='home'?feedHome():({grades,academy,mistakes,goals})[page]()
@@ -659,6 +674,7 @@ function showLessonSuggestions(text){
   refreshLessonHistory()
   if(bookConflict)return '교재 이름이 달라요. 사진을 확인하고 적용할 항목만 눌러 주세요.'
   if(pageConflict)return '현재 쪽수와 전체 쪽수를 확인해 주세요. 사진에서 읽은 값을 눌러 선택할 수 있어요.'
+  if(suggestions.homework.length>1)return '숙제 범위를 사진과 대조하고 맞는 후보를 선택해 주세요.'
   if(filled.length)return filled.join('·')+' 입력 완료. 사진과 확인해 주세요.'
   return buttons.length?'사진에서 읽은 항목을 눌러 적용하세요.':'사진과 입력한 내용을 확인해 주세요.'
 }
@@ -707,7 +723,7 @@ async function loadPhoto(file,{retryImage=null,example=false}={}){
       $('#answer').innerHTML='';unsolved.hidden=false;$('#problemExcerpt').replaceChildren()
       delete form.dataset.excerpt
     }
-    if(raw&&!retryImage&&raw.value===initialText)raw.value=''
+    if(raw&&!retryImage&&raw.value===initialText&&raw.dataset.recognized===raw.value)raw.value=''
     if(photoMode==='report')showParsed()
     if(photoMode==='lesson'&&!retryImage){
       $('#ocrChoices').innerHTML=''
@@ -753,14 +769,14 @@ async function loadPhoto(file,{retryImage=null,example=false}={}){
           const use=btn('applyRecognition','인식 결과로 바꾸기','chip link')
           progress.insertAdjacentHTML('beforeend',' '+use)
           progress.querySelector('button').onclick=()=>{
-            raw.value=lines.slice(0,raw.maxLength)
+            raw.dataset.recognized=raw.value=lines.slice(0,raw.maxLength)
             raw.dispatchEvent(new Event('input',{bubbles:true}))
             progress.textContent='인식 결과를 적용했어요. 원본과 확인해 주세요.'
           }
         }
         return
       }
-      raw.value=lines.slice(0,raw.maxLength)
+      raw.dataset.recognized=raw.value=lines.slice(0,raw.maxLength)
       raw.dispatchEvent(new Event('input',{bubbles:true}))
     }
     progress.textContent='인식한 글자가 원본과 맞는지 확인해 주세요.'
@@ -1087,8 +1103,8 @@ function academy(){
   }
   const recentProgress=[...courseHistory.values()].map(latestProgress)
   return subhead('학원 수업',primary('newLesson','수업 추가'))+
-    `<div class="row toolstrip">${btn('calendar',ic('cal',18)+'일정 가져오기','mutedBtn')}${btn('exportICS',ic('upload',18)+'일정 내보내기','mutedBtn')}<span class="disabled" aria-disabled="true">${ic('mic',16)}수업 녹음 · 미사용</span></div>`+
-    (!db.lessons.length?blankBox('수업이 어디까지 나갔나요?','매주 반복을 선택하면 수업 후 진도만 체크하면 돼요. 수업 녹음은 꺼져 있어요.',primary('newLesson','첫 수업 등록','book')):
+    `<div class="row toolstrip">${btn('calendar',ic('cal',18)+'일정 가져오기','mutedBtn')}${btn('exportICS',ic('upload',18)+'일정 내보내기','mutedBtn')}</div>`+
+    (!db.lessons.length?blankBox('수업이 어디까지 나갔나요?','매주 반복을 선택하면 수업 후 진도만 체크하면 돼요.',primary('newLesson','첫 수업 등록','book')):
     `<div class="row tags">${groups.map(g=>btn('classFilter',h(g),'chip '+(classFilter===g?'picked':''),g,'',{pressed:classFilter===g})).join('')}</div>
     ${recentProgress.length?`<div class="overviewGrid">${recentProgress.map(l=>btn('editLesson',`<small>${h(l.name)} · 최근 진도</small><h3>${h(l.topic||l.book||l.subject)}</h3><p>${h(l.state)}${l.page?' · '+l.page+'쪽':''}${l.total?(l.page?' / ':' · 전체 ')+l.total+'쪽':''}</p>`,'card brief',l.id)).join('')}</div>`:''}
     <div class="row subtabs">${['진도','예정','복습'].map(t=>btn('lessonMode',(t==='복습'?'복습·숙제 '+review.length:t==='예정'?'예정 '+upcoming.length:t),'tab '+(lessonMode===t?'on':''),t,'',{pressed:lessonMode===t})).join('')}</div>
@@ -1199,15 +1215,42 @@ async function showPenProblems() {
     list.textContent = '저장한 펜 문제 목록을 불러오지 못했어요.'
   }
 }
+function resetReview(){
+  reviewQuery='';reviewScope='all';reviewLimit=reviewPageSize
+}
+function reviewList(){
+  const words=reviewQuery.trim().normalize().toLowerCase().split(/\s+/)
+  const matches=newest(db.mistakes.filter(m=>{
+    if(reviewScope!=='all'&&m.done!==(reviewScope==='done'))return false
+    if(!words[0])return true
+    const text=[m.subject,m.text,m.date,titleDate(m.date),m.source].join(' ').normalize().toLowerCase()
+    return words.every(word=>text.includes(word))
+  }))
+  const visible=matches.slice(0,reviewLimit)
+  const status='<p role="status" class="reviewCount">'+matches.length+'문제 중 '+visible.length+'문제 표시</p>'
+  if(!matches.length)return status+blankBox('해당하는 문제가 없어요','다른 단어나 과목을 검색해 보세요.',btn('clearReview','검색과 필터 초기화','mutedBtn'))
+  const cards=visible.map(m=>btn('problem',`${m.photo?`<img src="${m.photo}" alt="오답 사진" loading="lazy">`:''}
+    <small>${h(m.subject)} · ${titleDate(m.date)} · ${m.done?'복습 완료':'다시 풀기'}</small>
+    <h3>${h(m.text.slice(0,85)||'사진 문제')}</h3><p>${h(m.source||'풀이 전')}</p>`,'card brief mistake',m.id)).join('')
+  const more=matches.length-visible.length
+  return status+'<div class="overviewGrid">'+cards+'</div>'+(more?btn('moreReview',Math.min(more,reviewPageSize)+'문제 더 보기','mutedBtn reviewMore'):'')
+}
+function reviewBrowser(){
+  const scopes=[['all','전체'],['todo','다시 풀기'],['done','복습 완료']]
+  const done=db.mistakes.filter(m=>m.done).length
+  const counts={all:db.mistakes.length,todo:db.mistakes.length-done,done}
+  return '<div class="reviewTools"><input type="search" id="reviewSearch" aria-label="오답 검색" placeholder="과목, 문제, 날짜 검색" maxlength="160" value="'+h(reviewQuery)+'">'+
+    '<div role="group" aria-label="복습 상태">'+scopes.map(([key,name])=>btn('reviewScope',name+' '+counts[key],'reviewFilter',key,'',{pressed:key===reviewScope})).join('')+
+    '</div></div><div id="reviewList">'+reviewList()+'</div>'
+}
 function mistakes(){
-  const list=newest(db.mistakes)
   let pens=''
   if (!exampleMode && !sample) {
     pens='<section class="savedPens"><h3>펜슬로 푼 문제</h3><div id="student-pen-list"></div><a href="./pen/">펜슬 노트 열기</a></section>'
     queueMicrotask(showPenProblems)
   }
   return subhead('오답 노트',primary('newProblem','문제 촬영','camera'))+
-    (list.length?`<div class="overviewGrid">${list.map(m=>btn('problem',`${m.photo?`<img src="${m.photo}" alt="오답 사진" loading="lazy">`:''}<small>${h(m.subject)} · ${titleDate(m.date)} · ${m.done?'복습 완료':'다시 풀기'}</small><h3>${h(m.text.slice(0,85)||'사진 문제')}</h3><p>${h(m.source||'풀이 전')}</p>`,'card brief mistake',m.id)).join('')}</div>`:
+    (db.mistakes.length?reviewBrowser():
     blankBox('막힌 문제를 찍어 보세요','문제 한 개를 크게 찍고 읽힌 수식을 확인하면 풀이를 볼 수 있어요.',primary('newProblem','사진 또는 문제 입력','camera')))+
     hint('확인한 식으로 규칙 기반 풀이를 제공해요. 인식한 숫자와 부호를 먼저 대조해 주세요.')+pens
 }
@@ -1254,7 +1297,7 @@ function keepProblem(withAnswer){
   const original=find('mistakes',key,db),answer=withAnswer?$('pre',ans).textContent:''
   const done=Boolean(original?.done&&original.text===text&&original.photo===photoData&&original.answer===answer)
   const m={id:key,date:original?.date||today(),subject,text,photo,answer,source:withAnswer?ans.dataset.source:'',done}
-  return save(d=>upsert(d,'mistakes',m),'오답 노트에 저장했어요.',()=>page='mistakes')
+  return save(d=>upsert(d,'mistakes',m),'오답 노트에 저장했어요.',()=>{resetReview();page='mistakes'})
 }
 function openProblem(key){
   const m=find('mistakes',key)
@@ -1284,6 +1327,7 @@ function restoreSummary(before,after,document){
   if(before.profile||after.profile){
     const target=data=>data.profile?data.profile.grade+' · '+data.profile.level+' · '+(data.profile.schoolName||'목표 미정'):'없음'
     lines.push('학습 프로필 '+target(before)+' → '+target(after))
+    lines.push('완료 주차 '+(before.completedWeeks?.length||0)+' → '+(after.completedWeeks?.length||0)+'주')
   }
   const exported=typeof document.exportedAt==='string'&&Number.isFinite(stamp.getTime())?'\n파일 생성 '+stamp.toLocaleString('ko-KR'):''
   const cacheNotice=document.snapshotSource==='last-loaded'?'\n저장소 접근이 중단됐을 때 마지막으로 본 화면에서 만든 파일이에요.':''
@@ -1332,7 +1376,7 @@ function undoRestore(){
   const receipt=undoReceipt
   check(receipt&&receipt.rev===rev,'새 변경이 있어요. 최신 기록을 확인해 주세요.')
   if(!confirm('직전 복원을 되돌리고 그 전의 성적·학원·목표·오답 기록을 다시 열까요?'))return
-  return save(d=>{delete d.profile;Object.assign(d,receipt.data)},'복원 전 기록으로 돌아왔어요.',()=>{page='home';examID='';planDraft=null;guideKey=''}, {replace:'undo'})
+  return save(d=>{delete d.profile;delete d.completedWeeks;Object.assign(d,receipt.data)},'복원 전 기록으로 돌아왔어요.',()=>{page='home';examID='';planDraft=null;guideKey='';resetReview()}, {replace:'undo'})
 }
 
 
@@ -1369,8 +1413,8 @@ function settings(){
       check(Object.keys(recordNames).every(key=>Array.isArray(parsed.data?.[key])),'백업 파일의 성적·학원·목표·오답 목록을 확인해 주세요.')
       const restored=validate(parsed.data),previous=db
       if(!confirm(restoreSummary(previous,restored,parsed)))return
-      await save(d=>{delete d.profile;Object.assign(d,restored)},'복원했어요. 설정에서 직전 복원을 되돌릴 수 있어요.',()=>{
-        undoReceipt={data:previous,rev};page='home';examID='';planDraft=null;guideKey=''
+      await save(d=>{delete d.profile;delete d.completedWeeks;Object.assign(d,restored)},'복원했어요. 설정에서 직전 복원을 되돌릴 수 있어요.',()=>{
+        undoReceipt={data:previous,rev};page='home';examID='';planDraft=null;guideKey='';resetReview()
       }, {replace:true})
     }catch(err){
       if(active())fail(err instanceof SyntaxError||err instanceof TypeError?Error('백업 파일을 읽을 수 없어요. Hoon에서 내보낸 JSON 파일인지 확인해 주세요.'):err)
@@ -1387,6 +1431,26 @@ function chooseExam(type){
 const actions={
   samplePhoto:()=>loadPhoto(null,{example:true}),
   startSetup:()=>activate('plan'),
+  quickAnswer:(key,choice)=>{
+    for(const button of $$('.quickChoices button'))button.setAttribute('aria-pressed',String(button===choice))
+    const hint=$('#answerHint')
+    hint.classList.toggle('correct',key==='9')
+    hint.innerHTML=ic(key==='9'?'check':'help',18)+'<span>'+(key==='9'?
+      '정답이에요! f(−2) = −3, g(−3) = (−3)² = 9':
+      key==='−9'?'음수 전체를 제곱하면 양수가 돼요. 다시 골라 보세요.':'먼저 f(−2) = 2 × (−2) + 1을 구해 보세요.')+'</span>'
+  },
+  reviewScope:key=>{
+    reviewScope=key;reviewLimit=reviewPageSize
+    for(const button of $$('.reviewFilter'))button.setAttribute('aria-pressed',String(button.dataset.id===key))
+    $('#reviewList').innerHTML=reviewList()
+  },
+  moreReview:()=>{
+    const index=reviewLimit
+    reviewLimit+=reviewPageSize
+    $('#reviewList').innerHTML=reviewList()
+    $$('#reviewList .mistake')[index]?.focus()
+  },
+  clearReview:()=>{resetReview();render();$('#reviewSearch')?.focus()},
   exampleStart:()=>location.assign('./?example=1'),
   exampleExit:()=>location.assign('./'),
   studyGoals:()=>{close(true);activate('goals')},
@@ -1395,9 +1459,19 @@ const actions={
     if(!exampleMode&&empty(db)){location.assign('./?example=1&tour=1');return}
     tour.start()
   },
+  toggleWeek:async key=>{
+    const week=Number(key)
+    const completed=db.completedWeeks||[]
+    const undo=completed.some(item=>item.week===week)
+    const selected=$$('.planWeek[open]').map(el=>Number(el.dataset.week))
+    const item=recommend(db.profile,db).weeks.find(item=>item.week===week)
+    await save(d=>{
+      d.completedWeeks=undo?completed.filter(saved=>saved.week!==week):[...completed,{...item,date:today()}]
+    },week+'주차 '+(undo?'완료를 취소했어요.':'활동을 완료했어요.'),()=>{expandedWeeks=selected})
+  },
   planEdit:()=>{planDraft=newDraft(db.profile);planBase=JSON.stringify(db.profile??null);planStep=1;redrawPlanForm()},
   planReload:async()=>{await refresh();actions.planEdit()},
-  planCancel:()=>{planDraft=null;planStep=1;render({main:true})},
+  planCancel:()=>{planDraft=null;planStep=1;render({main:true});if(syncPending)syncRecords()},
   planBack:()=>{planStep=1;redrawPlanForm()},
   planRefresh:()=>refreshGuide(),
   feedTab:key=>{feedTab=key;if(key==='subjects')feedSubject='';render()},
@@ -1467,7 +1541,7 @@ const actions={
     const state=b.textContent===find('lessons',k,db).state?'예정':b.textContent
     return save(d=>find('lessons',k,d).state=state,'수업 상태를 변경했어요.',()=>{lessonMode=state==='예정'&&find('lessons',k,db).date>=today()?'예정':'진도'})
   },
-  homework:k=>save(d=>{const l=find('lessons',k,d);l.done=!l.done},'숙제 상태를 변경했어요.'),
+  homework:k=>save(d=>{const l=find('lessons',k,d);l.done=!l.done},find('lessons',k).done?'숙제를 다시 할 일로 옮겼어요.':'숙제를 완료했어요.'),
   lessonTest:k=>{const l=find('lessons',k,db);examForm({title:(l.topic||l.name).slice(0,70)+' 테스트',type:'학원 시험',date:l.date,rows:[{subject:l.subject}]})},
   topic:k=>applyLessonValue('topic',k),
   applyPage:k=>applyLessonValue('page',k),applyTotal:k=>applyLessonValue('total',k),
@@ -1488,7 +1562,7 @@ const actions={
   },
   newProblem:()=>problemForm(),keepProblem:()=>keepProblem(false),saveProblem:()=>keepProblem(true),
   problem:openProblem,retryProblem:k=>problemForm(find('mistakes',k,db)),
-  doneProblem:k=>save(d=>{const m=find('mistakes',k,d);m.done=!m.done},'복습 상태를 변경했어요.'),
+  doneProblem:k=>save(d=>{const m=find('mistakes',k,d);m.done=!m.done},find('mistakes',k).done?'다시 풀 문제에 추가했어요.':'복습을 완료했어요.'),
   delProblem:k=>remove('mistakes',k,'사진과 풀이를 포함한 오답을'),
   backup:exportBackup,undoRestore,checkRestore,
   loadLatest:async()=>{
@@ -1537,6 +1611,52 @@ dlg.addEventListener('input',e=>{
  if(e.target.name==='raw'&&$('#matches'))showParsed()
  if(e.target.name==='raw'&&$('#answer')){$('#answer').innerHTML='';$('[data-act=keepProblem]').hidden=false}})
 small.addEventListener('change',()=>{if(rev>=0)render()})
+// Publish a revision only. Fetch the latest records from this browser after edits finish.
+let channel,syncing=false,syncPending=false
+const changeKey='hoon-study-revision'
+function notifyTabs(){
+  try{
+    if(channel)channel.postMessage(rev)
+    else localStorage.setItem(changeKey,String(rev))
+  }catch{/* Visibility and focus also trigger a revision check. */}
+}
+function watchRecords(){
+  try{channel=new BroadcastChannel(changeKey);channel.onmessage=syncRecords}
+  catch{window.addEventListener('storage',event=>{if(event.key===changeKey)syncRecords()})}
+  window.addEventListener('focus',syncRecords)
+  window.addEventListener('pageshow',syncRecords)
+  document.addEventListener('visibilitychange',syncRecords)
+}
+const busy=()=>document.hidden||saving||dlg.open||page==='plan'&&planDraft
+async function syncRecords(){
+  syncPending=true
+  if(syncing||busy())return
+  syncing=true
+  try{
+    while(syncPending&&!busy()){
+      syncPending=false
+      const before=rev
+      const result=await api('rev')
+      delete app.dataset.offline
+      if(result.rev===rev)continue
+      if(busy()){syncPending=true;break}
+      const state=await api('state')
+      if(busy()||before!==rev){syncPending=true;continue}
+      const recent=sample||!examID||examID===newest(db.exams)[0]?.id
+      const showingExample=previewSample&&sample&&page==='home'
+      applyRecords(state);sample=showingExample
+      if(recent&&!showingExample)examID=''
+      const search=document.activeElement?.id==='reviewSearch'?$('#reviewSearch').selectionStart:null
+      render()
+      if(search!=null&&$('#reviewSearch')){
+        $('#reviewSearch').focus({preventScroll:true})
+        $('#reviewSearch').setSelectionRange(search,search)
+      }
+      if(!showingExample)toast('다른 탭에서 바꾼 내용을 불러왔어요.')
+    }
+  }catch{if(!dlg.open)app.dataset.offline='yes'}
+  finally{syncing=false}
+}
 async function start(retrying=false){
   try{
     await refresh();sample=!studyView&&(previewSample||(empty(db)&&!prefersPersonalRecords()))
@@ -1549,25 +1669,7 @@ async function start(retrying=false){
       }
       return
     }
-    setInterval(async()=>{
-      if(document.hidden||saving||pollLocked)return
-      pollLocked=true
-      try{
-        const result=await api('rev')
-        delete app.dataset.offline
-        if(result.rev!==rev&&!saving&&!dlg.open&&!(page==='plan'&&planDraft)){
-          const recent=sample||!examID||examID===newest(db.exams)[0]?.id
-          const before=rev, state=await api('state')
-          if(dlg.open||saving||before!==rev)return
-          const showingExample=previewSample&&sample&&page==='home'
-          applyRecords(state);sample=showingExample
-          if(recent&&!showingExample)examID=''
-          render()
-          if(!showingExample)toast('다른 탭에서 바꾼 내용을 불러왔어요.')
-        }
-      }catch{if(!dlg.open)app.dataset.offline='yes'}
-      finally{pollLocked=false}
-    },3500)
+    watchRecords()
   }catch(e){
     const retry=primary('retryOpen','다시 시도','right')
     app.innerHTML='<main id="main-content" class="frame" tabindex="-1" aria-label="연결 안내">'+

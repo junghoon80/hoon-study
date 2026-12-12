@@ -77,6 +77,18 @@ export function validate(d){
   })
   const data={exams,goals,lessons,mistakes}
   if(d.profile!=null)data.profile=sanitizeProfile(d.profile)
+  if(d.completedWeeks!=null){
+    check(data.profile&&Array.isArray(d.completedWeeks)&&d.completedWeeks.length<=4,'주차별 학습 기록을 확인해 주세요.')
+    const used=new Set()
+    data.completedWeeks=d.completedWeeks.map(item=>{
+      const week=item?.week
+      check(Number.isInteger(week)&&week>=1&&week<=4&&!used.has(week),'주차가 중복되거나 범위를 벗어났어요.')
+      used.add(week)
+      return {week,date:date(item.date),title:str(item.title,160),activity:str(item.activity,1500),
+        frequency:str(item.frequency,200),check:str(item.check,600)}
+    }).sort((a,b)=>a.week-b.week)
+    if(!data.completedWeeks.length)delete data.completedWeeks
+  }
   return data
 }
 
@@ -94,6 +106,22 @@ export function mergeChanges(base,mine,latest){
     conflict('다른 기기에서도 학습 목표를 바꿨어요. 최신 목표를 확인해 주세요.')
   const profile=same(mine.profile,base.profile)?latest.profile:mine.profile
   if(profile)data.profile=profile
+  const sharedNewProfile=same(mine.profile,latest.profile)&&!same(base.profile,mine.profile)
+  if(!sharedNewProfile&&(
+    !same(mine.completedWeeks,base.completedWeeks)&&!same(base.profile,latest.profile)||
+    !same(latest.completedWeeks,base.completedWeeks)&&!same(base.profile,mine.profile))){
+    conflict('다른 탭에서 계획이나 완료 기록을 변경했어요. 최신 계획을 확인해 주세요.')
+  }
+  const completed=[]
+  for(let week=1;week<=4;week++){
+    const entry=data=>data.completedWeeks?.find(item=>item.week===week)
+    const before=sharedNewProfile?undefined:entry(base),local=entry(mine),remote=entry(latest)
+    if(!same(before,local)&&!same(before,remote)&&!same(local,remote))
+      conflict('같은 주차의 완료 기록이 바뀌었어요. 최신 계획을 확인해 주세요.')
+    const result=same(before,local)?remote:local
+    if(result)completed.push(result)
+  }
+  if(completed.length)data.completedWeeks=completed
   for(const k of ['exams','lessons','mistakes','goals']){
     const before=index(base[k]),requested=index(mine[k]),actual=index(latest[k]),out=new Map(actual)
     const remoteChanged=latest[k].filter(row=>!same(row,before.get(row.id)))
@@ -162,6 +190,9 @@ export function lessonSuggestions(text){
     if(field&&!content){pending=field;continue}
     field=field||pending;pending=''
     if(field==='book'||field==='topic'||field==='homework'){
+      // OCR sometimes confuses a printed "p." prefix with "0.". Offer both readings.
+      const range = field === 'homework' && content.match(/^0\.\s+(\d{1,5}\s*[-~–∼]\s*\d{1,5})$/)
+      if (range && endPage(range[1])) add('homework','p. '+range[1])
       const limit={book:90,topic:160,homework:240}[field]
       if(content.length<=limit&&!(field==='homework'&&/^(?:없음|없어요|없다|없습니다|x|[-–])\.?$/i.test(content)))add(field,content)
       continue

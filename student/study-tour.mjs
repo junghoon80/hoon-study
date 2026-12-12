@@ -11,7 +11,7 @@ const steps = [
   },
   {
     page: 'plan', title: '이번 주 계획 펼쳐보기',
-    description: '학년과 수준, 목표 학교를 고르면 4주 계획이 생겨요. 주차를 눌러 할 일과 확인 기준을 읽어보세요.',
+    description: '활동과 확인 기준을 읽고 ‘이번 주차 완료’를 눌러 보세요. 다음에는 남은 주차부터 열려요.',
     targets: ['[data-tour="plan"]', '.planWeek summary', '.planSetup h1', '.planColumn h1']
   }
 ]

@@ -3,6 +3,9 @@ import { join } from 'node:path';
 
 const modules = new URL('../node_modules/', import.meta.url);
 const artifacts = {
+  'features.mjs': 'wasm-feature-detect/dist/esm/index.js',
+  'tesseract-core-simd-lstm.js': 'tesseract.js-core/tesseract-core-simd-lstm.js',
+  'tesseract-core-simd-lstm.wasm': 'tesseract.js-core/tesseract-core-simd-lstm.wasm',
   'tesseract.esm.min.js': 'tesseract.js/dist/tesseract.esm.min.js',
   'worker.min.js': 'tesseract.js/dist/worker.min.js',
   'tesseract-core-lstm.js': 'tesseract.js-core/tesseract-core-lstm.js',

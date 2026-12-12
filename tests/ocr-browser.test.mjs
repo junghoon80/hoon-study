@@ -45,8 +45,7 @@ test('프로젝트 경로에서 내려받은 한·영 OCR로 가상 성적표를
       const {readPhoto}=await import('./ocr.mjs');
       const {ocrLines,lessonSuggestions,tutor}=await import('./core.mjs');
       const read=async name=>ocrLines((await readPhoto(await (await fetch('./samples/'+name+'.png')).blob())).words);
-      const lesson=await read('lesson');
-      const problem=await read('problem');
+      const [lesson,problem]=await Promise.all([read('lesson'),read('problem')]);
       return {lesson,problem,suggestions:lessonSuggestions(lesson),solution:tutor(problem)};
     });
     assert.equal(extra.suggestions.page[0],'42',extra.lesson);
@@ -54,6 +53,11 @@ test('프로젝트 경로에서 내려받은 한·영 OCR로 가상 성적표를
     assert.equal(extra.suggestions.book[0],'개념수학',extra.lesson);
     assert.equal(extra.suggestions.topic[0],'이차함수',extra.lesson);
     assert.match(extra.solution,/x = 4/,extra.problem);
+    for (const model of ['kor','eng']) {
+      const downloads=requests.filter(r=>r.path===prefix+'vendor/ocr/'+model+'.traineddata.gz');
+      assert.equal(downloads.length,1,'같은 탭의 연속 작업에서 언어 파일은 한 번만 불러옵니다.');
+    }
+    assert.ok(extra.suggestions.homework.includes('p. 61~65'),extra.lesson);
     await page.locator('[data-act=exampleStart]:visible').first().click();
     await page.locator('[data-act=feedCapture]:visible').first().click();
     await page.locator('[data-act=recordKind][data-id=mistake]').click();

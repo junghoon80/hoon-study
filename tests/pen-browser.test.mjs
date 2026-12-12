@@ -8,7 +8,7 @@ import { chromium, webkit, devices } from 'playwright'
 const apple = process.env.HOON_TEST_WEBKIT === '1'
 
 const base = '/hoon-study/pen/'
-const root = new URL('../dist/pen/', import.meta.url)
+const root = new URL(process.env.HOON_PREVIEW_NAME === 'pen' ? '../dist-pen/pen/' : '../dist/pen/', import.meta.url)
 let server, address, browser
 before(async () => {
   server = createServer(async (req, res) => {
@@ -99,6 +99,7 @@ test('다른 탭에서 먼저 수정한 문제를 보존하고 오래된 탭의 
   const second=await page.context().newPage(); await second.goto(address)
   await second.locator('#library').selectOption({label:'가상 원본'}); await second.locator('#saved-state').getByText('기기에 저장됨').waitFor()
   await page.locator('#title').fill('먼저 저장한 수정'); await save(page)
+  if (!await second.locator('#title').isVisible()) await second.locator('#setup summary').click()
   await second.locator('#title').fill('다른 탭의 초안'); await second.locator('#save').click(); await second.getByRole('alert').getByText(/다른 탭/).waitFor()
   assert.equal(JSON.parse(await download(second)).problem.title,'다른 탭의 초안')
   await page.reload(); await page.locator('#library').selectOption({label:'먼저 저장한 수정'}); await page.locator('#saved-state').getByText('기기에 저장됨').waitFor()
@@ -147,4 +148,81 @@ test('예제로 시작해 분배 오류와 고친 세 줄을 확인하고 개인
   assert.deepEqual(await page.locator('.line-editor input').evaluateAll(nodes=>nodes.map(el=>el.value)),['2x−6=8','2x=14','x=7'])
   await page.locator('#confirmed').check(); await page.locator('#check').click(); assert.equal(await page.locator('#hints [data-status="equivalent"]').count(),3)
   assert.equal(await page.locator('#library option').count(),1)
+})
+
+test('휴대폰 예제의 필기장이 첫 화면에 들어오고 사진 원본을 확대한 자리에서 풀이로 돌아간다', async t => {
+  const page = await visit(t,390)
+  await page.locator('#example').click()
+  const inkBox = await page.locator('#ink').boundingBox()
+  assert.ok(inkBox.y + inkBox.height < 844, '손가락 스크롤 없이 예제 필기장 전체를 볼 수 있어야 한다')
+  await page.locator('#quick-photo').click()
+  const modal = page.getByRole('dialog')
+  assert.ok(await modal.isVisible())
+  await page.locator('#zoom-toggle').click()
+  assert.ok(await page.locator('#zoom-image').evaluate(img => img.getBoundingClientRect().width >= 800))
+  await page.locator('#close-photo').click()
+  assert.ok(!await modal.isVisible())
+  assert.equal(await page.evaluate(()=>document.activeElement.id), 'quick-photo')
+  await page.locator('#confirmed').check(); await page.locator('#check').click()
+  await page.locator('#revise').click()
+  assert.equal(await page.locator('[data-layer="revised"]').getAttribute('aria-pressed'),'true')
+  assert.equal(await page.locator('.line-editor input').count(),3)
+})
+
+test('중간 획을 지우고 되돌리거나 다시 실행해도 순서와 다른 풀이가 유지된다', async t => {
+  const page = await visit(t,810)
+  await ink(page,paths)
+  const before = JSON.parse(await download(page)).problem.original.strokes
+  await page.locator('#eraser').click()
+  const area=page.locator('#ink'); await area.scrollIntoViewIfNeeded(); const rect=await area.boundingBox()
+  const point=before[1].points[0]
+  await page.touchscreen.tap(rect.x+point.x*rect.width/800,rect.y+point.y*rect.height/440)
+  const getStrokes=async()=>JSON.parse(await download(page)).problem.original.strokes
+  assert.deepEqual(await getStrokes(),[before[0],before[2]])
+  await page.locator('#undo').click(); assert.deepEqual(await getStrokes(),before)
+  await page.locator('#redo').click(); assert.deepEqual(await getStrokes(),[before[0],before[2]])
+  await page.locator('[data-layer="revised"]').click(); assert.ok(await page.locator('#undo').isDisabled())
+  await page.locator('[data-layer="original"]').click(); await page.locator('#undo').click()
+  await ink(page,paths.slice(0,1)); assert.ok(await page.locator('#redo').isDisabled())
+})
+
+test('틀린 줄과 원래 필기를 보존하면서 수정본을 시작하고 확인한 오류만 다시 검산한다', async t => {
+  const page = await visit(t,810)
+  await page.locator('#base').fill('2(x−3)=8'); await ink(page,paths)
+  await page.locator('#manual').click(); await page.locator('.line-editor input').fill('2x−3=8')
+  await page.locator('#confirmed').check(); await page.locator('#check').click(); await page.locator('#revise').click()
+  assert.equal(await page.locator('.line-editor input').inputValue(),'2x−3=8')
+  await page.locator('.line-editor input').fill('2x−6=8'); assert.ok(await page.locator('#check').isDisabled())
+  await page.locator('#confirmed').check(); await page.locator('#check').click()
+  assert.ok(await page.locator('[data-status=equivalent]').isVisible())
+  const result = JSON.parse(await download(page)).problem
+  assert.deepEqual(result.original.lines,['2x−3=8']); assert.deepEqual(result.revised.lines,['2x−6=8'])
+  assert.deepEqual(result.original.strokes,result.revised.strokes)
+})
+
+test('이전 버전의 저장 문제 목록을 업그레이드하고 삭제 취소·되돌리기 후 동일한 링크로 다시 연다', async t => {
+  const seed = await browser.newContext(); t.after(()=>seed.close())
+  const page=await seed.newPage(); await page.goto(address+'pen.css')
+  await page.evaluate(async()=>{
+    await new Promise((resolve,reject)=>{
+      const req=indexedDB.open('hoon-pen-notebook-v1',1)
+      req.onupgradeneeded=()=>req.result.createObjectStore('problems',{keyPath:'id'})
+      req.onsuccess=()=>{const db=req.result, tx=db.transaction('problems','readwrite')
+        const blank={strokes:[],lines:[],checked:false}
+        tx.objectStore('problems').put({id:'legacy',date:1,revision:3,problem:{title:'지난 노트',photo:'',base:'x=1',original:blank,revised:blank}})
+        tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>reject(tx.error)}
+      req.onerror=()=>reject(req.error)
+    })
+  })
+  await page.goto(address+'#problem=legacy'); await page.locator('#saved-state').getByText('기기에 저장됨').waitFor()
+  await page.locator('#setup summary').click(); await page.locator('#title').fill('저장 전 이름')
+  page.once('dialog',d=>d.dismiss()); await page.locator('#delete-problem').click()
+  assert.equal(await page.locator('#library').inputValue(),'legacy')
+  page.once('dialog',d=>d.accept()); await page.locator('#delete-problem').click()
+  await page.locator('#restore-deleted').waitFor(); assert.equal(await page.locator('#library option[value=legacy]').count(),0)
+  await page.locator('#restore-deleted').click(); await page.getByRole('alert').getByText(/삭제한 문제를/).waitFor()
+  assert.equal(await page.locator('#title').inputValue(),'저장 전 이름'); assert.ok(page.url().endsWith('#problem=legacy'))
+  assert.equal(await page.locator('#saved-state').innerText(),'저장 전')
+  await save(page); await page.reload(); await page.locator('#saved-state').getByText('기기에 저장됨').waitFor()
+  assert.equal(await page.locator('#library option:checked').innerText(),'저장 전 이름')
 })

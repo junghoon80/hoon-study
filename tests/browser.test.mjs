@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import { once } from 'node:events'
 import { chromium } from 'playwright'
 
-const appRoot = new URL('../dist/classroom/', import.meta.url)
+const appRoot = new URL(process.env.HOON_PREVIEW_NAME==='classroom' ? '../dist-classroom/classroom/' : '../dist/classroom/', import.meta.url)
 const basePath = '/hoon-study/classroom/'
 const mimeTypes = {
   html: 'text/html; charset=utf-8', css: 'text/css', mjs: 'text/javascript',
@@ -42,8 +42,8 @@ after(async () => {
   }
 })
 
-async function visit(t, width = 1280) {
-  const context = await browser.newContext({ viewport: { width, height: 844 }, acceptDownloads: true })
+async function visit(t, width = 1280, touch = false) {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch:touch, isMobile:touch, acceptDownloads: true })
   const unexpectedRequests = [], errors = []
   await context.route('**/*', async route => {
     const request = route.request()
@@ -246,4 +246,76 @@ test('선생님이 오류를 바로잡고 학생별 상담에서 다음 시험 �
   assert.deepEqual(JSON.parse((await downloadBackup(mobile)).bytes), data)
   await selectStudent(mobile, studentA.id)
   await checkMobileLayout(mobile)
+})
+
+test('연속 점수 입력과 결시 취소, 잘못된 행 이동이 입력값을 보존한다', async t => {
+  const page = await visit(t, 320, true)
+  await page.emulateMedia({colorScheme:'dark'})
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor), 'rgb(18, 18, 18)')
+  assert.ok((await page.locator('[data-page=home]').boundingBox()).height >= 44)
+  await addRoster(page)
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'content')
+  const form = await newExam(page, '직접 입력 연습', '2026-11-11')
+  for (const selector of ['[data-mode=direct]','[type=submit]','[data-action=exam-save]','select[name=source]']) {
+    const box = await form.locator(selector).boundingBox()
+    assert.ok(box.width>=44 && box.height>=44,selector+' 터치 영역')
+  }
+  const first = form.locator('[data-score-id="001"]')
+  const second = form.locator('[data-score-id="002"]')
+  await first.fill('0')
+  await first.press('Enter')
+  assert.equal(await second.evaluate(el=>el===document.activeElement), true)
+  assert.equal(await form.locator('[role=alert]').count(), 0)
+  await second.fill('9')
+  const absent = second.locator('..').getByRole('button')
+  await absent.tap()
+  assert.equal(await second.inputValue(), '결시')
+  assert.equal(await absent.getAttribute('aria-pressed'), 'true')
+  await absent.tap()
+  assert.equal(await second.inputValue(), '9')
+  await second.press('Shift+Enter')
+  assert.equal(await first.evaluate(el=>el===document.activeElement), true)
+  await first.fill('11')
+  await submit(form)
+  assert.equal(await first.getAttribute('aria-invalid'), 'true')
+  assert.equal(await first.evaluate(el=>el===document.activeElement), true)
+  await first.fill('0')
+  assert.equal(await first.getAttribute('aria-invalid'), null)
+  await form.locator('[data-mode=paste]').click()
+  const paste=form.locator('[name=paste]')
+  await paste.fill('001\t0\n002\t=9+1')
+  await submit(form)
+  assert.equal(await paste.evaluate(el=>el.value.slice(el.selectionStart,el.selectionEnd)), '002\t=9+1')
+  await form.locator('[data-mode=direct]').click()
+  await submit(form)
+  await page.locator('[data-action=exam-save]').tap({timeout:1500})
+  const detail=page.locator('details').first()
+  await detail.waitFor()
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'content')
+  assert.equal(await detail.locator('tbody tr').count(), 0)
+  await detail.locator('summary').click()
+  await detail.getByRole('cell', {name:'0 / 10',exact:true}).waitFor()
+  assert.equal(await detail.locator('tbody tr').count(),2)
+  await checkMobileLayout(page)
+  await page.emulateMedia({colorScheme:'light'})
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor), 'rgb(254, 254, 253)')
+})
+
+test('이름과 번호로 큰 명단에서 동명이인을 구분하여 원하는 상담표를 연다', async t => {
+  const page=await visit(t)
+  await nav(page,'roster')
+  const form=page.locator('#roster-form')
+  const names=Array.from({length:150},(_,i)=>String(i+1).padStart(4,'0')+'\t'+(i>=148?'가상동명':'가상학생'+(i+1)))
+  await form.locator('[name=roster]').fill(names.join('\n'))
+  await submit(form)
+  await page.getByRole('cell',{name:'0150',exact:true}).waitFor()
+  await nav(page,'counsel')
+  await page.locator('#student-search').fill('가상동명')
+  assert.equal(await page.locator('#student-matches button').count(),2)
+  await page.locator('#student-search').fill('0150')
+  await page.locator('#student-matches button').click()
+  assert.equal(await page.locator('#student-select').inputValue(),'0150')
+  await page.emulateMedia({media:'print',colorScheme:'dark'})
+  const body=await page.locator('body').innerText()
+  assert.ok(body.includes('가상동명') && body.includes('0150') && !body.includes('0149'))
 })

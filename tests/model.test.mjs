@@ -29,7 +29,7 @@ test('헤더·줄바꿈·번호 앞자리 0·동명이인을 보존하고 잘못
 
 test('직접 입력과 붙여넣기의 점수가 같고 0점과 결시가 구분된다', () => {
   const { roster } = classroom()
-  const expected = { rows: [{ studentId: '001', score: 0 }, { studentId: '002', score: null }], errors: [] }
+  const expected = { rows: [{ studentId: '001', score: 0 }, { studentId: '002', score: null }], errors: [], issues: [] }
   assert.deepEqual(previewScores(roster, scores, '10'), expected)
   assert.deepEqual(previewScores(roster, [{ studentId: '001', value: 0 }, { studentId: '002', value: ' 결시 ' }], 10), expected)
   const original = classroom()
@@ -147,4 +147,11 @@ test('시험 점수 정정은 당시 명단에 같은 검산을 적용하고 저
   assert.equal(base.results[0].score, 0)
   assert.equal(next.results[0].score, 7.5)
   assert.deepEqual(restoreState(JSON.stringify(reviewed)), reviewed)
+})
+
+test('점수 오류는 실제 붙여넣은 줄과 잘못된 원생번호로 연결된다', () => {
+  const { roster } = classroom()
+  const result = previewScores(roster, '원생번호\t점수\n\n001\t12', 10)
+  assert.deepEqual(result.issues.map(({line, studentId}) => [line, studentId]), [[3, '001'], [null, '002']])
+  assert.deepEqual(result.errors, result.issues.map(issue => issue.message))
 })

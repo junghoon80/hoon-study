@@ -137,13 +137,13 @@ function groupGlyphs(row, size) {
 function possiblePower(symbols) {
   for (let i = 1; i < symbols.length; i++) {
     const symbol = symbols[i], before = symbols[i - 1]
-    if (!/[xy)\d]/.test(before.text) || !symbol.candidates.includes('2')) continue
+    if (!/[xy)\d]/.test(before.text)) continue
     const raised = symbol.bounds.height < before.bounds.height * 0.8 &&
       symbol.bounds.y + symbol.bounds.height <= before.bounds.y + before.bounds.height * 0.63
-    if (raised && symbol.text === '2') {
-      symbol.text = '²'
-      symbol.candidates.unshift('²')
-    } else symbol.candidates.push('²')
+    if (raised && /^\d$/.test(symbol.text)) {
+      symbol.text = '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(symbol.text)]
+      symbol.candidates.unshift(symbol.text)
+    } else if (symbol.candidates.includes('2')) symbol.candidates.push('²')
   }
 }
 

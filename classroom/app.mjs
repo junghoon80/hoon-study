@@ -1,7 +1,8 @@
 import { emptyState, saveRoster, addExam, correctExamScores, previewScores, addGoal, reviewGoal, restoreState } from './model.mjs';
 import { loadClassroom, saveClassroom } from './storage.mjs';
-import { sections, icon, esc, action, homeView, rosterView, examsView, newExamView, counselView, backupView, printView, previewView, datestring } from './views.mjs';
+import { sections, icon, esc, action, homeView, rosterView, examsView, examResultsView, newExamView, counselView, backupView, printView, previewView, datestring } from './views.mjs';
 
+const shell = document.querySelector('#shell');
 const workspace = document.querySelector('#workspace');
 const navigation = document.querySelector('#nav');
 const printArea = document.querySelector('#print-area');
@@ -109,7 +110,11 @@ function render() {
       editor.elements[field].disabled=true;
     }
     const scores=new Map(editingExam.results.map(r=>[r.studentId,r.score]));
-    for (const input of editor.querySelectorAll('[data-score-id]')) input.value=scores.get(input.dataset.scoreId) ?? '결시';
+    for (const input of editor.querySelectorAll('[data-score-id]')) {
+      input.value=scores.get(input.dataset.scoreId) ?? '결시';
+      syncAbsent(input);
+    }
+    updateEntryCount(editor);
     editor.querySelector('[data-action=exam-save]').textContent='수정 저장';
   }
 }
@@ -117,7 +122,7 @@ function render() {
 async function commit(next, after, message) {
   if (busy) return;
   busy=true;
-  document.querySelector('#shell').inert=true;
+  shell.inert=true;
   try {
     if (example) example=next;
     else {
@@ -125,12 +130,15 @@ async function commit(next, after, message) {
       saved={state:next,revision};
       storageIssue='';
     }
+    shell.inert=false;
     after();
     announce(message);
   } catch (error) {
+    shell.inert=false;
     showStorageIssue(error.message);
+    document.querySelector('#storage-warning button')?.focus();
   } finally {
-    document.querySelector('#shell').inert=false;
+    shell.inert=false;
     busy=false;
   }
 }
@@ -149,13 +157,59 @@ function clearPreview(form) {
   form.querySelector('.form-feedback').replaceChildren();
 }
 
+function syncAbsent(input) {
+  input.parentElement.querySelector('[data-absent]').setAttribute('aria-pressed',String(input.value.trim()==='결시'));
+}
+
+function updateEntryCount(form) {
+  const inputs=form.querySelectorAll('[data-score-id]');
+  const filled=Array.from(inputs).filter(input=>input.value.trim()).length;
+  form.querySelector('#entered-count').textContent=`작성 ${filled} / ${inputs.length}`;
+}
+
+function clearFieldError(input) {
+  input.removeAttribute('aria-invalid');
+  input.removeAttribute('aria-describedby');
+  input.closest('td').querySelector('.score-error').hidden=true;
+}
+
+function showScoreErrors(form,result,pasted) {
+  const box=form.querySelector('.form-feedback');
+  if (pasted) {
+    feedback(box,result.errors);
+    const textarea=form.elements.paste;
+    const first=result.issues[0]?.line;
+    const lines=textarea.value.split('\n');
+    const offset=first ? lines.slice(0,first-1).reduce((n,line)=>n+line.length+1,0) : textarea.value.length;
+    textarea.focus();
+    textarea.setSelectionRange(offset,offset+(first ? lines[first-1].length : 0));
+    return;
+  }
+  const inputs=form.querySelectorAll('[data-score-id]');
+  let firstInput;
+  for (const issue of result.issues) {
+    const input=inputs[issue.line-1];
+    if (!input || input.dataset.scoreId!==issue.studentId) continue;
+    const help=input.closest('td').querySelector('.score-error');
+    help.textContent=issue.message;
+    help.hidden=false;
+    input.setAttribute('aria-invalid','true');
+    input.setAttribute('aria-describedby',help.id);
+    firstInput ??= input;
+  }
+  feedback(box, firstInput ? [`점수 ${result.issues.length}건을 수정한 뒤 다시 검산하세요.`] : result.errors);
+  firstInput?.focus();
+  firstInput?.select();
+}
+
 function previewExam(form) {
   clearPreview(form);
+  for (const input of form.querySelectorAll('[aria-invalid=true]')) clearFieldError(input);
   const {scores,meta}=examData(form);
   const roster=examRoster();
   const result=previewScores(roster,scores,meta.max);
   if (result.errors.length) {
-    feedback(form.querySelector('.form-feedback'),result.errors);
+    showScoreErrors(form,result,typeof scores==='string');
     return;
   }
   validatedExam=editingExam ? correctExamScores(state(),editingExam.id,scores) : addExam(state(),meta,scores);
@@ -166,9 +220,14 @@ function previewExam(form) {
 async function exportBackup() {
   if (!example) {
     try {
-      saved=await loadClassroom();
+      const latest=await loadClassroom();
+      const changed=latest.revision!==saved.revision || Boolean(storageIssue);
+      saved=latest;
       storageIssue='';
-      if (page==='backup') selectPage('backup',{focus:false});
+      if (changed && page==='backup' && !example) {
+        selectPage('backup',{focus:false});
+        document.querySelector('[data-action=export]').focus({preventScroll:true});
+      }
     } catch (error) {
       showStorageIssue(error.message);
       return;
@@ -205,19 +264,41 @@ async function readBackup(input) {
 async function reloadRecords() {
   if (busy) return;
   busy=true;
-  document.querySelector('#shell').inert=true;
+  shell.inert=true;
   try {
     saved=await loadClassroom();
     storageIssue='';
+    shell.inert=false;
     selectPage('home');
     announce('최신 반 기록을 불러왔습니다.');
   } catch (error) {
+    shell.inert=false;
     showStorageIssue(error.message);
+    document.querySelector('#storage-warning button')?.focus();
   } finally {
     busy=false;
-    document.querySelector('#shell').inert=false;
+    shell.inert=false;
   }
 }
+
+document.addEventListener('toggle',event=>{
+  const detail=event.target;
+  if (!detail.matches?.('.exam-detail')) return;
+  const container=detail.querySelector('.exam-results');
+  const exam=state().exams.find(item=>item.id===detail.dataset.exam);
+  container.innerHTML=detail.open && exam ? examResultsView(exam,state().roster) : '';
+},true);
+
+document.addEventListener('keydown',event=>{
+  const input=event.target;
+  if (event.key!=='Enter' || event.isComposing || !input.matches('[data-score-id]')) return;
+  event.preventDefault();
+  const row=input.closest('tr');
+  const next=event.shiftKey ? row.previousElementSibling : row.nextElementSibling;
+  const target=next?.querySelector('[data-score-id]') ?? (event.shiftKey ? input : input.form.querySelector('[type=submit]'));
+  target.focus();
+  target.select?.();
+});
 
 document.addEventListener('click',async event=>{
   const button=event.target.closest('button');
@@ -234,6 +315,18 @@ document.addEventListener('click',async event=>{
   if (button.hasAttribute('data-edit-exam')) {
     const exam=state().exams.find(item=>item.id===button.dataset.editExam);
     selectPage('exams',{form:true,edit:exam});
+    return;
+  }
+  if (button.hasAttribute('data-absent')) {
+    const input=button.parentElement.querySelector('[data-score-id]');
+    if (input.value.trim()==='결시') {
+      input.value=input.dataset.previousScore ?? '';
+      delete input.dataset.previousScore;
+    } else {
+      input.dataset.previousScore=input.value;
+      input.value='결시';
+    }
+    input.dispatchEvent(new Event('input',{bubbles:true}));
     return;
   }
   if (button.dataset.mode) {
@@ -264,7 +357,23 @@ document.addEventListener('click',async event=>{
 });
 
 document.addEventListener('input',event=>{
-  if (event.target.form?.id==='exam-form') clearPreview(event.target.form);
+  const input=event.target;
+  if (input.id==='student-search') {
+    const query=input.value.trim().toLocaleLowerCase();
+    const results=document.querySelector('#student-matches');
+    if (!query) { results.replaceChildren(); return; }
+    const matches=state().roster.filter(s=>[s.name,s.id].some(value=>value.toLocaleLowerCase().includes(query)));
+    const buttons=matches.slice(0,8).map(s=>`<button class="button" type="button" data-student="${esc(s.id)}">${esc(s.name)} · ${esc(s.id)}</button>`).join('');
+    results.innerHTML=`<p class="hint">검색 결과 ${matches.length}명${matches.length>8?' · 이름이나 번호를 더 입력하면 범위를 좁힐 수 있어요.':''}</p><div class="buttons">${buttons}</div>`;
+    return;
+  }
+  if (input.form?.id!=='exam-form') return;
+  if (input.matches('[data-score-id]')) {
+    syncAbsent(input);
+    clearFieldError(input);
+    updateEntryCount(input.form);
+  }
+  clearPreview(input.form);
 });
 document.addEventListener('change',async event=>{
   if (event.target.form?.id==='exam-form') clearPreview(event.target.form);

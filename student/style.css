@@ -206,7 +206,7 @@ main{position:relative}
 .noteLine{display:flex}
 footer.frame{color:#666f7e;padding:29px 6px 38px;font-size:14px}
 footer button{min-height:36px}
-#status{visibility:hidden;position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#1c2334;color:white;padding:13px 20px;border-radius:18px;z-index:30;font-size:15px;box-shadow:0 8px 22px #09102622;max-width:90vw;width:max-content}
+#status{visibility:hidden;pointer-events:none;position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#1c2334;color:white;padding:13px 20px;border-radius:18px;z-index:30;font-size:15px;box-shadow:0 8px 22px #09102622;max-width:90vw;width:max-content}
 #status.show{visibility:visible}
 #app[data-offline=yes]::before{display:block;content:"브라우저의 저장소 설정을 확인해 주세요.";text-align:center;padding:9px;background:#fff1dc;color:#8d4a00}
 .empty{text-align:center;padding:68px 24px;margin:30px auto}
@@ -732,8 +732,8 @@ nav.feedNav{position:sticky;top:18px;left:auto;transform:none;display:grid;gap:3
 .planWeek>summary::-webkit-details-marker{display:none}
 .planWeek summary>span{white-space:nowrap}
 .planWeek strong{font-size:15px}
-.planWeek summary svg{margin-left:auto}
-.planWeek[open] summary svg{transform:rotate(180deg)}
+.planWeek summary>svg{margin-left:auto}
+.planWeek[open] summary>svg{transform:rotate(180deg)}
 .planWeek>div{padding:0 0 15px}
 .planWeek dl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px;margin-top:8px}
 .planWeek dt{color:var(--app-muted)}
@@ -791,7 +791,7 @@ nav.feedNav{position:sticky;top:18px;left:auto;transform:none;display:grid;gap:3
 .studyView .sectionTitle{margin:5px 0 22px}
 .studyView .sectionTitle h1{font-size:clamp(25px,3vw,36px)}
 .studyView .listItem small,.studyView .brief small{color:var(--app-link);font-size:12px}
-.studyView .subtabs .tab{min-height:44px;font-size:14px}
+.studyView .subtabs .tab{min-width:44px;min-height:44px;font-size:14px}
 .studyView .subtabs .tab.on{color:#51405e}
 .studyView .chip,.studyView .reason{min-height:44px;border:4px solid transparent;background-clip:padding-box;border-radius:10px;padding:3px 7px;font-size:13px}
 .studyView .chip.picked,.studyView .reason.picked{box-shadow:none;background-color:#e7dded;color:#493451;font-weight:650}
@@ -916,4 +916,43 @@ nav.feedNav{position:sticky;top:18px;left:auto;transform:none;display:grid;gap:3
 }
 @media(prefers-color-scheme:dark) and (max-width:760px){
   nav.focusNav{background:var(--app-bg);border-color:var(--app-line)}
+}
+
+/* Progress and review */
+.weekHeading,.weekActions,.weekDone,.reviewTools,.reviewTools [role=group]{display:flex;align-items:center;gap:9px}
+.weekHeading,.weekActions,.reviewTools{justify-content:space-between;flex-wrap:wrap}
+.weekHeading{margin-top:20px}
+.weekHeading h2{margin:0}
+.weekHeading>span,.weekActions small,.reviewCount{font-size:13px;color:var(--app-muted)}
+.weekActions{margin-top:12px}
+.weekCheck,.reviewFilter{border-radius:10px;font-weight:620;min-height:44px;color:var(--app-link);padding:0 13px;background:var(--app-soft);font-size:14px}
+.weekCheck{margin-left:auto}
+.weekDone{gap:3px}
+.weekCheck:hover,.reviewFilter[aria-pressed=true]{background:var(--app-link);color:var(--app-panel)}
+.reviewTools{gap:10px}
+.reviewTools input{flex:1 0 190px;min-height:44px;width:100%;padding:8px 12px;border-radius:11px;font-size:16px;background:var(--app-panel);border:1px solid var(--app-line)}
+.reviewTools [role=group]{gap:5px}
+.reviewFilter{padding-inline:11px}
+.reviewCount{margin:12px 0}
+.reviewMore{margin:14px auto;display:flex}
+.studyView .progressLine strong{color:var(--app-link)}
+.studyView .hw.complete{color:var(--app-muted)}
+.studyView :is(.hw,.guideDocument a,.planSubmit,.chip,.circle){min-height:44px;min-width:44px}
+.studyView .circle{border:5px solid transparent;background-clip:padding-box}
+.studyView .planWeek summary{min-height:52px}
+.studyView :is(button,a,summary,input,select,textarea):focus-visible{outline:3px solid #7162c5;outline-offset:2px}
+.studyView .journalFocus button:focus-visible{outline-color:#f0eeaa}
+@media(max-width:580px){
+  .reviewTools [role=group]{width:100%}
+  .reviewFilter{flex:auto;font-size:13px;padding:0 4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .journalPreview,.journalHeadline,.planFocus{animation:journalEnter .22s ease-out}
+  .taskCheck[aria-pressed=true] svg,#answerHint.correct svg{animation:checkMark .2s ease-out}
+  @keyframes journalEnter{from{transform:translateY(6px)}to{transform:none}}
+  @keyframes checkMark{from{transform:scale(.65)}to{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  button:active{transform:none}
 }

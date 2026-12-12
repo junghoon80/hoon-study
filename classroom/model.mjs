@@ -95,19 +95,19 @@ export function saveRoster(state, text) {
 
 export function previewScores(roster, input, maxInput) {
   const rows = []
-  const errors = []
+  const issues = []
   let max
   try {
     max = maximum(maxInput)
   } catch (error) {
-    return { rows, errors: [error.message] }
+    return { rows, errors: [error.message], issues }
   }
-  if (!roster.length) return { rows, errors: ['먼저 반 명단을 등록해 주세요.'] }
+  if (!roster.length) return { rows, errors: ['먼저 반 명단을 등록해 주세요.'], issues }
   let entries
   if (typeof input === 'string') entries = pastedLines(input, scoreHeaders)
   else if (Array.isArray(input)) {
     entries = input.map((row, index) => ({ line: index + 1, cells: [row?.studentId, row?.value] }))
-  } else return { rows, errors: ['점수를 입력해 주세요.'] }
+  } else return { rows, errors: ['점수를 입력해 주세요.'], issues }
 
   const ids = new Set(roster.map(student => student.id))
   const seen = new Set()
@@ -115,25 +115,26 @@ export function previewScores(roster, input, maxInput) {
     const id = typeof cells[0] === 'string' ? cells[0].trim() : ''
     const value = typeof cells[1] === 'string' ? cells[1].trim() : cells[1]
     const rowLabel = `${line}행 · ${id || '번호 없음'}`
-    if (cells.length !== 2) errors.push(`${rowLabel} · 원생번호와 점수 두 열을 확인해 주세요.`)
-    else if (!ids.has(id)) errors.push(`${rowLabel} · 미등록 원생번호입니다.`)
-    else if (seen.has(id)) errors.push(`${rowLabel} · 중복 원생번호입니다.`)
+    const reject = message => issues.push({ line, studentId: id, message: rowLabel+' · '+message })
+    if (cells.length !== 2) reject(`원생번호와 점수 두 열을 확인해 주세요.`)
+    else if (!ids.has(id)) reject(`미등록 원생번호입니다.`)
+    else if (seen.has(id)) reject(`중복 원생번호입니다.`)
     else {
       seen.add(id)
-      if (value === '' || value == null) errors.push(`${rowLabel} · 빈칸에 점수 또는 ‘결시’를 입력해 주세요.`)
+      if (value === '' || value == null) reject(`빈칸에 점수 또는 ‘결시’를 입력해 주세요.`)
       else if (value === '결시') rows.push({ studentId: id, score: null })
-      else if (typeof value === 'string' && /^[=+@]/.test(value)) errors.push(`${rowLabel} · 수식 대신 계산된 점수를 확인해 입력해 주세요.`)
+      else if (typeof value === 'string' && /^[=+@]/.test(value)) reject(`수식 대신 계산된 점수를 확인해 입력해 주세요.`)
       else {
         const score = pointValue(value)
-        if (!Number.isFinite(score) || score < 0 || score > max) errors.push(`${rowLabel} · 0부터 만점 ${max} 사이의 점수를 입력해 주세요.`)
+        if (!Number.isFinite(score) || score < 0 || score > max) reject(`0부터 만점 ${max} 사이의 점수를 입력해 주세요.`)
         else rows.push({ studentId: id, score })
       }
     }
   }
   for (const student of roster) {
-    if (!seen.has(student.id)) errors.push(`${student.id} ${student.name} · 점수 행이 누락됐습니다.`)
+    if (!seen.has(student.id)) issues.push({ line: null, studentId: student.id, message: `${student.id} ${student.name} · 점수 행이 누락됐습니다.` })
   }
-  return { rows, errors }
+  return { rows, errors: issues.map(issue => issue.message), issues }
 }
 
 export function addExam(state, input, scores) {

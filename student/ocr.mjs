@@ -32,28 +32,71 @@ function readPositions(tsv) {
   return { words };
 }
 
-export async function readPhoto(blob) {
-  if (!(blob instanceof Blob) || !blob.size) throw new Error('읽을 사진을 선택해 주세요.');
-  let worker;
+// One worker per tab. Tesseract mutates its recognition buffers, so jobs must run in order.
+let queue = Promise.resolve();
+let session;
+let idleTimer;
+
+function release() {
+  const previous = session;
+  session = undefined;
+  clearTimeout(idleTimer);
+  if (previous) previous.ready.then(worker => worker.terminate()).catch(() => {});
+}
+
+async function createReader(onError) {
+  const [{ default: Tesseract }, features] = await Promise.all([
+    import('./vendor/ocr/tesseract.esm.min.js'), import('./vendor/ocr/features.mjs'),
+  ]);
+  const core = await features.simd() ? 'tesseract-core-simd-lstm.js' : 'tesseract-core-lstm.js';
+  const worker = await Tesseract.createWorker('kor+eng', Tesseract.OEM.LSTM_ONLY, {
+    workerPath: new URL('worker.min.js', assets).href,
+    corePath: new URL(core, assets).href,
+    langPath: assets.href,
+    workerBlobURL: false,
+    cacheMethod: 'none',
+    errorHandler: onError,
+  });
   try {
-    const {default: Tesseract} = await import('./vendor/ocr/tesseract.esm.min.js');
-    // The v7 worker reports some initialization failures via errorHandler.
-    let rejectWorker;
-    const failed = new Promise((_, reject) => { rejectWorker = reject; });
-    worker = await Promise.race([failed, Tesseract.createWorker('kor+eng', Tesseract.OEM.LSTM_ONLY, {
-      workerPath: new URL('worker.min.js', assets).href,
-      corePath: new URL('tesseract-core-lstm.js', assets).href,
-      langPath: assets.href,
-      workerBlobURL: false,
-      cacheMethod: 'none',
-      errorHandler: rejectWorker,
-    })]);
     await worker.setParameters({ tessedit_pageseg_mode: Tesseract.PSM.SINGLE_BLOCK });
-    const {data} = await Promise.race([failed, worker.recognize(blob, {}, { tsv: true })]);
+    return worker;
+  } catch (error) {
+    await worker.terminate();
+    throw error;
+  }
+}
+
+async function recognize(blob) {
+  clearTimeout(idleTimer);
+  if (!session) {
+    const reader = {};
+    reader.ready = createReader(error => reader.reject?.(error));
+    session = reader;
+  }
+  const reader = session;
+  let timeout;
+  try {
+    const failed = new Promise((_, reject) => {
+      reader.reject = reject;
+      timeout = setTimeout(() => reject(Error('Recognition timeout')), 60000);
+    });
+    const worker = await Promise.race([reader.ready, failed]);
+    const job = worker.recognize(blob, {}, { tsv: true });
+    const { data } = await Promise.race([job, failed]);
     return readPositions(data.tsv);
   } catch (error) {
-    throw new Error('사진의 글자를 읽지 못했어요. 인터넷 연결을 확인하고 사진을 다시 선택하거나 직접 입력해 주세요.', { cause: error });
+    release();
+    throw new Error('사진의 글자를 읽지 못했어요. 사진을 다시 읽거나 직접 입력해 주세요.', { cause: error });
   } finally {
-    await worker?.terminate();
+    clearTimeout(timeout);
+    reader.reject = null;
+    if (session === reader) idleTimer = setTimeout(release, 45000);
   }
+}
+
+export async function readPhoto(blob) {
+  if (!(blob instanceof Blob) || !blob.size) throw new Error('읽을 사진을 선택해 주세요.');
+  const result = queue.then(() => recognize(blob));
+  queue = result.catch(() => {});
+  return result;
 }

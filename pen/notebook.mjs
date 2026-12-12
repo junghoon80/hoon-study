@@ -48,9 +48,12 @@ export function importFile(json) {
 
 async function database() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('hoon-pen-notebook-v1', 1)
+    const req = indexedDB.open('hoon-pen-notebook-v1', 2)
     let blocked = false
-    req.onupgradeneeded = () => req.result.createObjectStore('problems', { keyPath: 'id' })
+    req.onupgradeneeded = event => {
+      const store = event.oldVersion === 0 ? req.result.createObjectStore('problems', { keyPath: 'id' }) : req.transaction.objectStore('problems')
+      store.createIndex('library', ['date', 'problem.title', 'id'])
+    }
     req.onerror = () => reject(req.error)
     req.onblocked = () => { blocked = true; reject(new Error('펜 노트를 연 다른 탭을 닫고 다시 시도하세요.')) }
     req.onsuccess = () => {
@@ -74,12 +77,13 @@ async function transact(mode, action) {
 }
 export function listProblems() {
   return transact('readonly', (store, finish) => {
-    const records = [], req = store.openCursor()
+    // Listing the notebook reads index keys only, including entries created before this index.
+    const records = [], req = store.index('library').openKeyCursor(null, 'prev')
     req.onsuccess = () => {
       const cursor = req.result
-      if (!cursor) return finish(records.sort((a, b) => b.date - a.date))
-      const { id, date, problem } = cursor.value
-      records.push({ id, date, title: problem.title })
+      if (!cursor) return finish(records)
+      const [date, title, id] = cursor.key
+      records.push({ id, date, title })
       cursor.continue()
     }
   })
@@ -102,6 +106,28 @@ export function saveProblem(id, revision, draft) {
       const record = { id, revision: revision + 1, date: Date.now(), problem }
       store.put(record)
       finish(record)
+    }
+  })
+}
+
+export function deleteProblem(id, revision) {
+  return transact('readwrite', (store, finish, abort) => {
+    const req = store.get(id)
+    req.onsuccess = () => {
+      if (req.result?.revision !== revision) return abort(new Error('다른 탭에서 기록이 바뀌었습니다. 최신 문제를 확인한 뒤 삭제하세요.'))
+      store.delete(id)
+      finish(req.result)
+    }
+  })
+}
+export function undoDelete(record) {
+  return transact('readwrite', (store, finish, abort) => {
+    const req = store.getKey(record.id)
+    req.onsuccess = () => {
+      if (req.result !== undefined) return abort(new Error('같은 문제의 기록이 이미 있습니다. 목록에서 다시 여세요.'))
+      const restored = { ...record, revision:record.revision + 1 }
+      store.add(restored)
+      finish(restored)
     }
   })
 }

@@ -67,3 +67,56 @@ test('지원 밖 풀이·없는 정의역·등호 누락·문자 뒤 숫자를 �
   assert.deepEqual(statuses(['x=1', '안 읽힌 줄', '2x=2', 'x=1']), ['start','unsupported','unsupported','equivalent'])
   assert.deepEqual(statuses(['x=1', 'x+1']), ['start','unsupported'])
 })
+
+test('호환 문자와 분모 뒤 생략 곱셈을 임의로 다른 식으로 바꾸지 않는다', () => {
+  for (const line of ['2³', '2₃', 'x¹²', '2⁵', '⑳', '6÷2(1+2)', '1/2x']) {
+    assert.equal(checkSteps([line])[0].status, 'unsupported', line)
+  }
+  assert.deepEqual(statuses(['６÷（２（１＋２））', '1', '(1/2)×2']), ['start', 'equivalent', 'equivalent'])
+  assert.deepEqual(statuses(['６÷２×（１＋２）', '9']), ['start', 'equivalent'])
+  assert.deepEqual(statuses(['（ｘ－１）²', 'x²−2x+1']), ['start', 'equivalent'])
+})
+
+test('해를 잃거나 더한 줄과 그래프·다항식의 변화에 검산할 대입값을 제시한다', () => {
+  const hint = (a,b) => checkSteps([a,b])[1].hint
+  assert.match(hint('2x=14', 'x=6'), /6.*이번 줄/)
+  assert.match(hint('x²=x', 'x=1'), /0.*앞줄/)
+  assert.match(hint('x=1', 'x²=x'), /0.*이번 줄/)
+  assert.match(hint('2x=3','x=2'), /2.*이번 줄/)
+  assert.match(hint('y=x²', 'y=2x'), /1.*y값/)
+  assert.match(hint('(x-1)²', 'x²-1'), /0.*두 식/)
+  assert.match(hint('5*2+3', '25'), /계산값/)
+})
+
+test('기울기·크기·획 방향을 바꾼 96개 합성 수식에서 올린 지수와 기준선 숫자를 구분한다', () => {
+  const symbols = {
+    x: [[[0,0],[3,5],[9,12]], [[9,1],[5,7],[0,12]]],
+    2: [[[0,3],[2,1],[4,0],[7,1],[8,3],[6,6],[1,12],[9,12]]],
+    3: [[[0,2],[2,0],[5,0],[6,1],[6,3],[3,5],[6,6],[7,9],[4,12],[1,12],[0,10]]],
+    1: [[[0,3],[3,0],[3,12]]],
+    '−': [[[0,6],[10,6]]],
+    '+': [[[1,5],[9,5]],[[5,1],[5,11]]],
+    '=': [[[0,4],[9,4]],[[0,8],[9,8]]],
+  }
+  for (const source of ['x=2','x+1=3','3−2=1','2x=2','x²','2³']) {
+    for (const slant of [-0.15,0.16]) for (const size of [1,2]) {
+      for (const tilt of [-0.065,0.055]) for (const reverse of [false,true]) {
+        const paths = [...source].flatMap((symbol, column) => {
+          const raised = symbol === '²' || symbol === '³'
+          const digit = raised ? symbol.normalize('NFKC') : symbol
+          const width = raised ? 0.55 : 1
+          return symbols[digit].map(path => {
+            const samples = path.map(([x,y]) => {
+              const px = x*width + column*17, py = y*width + tilt*column*17
+              return { x: (px + slant*py)*size, y: py*size }
+            })
+            return reverse ? samples.reverse() : samples
+          })
+        })
+        const rows = recognizeLines(paths)
+        assert.deepEqual(rows.map(row => row.text), [source], source)
+        if (source === '2³') assert.ok(rows[0].symbols.at(-1).candidates.includes('3'))
+      }
+    }
+  }
+})

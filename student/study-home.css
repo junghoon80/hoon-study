@@ -1,5 +1,6 @@
 .journalWelcome,.journalHome{
-  --journal-dark:#302437;
+  --journal-dark:#30273f;
+  --journal-ink:#503987;
   --journal-accent:#ecf3b1;
   color:var(--app-text);
   line-height:1.5;
@@ -7,26 +8,36 @@
   overflow-wrap:anywhere;
 }
 .journalWelcome h1,.journalHome h1,.journalHome h2,.journalWelcome h2{color:inherit;letter-spacing:-.046em}
-.journalWelcome{max-width:930px;margin:clamp(18px,5vw,75px) auto 24px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(23px,4vw,66px)}
+.journalWelcome{max-width:930px;margin:clamp(30px,10vh,114px) auto 24px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,5vw,72px)}
 .journalIntro{min-width:0}
-.journalIntro h1{display:block;font-size:clamp(42px,4.6vw,68px);line-height:1.12;font-weight:720;margin:0;letter-spacing:-.075em}
+.journalIntro h1{display:block;font-size:clamp(42px,4.6vw,68px);line-height:1.12;font-weight:720;margin:0;letter-spacing:-.065em}
 .journalIntro h1 em{position:relative;isolation:isolate;font-style:normal}
 .journalIntro h1 em::before{content:"";position:absolute;z-index:-1;left:0;right:-.04em;bottom:.07em;height:.23em;background:var(--journal-accent);transform:rotate(-1.6deg)}
 .journalIntro h1>span{color:var(--app-link)}
 .journalIntro>p{color:var(--app-muted);font-size:15px;line-height:1.7;margin:22px 0 18px;letter-spacing:-.02em}
-.journalWelcomeActions{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}
+.journalWelcomeActions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .journalWelcome button,.journalHome button{font-family:inherit;letter-spacing:-.022em}
 .journalPrimary,.journalSecondary,.journalHow,.journalLightAction{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-weight:620;line-height:1.3}
-.journalPrimary,.journalLightAction{border:5px solid transparent;background-clip:padding-box;border-radius:11px;padding:5px 12px}
-.journalPrimary{margin-left:-5px;background-color:var(--app-text);color:var(--app-bg);font-size:14px}
-.journalSecondary{color:var(--app-text);font-size:13px;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:5px}
-.journalHow{font-size:12px;font-weight:520;color:var(--app-muted);margin-top:3px}
-.journalPreview{background:var(--app-panel);border:1px solid var(--app-line);border-radius:17px;padding:20px 19px 5px;min-width:0}
-.journalPreviewHeading{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.journalPrimary,.journalSecondary,.journalLightAction{border-radius:11px;padding:10px 15px;font-size:14px}
+.journalPrimary{background:var(--journal-ink);color:white}
+.journalSecondary{border:1px solid var(--app-line);color:var(--app-text)}
+.journalHow{font-size:13px;font-weight:530;color:var(--app-muted);margin-top:5px}
+.journalPreview{background:var(--app-panel);border:1px solid var(--app-line);border-radius:20px;padding:20px 20px 10px;min-width:0;box-shadow:0 5px 0 -2px var(--app-soft),0 6px 0 -2px var(--app-line),0 20px 50px -22px #26174040}
+.journalPreviewHeading{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.journalPreviewHeading>span:last-child{margin-left:auto;color:var(--app-muted);font-size:12px}
+.previewFormula{margin:0;color:#e1d9f5;font:italic 20px/1.5 Georgia,serif;letter-spacing:0}
+.quickChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quickChoices button{font:20px Georgia,serif;color:white;border:1px solid #a499b4;border-radius:9px;min-height:46px}
+.quickChoices button:is(:hover,:focus-visible){background:#ffffff19}
+.quickChoices button[aria-pressed=true]{color:var(--journal-dark);background:var(--journal-accent);border-color:transparent}
+#answerHint{min-height:66px;display:flex;gap:8px;align-items:center;color:var(--app-muted);font-size:14px;padding:10px 0}
+#answerHint.correct{color:var(--app-link);font-weight:650}
+.penTry{min-height:48px;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--app-link);font-size:14px;border-top:1px solid var(--app-line);padding-top:5px;font-weight:640}
+.penTry svg:last-child{margin-left:auto}
 .journalProfileMark,.journalAvatar{display:grid;place-items:center;flex:none;border-radius:50%}
 .journalProfileMark{width:36px;height:36px;background:#e9dfed;color:#5e4770}
 .journalPreviewHeading h2{font-size:15px;font-weight:680;line-height:1.35}
-.journalPreviewHeading p,.journalDate{color:var(--app-muted);font-size:12px;line-height:1.5}
+.journalDate{color:var(--app-muted);font-size:12px;line-height:1.5}
 .journalHome{max-width:930px;margin:4px auto 18px}
 .journalHeadline{display:flex;align-items:end;justify-content:space-between;gap:9px;padding:2px 0 19px}
 .journalHeadline h1{display:block;font-size:clamp(29px,3.5vw,44px);font-weight:740;line-height:1.2;margin:4px 0 0}
@@ -55,12 +66,11 @@
   line-height:1.38;font-weight:400;letter-spacing:-.033em;margin:19px 0 18px;white-space:pre-line;
 }
 .journalPremise{display:block;color:#e2d7e5;font-size:.65em;font-weight:400;line-height:1.45;letter-spacing:0;margin-bottom:4px}
-.journalFocusFoot{gap:10px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #ffffff26;padding-top:6px}
-.journalFocusFoot small,.journalPreviewFoot{color:#e0d4e2;font-size:12px}
-.journalLightAction{background-color:var(--journal-accent);color:#37332b;font-size:13px;margin-right:-5px}
-.journalPreview .journalFocus{border-radius:9px;padding:17px 18px 14px}
-.journalPreview .journalQuestion{font-size:clamp(23px,2.1vw,30px);margin:15px 0}
-.journalPreviewFoot{border-top:1px solid #ffffff26;padding-top:9px}
+.journalFocusFoot{gap:10px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #ffffff26;padding-top:12px}
+.journalFocusFoot small{color:#e0d4e2;font-size:12px}
+.journalLightAction{background-color:var(--journal-accent);color:#37332b;font-size:13px;margin-right:0}
+.journalPreview .journalFocus{border-radius:13px;padding:24px}
+.journalPreview .journalQuestion{font-size:clamp(23px,2.1vw,30px);margin:8px 0 23px}
 .journalStream{margin:23px 0 0}
 .journalSectionTitle{font-size:17px;font-weight:710;line-height:1.45;margin:0 0 6px}
 .journalEvent{color:var(--app-text);width:100%;min-height:62px;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:12px 2px;border-bottom:1px solid var(--app-line)}
@@ -82,16 +92,23 @@
 .journalNoteLabel{font-size:12px;font-weight:600;color:var(--app-link);display:flex;align-items:center;gap:6px}
 .journalNoteRow strong{font-weight:630;font-size:15px;line-height:1.5}
 .journalNoteRow small{font-size:12px;line-height:1.4;color:var(--app-muted)}
-.journalPreview .journalEvent{padding:11px 0;min-height:58px;gap:9px}
-.journalPreview .journalAvatar{width:29px;height:29px}
-.journalPreview .journalEventCopy>strong{font-size:14px}
+.journalTask{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-bottom:1px solid var(--app-line)}
+.journalTask .journalNoteRow{border:0}
+.taskCheck{width:44px;height:44px;position:relative;color:var(--app-link);font-weight:650;font-size:12px}
+.taskCheck::before{content:"";border:1px solid var(--app-line);border-radius:50%;position:absolute;inset:3px}
+.taskCheck[aria-pressed=true]::before{background:var(--app-link);border-color:var(--app-link)}
+.taskCheck svg{position:relative}
+.taskCheck[aria-pressed=true] svg{color:var(--app-panel)}
+.journalNoteRow progress,.weekMeter{appearance:none;display:block;width:100%;height:6px;accent-color:var(--app-link);background:var(--app-line);border-radius:6px;margin:5px 0;border:0}
+progress::-webkit-progress-bar{background:var(--app-line);border-radius:6px}
+progress::-webkit-progress-value{background:var(--app-link);border-radius:6px}
 @media(hover:hover){
-  .journalPrimary:hover{background-color:var(--app-link);color:var(--app-panel)}
+  .journalPrimary:hover{background-color:#60489e;color:white}
   .journalLightAction:hover{background-color:#f8ffd2;color:#302d28}
   .journalSecondary:hover,.journalHow:hover,.journalNoteRow:hover strong,.journalEvent:hover:is(button) strong{color:var(--app-link)}
 }
 @media(prefers-color-scheme:dark){
-  .journalWelcome,.journalHome{--journal-dark:#2d2733}
+  .journalWelcome,.journalHome{--journal-dark:#30293e;--journal-ink:#664ea4}
   .journalIntro h1 em::before{background:#575f35}
   .journalProfileMark,.journalAvatar.lilac{background:#372c41;color:#dbc4ed}
   .journalAvatar.sage{background:#24392d;color:#b0d9c0}
@@ -99,7 +116,6 @@
 }
 @media(min-width:761px) and (max-width:980px){
   .journalWelcome{gap:22px}
-  .journalBreak{display:none}
   .journalPrimary{font-size:13px}
 }
 @media(max-width:760px){
@@ -107,16 +123,15 @@
   .journalWelcome{display:block;margin:12px 0 0}
   .journalIntro h1{font-size:clamp(31px,9.6vw,43px);line-height:1.25;letter-spacing:-.065em}
   .journalIntro h1 br{display:none}
-  .journalIntro h1 em{margin-left:.18em}
   .journalIntro>p{margin:10px 0 9px;font-size:14px;line-height:1.55}
-  .journalBreak{display:none}
-  .journalWelcomeActions{gap:0 12px}
+  .journalWelcomeActions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .journalPrimary,.journalSecondary{font-size:13px;padding:9px 4px;gap:3px}
   .journalHow{margin:0}
   .journalPreview{margin-top:8px;padding:14px 13px 2px;border-radius:13px}
   .journalPreviewHeading{margin-bottom:11px}
-  .journalFocus{padding:16px 17px 5px;border-radius:11px}
+  .journalFocus{padding:16px 17px 13px;border-radius:11px}
   .journalFocus .journalQuestion{font-size:clamp(22px,6.1vw,29px);margin:14px 0 12px}
-  .journalFocusFoot{padding-top:2px}
+  .journalFocusFoot{padding-top:10px}
   .journalPreview .journalFocus{padding:14px 15px 12px}
   .journalPreview .journalQuestion{font-size:22px}
   .journalHeadline{padding-bottom:13px}
@@ -124,27 +139,47 @@
   .journalLayout{display:block}
   .journalStream{margin-top:18px}
   .journalEvent{padding:11px 0;gap:10px}
-  .journalSide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;padding:0 0 11px;margin:17px 0 0;border-left:0;border-bottom:1px solid var(--app-line)}
+  .journalSide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding:0 0 11px;margin:17px 0 0;border-left:0;border-bottom:1px solid var(--app-line)}
   .journalSide>.journalSectionTitle{grid-column:1/-1;margin-bottom:3px}
   .journalNoteRow{display:block;padding:3px 0 2px;border:0;align-self:start}
-  .journalNoteRow+.journalNoteRow{border-left:1px solid var(--app-line);padding-left:12px}
-  .journalNoteRow:only-of-type{grid-column:1/-1}
+  .journalTask{grid-column:1/-1;grid-row:2;padding:4px 0 10px;margin-bottom:3px}
+  .journalSide>.journalNoteRow:has(progress){grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin-top:4px}
+  .journalNoteRow progress{grid-column:1/-1}
+  .journalSide>.journalNoteRow:has(progress) strong{font-size:12px}
+  .journalSide>.journalNoteRow:only-of-type{grid-column:1/-1}
   .journalNoteLabel{font-size:11px;gap:4px}
   .journalNoteRow strong{font-size:14px;margin:3px 0 1px}
   .journalNoteRow small{display:block;font-size:11px}
 }
 @media(max-width:350px){
-  .journalPrimary{padding-inline:9px;font-size:13px}
-  .journalSecondary{font-size:12px}
-  .journalWelcomeActions{gap:0 8px}
+  .journalPrimary,.journalSecondary{font-size:12px}
+  .journalPrimary svg{display:none}
   .journalFocusFoot small{max-width:55%}
 }
 
-.studioPen,.classroomEntry a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-size:14px;font-weight:650}
+.studioPen,.classroomEntry a{display:inline-flex;align-items:center;min-height:44px;gap:6px;color:inherit;text-decoration:none;font-size:14px;font-weight:650}
 .studioPen{padding:7px 9px;border:1px solid currentColor;border-radius:10px;white-space:nowrap}
 .classroomEntry{max-width:940px;margin:12px auto 32px;text-align:right}
 .classroomEntry a{padding:8px 0;font-weight:500}
-@media(max-width:450px){.studioPen{padding:6px;font-size:12px;gap:3px}.studioPen svg{width:14px}.feedHeadTools{gap:4px}.classroomEntry{padding:0 18px}}
+.feedBrand,.feedWordmark,.feedHeadTools,.feedHeadTools>*{white-space:nowrap;flex-shrink:0}
+.studioShort{display:none}
+.studioPen{border-color:var(--app-line);justify-content:center;padding:7px 13px}
+.studyView .feedNavLink[aria-current]{background:var(--app-soft);color:var(--app-link)}
+@media(max-width:525px){
+  .studioPen{font-size:13px;padding:6px 9px;min-width:44px}
+  .feedHeadTools:has(.studioSwitch) :is(.studioPen span,.studioCapture span,.studioExampleLabel,.studioSwitchText){display:none}
+  .feedHeadTools:has(.studioSwitch) .studioPen{border:0}
+  .studioShort{display:inline}
+  .studioSwitch{gap:2px;padding:0 5px;color:var(--app-link)}
+  .studioCapture{min-width:44px}
+  .studyView .feedNavLink[aria-current]{box-shadow:inset 0 2px var(--app-link)}
+}
+@media(max-width:360px){
+  .studyView .feedHeadInner{padding-inline:9px 3px}
+  .feedWordmark{font-size:28px}
+  .studioSwitch svg{display:none}
+  .studioSwitch{padding-inline:2px}
+}
 
 .savedPens{padding:18px 0;margin:16px 0;border-top:1px solid var(--app-line)}
 .savedPens h3{margin-bottom:8px}

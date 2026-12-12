@@ -1,15 +1,21 @@
 import { recognizeLines } from './recognition.mjs'
 import { checkSteps } from './math.mjs'
-import { WIDTH, HEIGHT, MAX_POINTS, MAX_STROKES, MAX_LINES, MAX_FILE_BYTES, newProblem, exportFile, importFile, listProblems, loadProblem, saveProblem } from './notebook.mjs'
+import { WIDTH, HEIGHT, MAX_POINTS, MAX_STROKES, MAX_LINES, MAX_FILE_BYTES, newProblem, exportFile, importFile, listProblems, loadProblem, saveProblem, deleteProblem, undoDelete } from './notebook.mjs'
 
 const el = id => document.getElementById(id)
 const create = (type, text) => Object.assign(document.createElement(type), { textContent: text })
 const canvas = el('ink'), ctx = canvas.getContext('2d')
 let draft = newProblem(), id = '', revision = 0, dirty = false, part = 'original'
 let active = null, candidates = [], busy = false, totalPoints = 0
+let tool = 'pen', lastDeleted = null
+const edits = { original: null, revised: null }
+const emptyHistory = () => ({ undo: [], redo: [] })
 const layer = () => draft[part]
 const say = text => { el('message').textContent = text }
-const status = () => { el('saved-state').textContent = dirty ? '저장 전' : (id ? '기기에 저장됨' : '새 풀이') }
+const status = () => {
+  el('saved-state').textContent = dirty ? '저장 전' : (id ? '기기에 저장됨' : '새 풀이')
+  el('delete-problem').hidden = !id
+}
 function changed() { dirty = true; status(); say('') }
 function leave() { return !dirty || window.confirm('저장하지 않은 변경이 있습니다. 이 풀이를 닫을까요?') }
 window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = true } })
@@ -26,7 +32,7 @@ async function run(operation) {
 async function refreshLibrary() {
   const items = await listProblems()
   const library = el('library')
-  library.replaceChildren(new Option('새 풀이', ''))
+  library.replaceChildren(new Option(location.hash === '#example' ? '예제 풀이' : '새 풀이', ''))
   for (const item of items) library.add(new Option(item.title || '이름 없는 문제', item.id))
   library.value = id
 }
@@ -37,25 +43,61 @@ function updateLink() {
 }
 function openDraft(record, isImported = false) {
   draft = record?.problem || newProblem(); id = record?.id || ''; revision = record?.revision || 0
+  edits.original = emptyHistory(); edits.revised = emptyHistory(); tool = 'pen'
+  el('setup').open = !record || !draft.base
   part = 'original'; dirty = isImported; candidates = []; active = null; el('library').value = id
   updateLink()
+  el('library').options[0].text = isImported ? '불러온 풀이' : '새 풀이'
   el('title').value = draft.title; el('base').value = draft.base
-  updatePhoto(); status(); renderLayer(); say(isImported ? '문제 파일을 열었습니다. 이 기기에 저장할 수 있어요.' : '')
+  updateReference(); updatePhoto(); status(); renderLayer(); say(isImported ? '문제 파일을 열었습니다. 이 기기에 저장할 수 있어요.' : '')
+}
+function updateReference() {
+  el('problem-name').textContent = draft.title.trim() || '문제 원문'
+  el('reference').textContent = draft.base
+  el('reference').parentElement.hidden = !draft.base.trim()
 }
 function updatePhoto() {
   const photo = el('photo')
   if (draft.photo) photo.src = draft.photo
   else photo.removeAttribute('src')
   photo.hidden = !draft.photo; el('photo-empty').hidden = !!draft.photo
+  el('expand-photo').hidden = el('quick-photo').hidden = el('photo-button').hidden = !draft.photo
 }
 for (const field of ['title','base']) {
   el(field).addEventListener('input', event => {
-    draft[field] = event.target.value; changed()
+    draft[field] = event.target.value; changed(); updateReference()
     if (field === 'base') {
       draft.original.checked = false; draft.revised.checked = false; resetCheck()
     }
   })
 }
+let photoTrigger = null
+function openPhoto(event) {
+  if (!draft.photo) return
+  photoTrigger = event.currentTarget
+  el('zoom-image').src = draft.photo; el('zoom-image').classList.remove('actual-size')
+  el('zoom-toggle').setAttribute('aria-pressed', 'false')
+  el('zoom-title').textContent = draft.title || '문제 원문'; el('zoom-base').textContent = draft.base
+  el('photo-dialog').showModal()
+}
+el('expand-photo').onclick = el('quick-photo').onclick = el('photo-button').onclick = openPhoto
+el('close-photo').onclick = () => { el('photo-dialog').close(); photoTrigger?.focus({preventScroll:true}) }
+el('photo-dialog').onclose = () => { photoTrigger?.focus({preventScroll:true}); photoTrigger = null }
+el('zoom-toggle').onclick = () => el('zoom-toggle').setAttribute('aria-pressed', String(el('zoom-image').classList.toggle('actual-size')))
+el('delete-problem').onclick = () => run(async () => {
+  if (!id || !window.confirm(`‘${draft.title || '이름 없는 문제'}’의 저장 기록을 삭제할까요?`)) return
+  const stored = await deleteProblem(id, revision)
+  lastDeleted = { stored, pending: dirty ? draft : null }
+  openDraft(null); el('recovery').hidden = false; await refreshLibrary()
+})
+el('restore-deleted').onclick = () => run(async () => {
+  if (!lastDeleted || !leave()) return
+  const record = await undoDelete(lastDeleted.stored), pending = lastDeleted.pending
+  lastDeleted = null; el('recovery').hidden = true; await refreshLibrary()
+  openDraft(record)
+  if (pending) { openDraft({ ...record, problem: pending },true) }
+  say('삭제한 문제를 되돌렸습니다.')
+})
 el('new').onclick = () => { if (leave()) openDraft(null) }
 el('library').onchange = event => {
   const next = event.target.value
@@ -117,34 +159,75 @@ function paint() {
   for (const stroke of layer().strokes) segment(stroke.points)
 }
 new ResizeObserver(paint).observe(canvas)
-function coords(event) {
-  const rect = canvas.getBoundingClientRect()
+function coords(event, rect) {
   return { x: Math.round(Math.max(0, Math.min(WIDTH, (event.clientX - rect.left) * WIDTH / rect.width))), y: Math.round(Math.max(0, Math.min(HEIGHT, (event.clientY - rect.top) * HEIGHT / rect.height))) }
+}
+function updateInkTools() {
+  el('pen-tool').setAttribute('aria-pressed', String(tool === 'pen'))
+  el('eraser').setAttribute('aria-pressed', String(tool === 'eraser'))
+  el('draw-hint').textContent = tool === 'pen' ? '한 줄에 한 식씩 써 주세요.' : '지울 획을 탭하세요.'
+  el('undo').disabled = !edits[part].undo.length && !layer().strokes.length
+  el('redo').disabled = !edits[part].redo.length
 }
 function renderLayer() {
   for (const tab of document.querySelectorAll('[data-layer]')) tab.setAttribute('aria-pressed', String(tab.dataset.layer === part))
   totalPoints = layer().strokes.reduce((sum,s) => sum+s.points.length,0)
-  el('undo').disabled = !layer().strokes.length; paint(); renderLines()
+  updateInkTools(); paint(); renderLines()
 }
-for (const tab of document.querySelectorAll('[data-layer]')) tab.onclick = () => {
-  if (active || tab.dataset.layer === part) return
-  part = tab.dataset.layer; candidates = []; say(''); renderLayer()
+function switchLayer(next) {
+  if (active || next === part) return
+  part = next; tool = 'pen'; candidates = []; say(''); renderLayer()
+}
+for (const tab of document.querySelectorAll('[data-layer]')) tab.onclick = () => switchLayer(tab.dataset.layer)
+el('pen-tool').onclick = () => { tool = 'pen'; updateInkTools() }
+el('eraser').onclick = () => { tool = 'eraser'; updateInkTools() }
+function storeEdit(change) {
+  const history = edits[part]
+  history.redo.length = 0; history.undo.push(change)
+  if (history.undo.length > 100) history.undo.shift()
+}
+function inkChanged() {
+  layer().checked = false; changed(); resetCheck()
+  // Do not replace the transcription inputs on every pointerdown.
+  if (candidates.length) { candidates = []; renderLines() }
+  updateInkTools()
+}
+function nearestStroke(point, radius) {
+  let selected = -1, minimum = radius * radius
+  for (const [index, stroke] of layer().strokes.entries()) {
+    let from = stroke.points[0]
+    for (const to of stroke.points) {
+      const dx = to.x - from.x, dy = to.y - from.y, length = dx * dx + dy * dy
+      const t = length ? Math.min(1, Math.max(0, ((point.x - from.x) * dx + (point.y - from.y) * dy) / length)) : 0
+      const distance = (point.x - from.x - t * dx) ** 2 + (point.y - from.y - t * dy) ** 2
+      if (distance <= minimum) { selected = index; minimum = distance }
+      from = to
+    }
+  }
+  return selected
 }
 canvas.onpointerdown = event => {
   if (active || event.button !== 0 || !event.isPrimary) return
+  event.preventDefault()
+  const rect = canvas.getBoundingClientRect(), point = coords(event, rect)
+  if (tool === 'eraser') {
+    const index = nearestStroke(point, 10 * WIDTH / rect.width)
+    if (index < 0) return
+    const [stroke] = layer().strokes.splice(index,1)
+    totalPoints -= stroke.points.length; storeEdit({ added:false,index,stroke }); inkChanged(); paint(); return
+  }
   if (totalPoints >= MAX_POINTS || layer().strokes.length >= MAX_STROKES) return say('이 풀이의 필기 공간을 모두 사용했습니다. 식 직접 입력을 이용하세요.')
-  event.preventDefault(); canvas.setPointerCapture(event.pointerId)
-  const point = coords(event), points = [point]
-  active = { id: event.pointerId, points }; layer().strokes.push({ points }); totalPoints++
-  layer().checked = false; candidates = []; renderLines(); el('undo').disabled = false; changed(); dot(point)
+  canvas.setPointerCapture(event.pointerId)
+  const stroke = { points:[point] }, index = layer().strokes.length
+  active = { id:event.pointerId, points:stroke.points, rect }; layer().strokes.push(stroke); totalPoints++
+  storeEdit({added:true,index,stroke}); inkChanged(); dot(point)
 }
 function move(event) {
   if (!active || active.id !== event.pointerId || totalPoints >= MAX_POINTS) return
-  const frame = event.getCoalescedEvents?.() || []
-  const added = [active.points.at(-1)]
+  const frame = event.getCoalescedEvents?.() || [], added = [active.points.at(-1)]
   for (const sample of frame.length ? frame : [event]) {
     if (totalPoints >= MAX_POINTS) break
-    const point = coords(sample), last = added.at(-1)
+    const point = coords(sample, active.rect), last = added.at(-1)
     if (point.x === last.x && point.y === last.y) continue
     added.push(point); active.points.push(point); totalPoints++
   }
@@ -153,10 +236,20 @@ function move(event) {
 canvas.onpointermove = move
 canvas.onpointerup = event => { if (active?.id === event.pointerId) { move(event); active = null } }
 canvas.onlostpointercapture = canvas.onpointercancel = event => { if (active?.id === event.pointerId) active = null }
-el('undo').onclick = () => {
-  if (active || !layer().strokes.length) return
-  layer().strokes.pop(); layer().checked = false; candidates = []; changed(); renderLayer()
+function editHistory(forward) {
+  if (active) return
+  const history = edits[part], strokes = layer().strokes
+  const stack = forward ? history.redo : history.undo
+  const change = stack.pop() || (!forward && strokes.length ? {added:true,index:strokes.length-1,stroke:strokes.at(-1)} : null)
+  if (!change) return
+  if (change.added === forward) { strokes.splice(change.index,0,change.stroke); totalPoints += change.stroke.points.length }
+  else { strokes.splice(change.index,1); totalPoints -= change.stroke.points.length }
+  const opposite = forward ? history.undo : history.redo
+  opposite.push(change)
+  inkChanged(); paint()
 }
+el('undo').onclick = () => editHistory(false)
+el('redo').onclick = () => editHistory(true)
 
 function resetCheck() {
   el('confirmed').checked = false; el('check').disabled = true; el('hints').hidden = true; el('hint-list').replaceChildren()
@@ -167,6 +260,14 @@ function renderHints() {
     const li = create('li', `${layer().lines[index]} · ${result.hint}`); li.dataset.status = result.status; return li
   })
   el('hint-list').replaceChildren(...items); el('hints').hidden = !items.length
+  el('revise').hidden = part !== 'original' || !results.some(row => row.status === 'different')
+  el('revise').textContent = draft.revised.lines.length || draft.revised.strokes.length ? '고친 풀이와 비교' : '원래 풀이를 복사해 고치기'
+}
+el('revise').onclick = () => {
+  if (!draft.revised.strokes.length && !draft.revised.lines.length) {
+    draft.revised = structuredClone(draft.original); draft.revised.checked = false; edits.revised = emptyHistory(); changed()
+  }
+  switchLayer('revised'); el('ink').scrollIntoView({block:'center'})
 }
 function renderLines() {
   const nodes = layer().lines.map((line,index) => {
@@ -185,13 +286,31 @@ function renderLines() {
     const symbols = candidates[index]?.symbols
     if (symbols?.length) {
       const choices = create('div',''); choices.className = 'candidates'
-      symbols.forEach((symbol, position) => {
-        for (const alternative of symbol.candidates.filter(text => text !== symbol.text)) {
-          const button = create('button',`${position+1}번째 ${symbol.text} → ${alternative}`); button.type='button'
-          button.onclick = () => { symbol.text=alternative; layer().lines[index]=symbols.map(s=>s.text).join(''); layer().checked=false; changed(); renderLines() }
-          choices.append(button)
+      const positions = symbols.map((symbol,position) => ({symbol,position})).filter(({symbol}) => symbol.candidates.some(value => value !== symbol.text))
+      const alternatives = create('div',''); alternatives.className = 'candidate-options'
+      let select
+      function showOptions() {
+        alternatives.replaceChildren()
+        const selected = select ? positions.filter(item => item.position === Number(select.value)) : positions
+        for (const {symbol,position} of selected) {
+          for (const alternative of symbol.candidates.filter(text => text !== symbol.text)) {
+            const button = create('button',`${position+1}번째 ${symbol.text} → ${alternative}`)
+            button.type = 'button'
+            button.onclick = () => {
+              symbol.text = alternative; layer().lines[index] = symbols.map(s=>s.text).join(''); input.value = layer().lines[index]
+              if (select) select.selectedOptions[0].textContent = `${position+1}번째 · ${alternative}`
+              layer().checked = false; changed(); resetCheck(); showOptions(); (select || input).focus({preventScroll:true})
+            }
+            alternatives.append(button)
+          }
         }
-      })
+      }
+      if (positions.length > 2) {
+        const label = create('label','수정할 기호'); select = create('select','')
+        for (const {symbol,position} of positions) select.add(new Option(`${position+1}번째 · ${symbol.text}`,position))
+        select.onchange = showOptions; label.append(select); choices.append(label)
+      }
+      showOptions(); choices.append(alternatives)
       row.append(choices)
     }
     return row
@@ -215,7 +334,7 @@ el('manual').onclick = el('add-line').onclick = addLine
 el('confirmed').onchange = event => { el('check').disabled=!event.target.checked; if (!event.target.checked) { layer().checked=false; changed(); resetCheck() } }
 el('check').onclick = () => {
   if (!el('confirmed').checked) return
-  if (!draft.base.trim()) { say('문제의 출발식을 입력하고 원문과 대조하세요.'); el('base').focus(); return }
+  if (!draft.base.trim()) { say('문제의 출발식을 입력하고 원문과 대조하세요.'); el('setup').open = true; el('base').focus(); return }
   if (layer().lines.some(line=>!line.trim())) return say('빈 줄에 식을 입력하거나 줄을 삭제하세요.')
   layer().checked=true; changed(); renderHints()
 }
@@ -273,6 +392,7 @@ function exampleProblem() {
 function openExample() {
   openDraft({problem:exampleProblem()})
   history.replaceState(null, '', '#example')
-  say('예제 풀이를 열었습니다. 출발식과 각 줄을 대조한 뒤 풀이 확인을 누르세요.')
+  el('library').options[0].text = '예제 풀이'
+  el('saved-state').textContent = ''
 }
 el('example').onclick=()=>{if(leave()) openExample()}

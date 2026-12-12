@@ -95,13 +95,31 @@ export function weekGuideAction(profile,state){
   if(!doc?.prep)return ''
   return '<div class="schoolPrep"><b>'+h(profile.schoolName)+' · '+doc.year+'학년도 '+(doc.year===profile.year?'요강으로 점검':'전년도 참고 활동')+'</b><p>'+h(doc.prep)+'</p></div>'
 }
-export function planScreen(profile,data,state){
+function weekCard(week, completed, open, profile, state){
+  // A recommendation may change with a new score. Reopen the activity actually completed.
+  const item=completed||week
+  const label=completed?'완료 취소':'이번 주차 완료'
+  const result=completed?'<small>'+h(completed.date)+' 완료</small>':''
+  return '<details class="planWeek" data-week="'+week.week+'"'+(open?' open':'')+'>'+
+    '<summary><span>'+item.week+'주차</span><strong>'+h(item.title)+'</strong>'+
+    (completed?'<span class="weekDone">'+icon('check',14)+' 완료</span>':'')+icon('down',14)+'</summary>'+
+    '<div><p>'+h(item.activity)+'</p><dl><dt>횟수</dt><dd>'+h(item.frequency)+'</dd><dt>확인 기준</dt><dd>'+h(item.check)+'</dd></dl>'+
+    (week.week===4?'<div id="planSchoolAction">'+weekGuideAction(profile,state)+'</div>':'')+
+    '<div class="weekActions">'+result+'<button type="button" class="weekCheck" data-act="toggleWeek" data-id="'+week.week+'" aria-label="'+week.week+'주차 '+label+'">'+icon('check',16)+label+'</button></div></div></details>'
+}
+
+export function planScreen(profile,data,state,expandedWeeks){
   const result=recommend(profile,data)
+  const done=new Map(data.completedWeeks?.map(item=>[item.week,item]))
+  const firstOpen=result.weeks.find(item=>!done.has(item.week))?.week??4
+  const weeks=result.weeks.map(item=>weekCard(item,done.get(item.week),
+    expandedWeeks?expandedWeeks.includes(item.week):item.week===firstOpen,profile,state)).join('')
   const aim=[profile.schoolName==='미정'?'목표 학교 미정':profile.schoolName,profile.major&&profile.major!=='미정'?profile.major:'',profile.year+'학년도'].filter(Boolean).join(' · ')
   return '<div class="planGrid"><section class="planColumn"><div class="guideHeading"><p class="planStep">'+h(profile.grade+' · '+profile.level+' · '+profile.field)+'</p>'+action('planEdit','목표 수정')+'</div><h1>나의 4주 학습 계획</h1><p class="planIntro">'+h(aim)+'</p>'+
     (profile.schoolId!=='undecided'?'<a class="guideJump" href="#school-guide">입시요강 보기 ↓</a>':'')+
     '<div class="planFocus"><span>이번 달 집중할 과목</span><h2>'+h(result.focus)+'</h2><p>'+h(result.goal)+'</p></div>'+
-    '<h2 class="planSubhead">주차별 할 일</h2>'+result.weeks.map((w,i)=>'<details class="planWeek"'+(i===0?' open':'')+'><summary><span>'+w.week+'주차</span><strong>'+h(w.title)+'</strong>'+icon('down',14)+'</summary><div><p>'+h(w.activity)+'</p><dl><dt>횟수</dt><dd>'+h(w.frequency)+'</dd><dt>확인 기준</dt><dd>'+h(w.check)+'</dd></dl>'+(w.week===4?'<div id="planSchoolAction">'+weekGuideAction(profile,state)+'</div>':'')+'</div></details>').join('')+
+    '<div class="weekHeading"><h2 class="planSubhead">주차별 할 일</h2><span>'+done.size+' / 4주 완료</span></div>'+
+    '<progress class="weekMeter" max="4" value="'+done.size+'" aria-label="완료한 주차"></progress>'+weeks+
     '<details class="planWhy"><summary>이 계획을 추천한 이유</summary><p>'+h(result.reason)+'</p>'+result.evidence.map(e=>'<p>'+h(e)+'</p>').join('')+'</details></section>'+
     '<aside id="school-guide" class="planGuide" aria-label="학교 공식 입학자료">'+guidePanel(profile,state)+'</aside></div>'
 }
