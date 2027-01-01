@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Hoon Study · 네 가지 iPad 학습실</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<main id="gallery">
+<header class="row"><div class="logo"><i>h</i> Hoon Study</div><span>iPad 화면 비교　 /　02</span></header>
+<div class="intro"><div><div class="label">영상 강의와 필기</div><h1>어떤 공부방이 편한가요?</h1></div>
+<p>같은 수학 강의를 네 가지 공간에 담았어요.<br>영상을 보며 필기하고, 이어서 다른 문제를 풀어 보세요.</p></div>
+<div id="cards"></div>
+<footer><b>체험 안내</b>　버튼을 눌러 한 화면씩 살펴보세요. 네 시안에서 강의 시점과 메모, 답안이 이어져요. 직접 만든 예제 영상과 가상 학습 기록을 사용해요. 강의는 한국어 합성 음성으로 들을 수 있어요. 실제 EBS 계정이나 AI에 연결하지 않아요. 필기와 입력은 새로고침하면 사라져요.</footer>
+</main>
+<div id="studio" hidden>
+<div id="compare">
+<button data-action="home" class="minor" aria-label="‹ 전체 시안 목록으로 돌아가기">‹ 전체 시안</button>
+<div id="sets"></div><button class="minor" data-action="expand">집중 보기</button>
+</div>
+<div id="workspace"></div>
+</div>
+<dialog id="dialog" aria-labelledby="dt"><div class="row"><h2 id="dt"></h2><button class="symbol" data-action="close" aria-label="닫기">✕</button></div><div id="inside"></div></dialog>
+<output id="toast" hidden></output>
+<script>/*JS*/</script>
+</body></html>

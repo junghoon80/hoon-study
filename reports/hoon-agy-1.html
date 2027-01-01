@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoon Study · 시안 1 (아날로그 모눈 노트 &amp; 사이드 코치)</title>
+<style>
+.rail-tag{color:#c3d1e6!important}button:focus-visible{outline:3px solid #bf581b;outline-offset:1px}
+  :root {
+    --desk: #e8e2d5;
+    --paper: #fcfaf4;
+    --paper-edge: #dfd6c3;
+    --ink: #1e2329;
+    --ink-soft: #596069;
+    --navy: #1c4470;
+    --navy-soft: #e9f0f7;
+    --terra: #b84a32;
+    --terra-soft: #faeae5;
+    --sage: #2d6a4f;
+    --sage-soft: #e7f3ec;
+    --gold: #a9781b;
+    --gold-soft: #fcf4df;
+    --line: #d9d1c0;
+    --shadow: 0 10px 30px rgba(34, 28, 18, 0.12);
+    --radius: 14px;
+    --font: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --serif: "Iowan Old Style", "AppleMyungjo", "Batang", "Noto Serif KR", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--desk);
+    color: var(--ink);
+    font: 14px/1.5 var(--font);
+    word-break: keep-all;
+  }
+
+  .app {
+    display: grid;
+    grid-template-rows: 50px minmax(0, 1fr);
+    height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 10px 10px;
+    gap: 8px;
+  }
+
+  /* Slim Top Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 6px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: var(--navy);
+    color: #fff;
+    display: grid; place-items: center;
+    font: 700 15px/1 var(--serif);
+    box-shadow: inset -3px 0 0 rgba(255,255,255,0.22);
+    flex-shrink: 0;
+  }
+  .crumb {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .crumb strong { font-size: 15px; letter-spacing: -0.02em; }
+  .crumb span { color: var(--ink-soft); font-size: 12.5px; }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f5f0e4;
+    color: var(--ink);
+    border: 1px solid var(--paper-edge);
+    white-space: nowrap;
+  }
+  .pill.streak { background: var(--gold-soft); border-color: #e6d19a; color: #7a550d; }
+  .pill.lock { background: #fff; color: var(--navy); border-color: #c6d4e3; }
+  .pill.hint-used { background: var(--terra-soft); border-color: #e6b8ad; color: var(--terra); }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--paper-edge);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-weight: 600;
+    transition: background .15s, border-color .15s, transform .06s;
+  }
+  button:active { transform: translateY(1px); }
+  button:focus-visible, input:focus-visible { outline: 2.5px solid var(--navy); outline-offset: 2px; }
+  .btn-primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #16375a; }
+
+  /* Main Split: Paper Sheet (Left 68%) + Quiet Coach (Right 32%) */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 368px;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  /* Left: Paper Notebook Sheet */
+  .notebook {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--paper-edge);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* Subtle binder holes on left margin */
+  .notebook::before {
+    content: "";
+    position: absolute;
+    left: 11px; top: 96px; bottom: 86px;
+    width: 10px;
+    background-image: radial-gradient(circle, #dfd8c8 4.2px, transparent 4.8px);
+    background-size: 10px 44px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Red vertical margin rule */
+  .notebook::after {
+    content: "";
+    position: absolute;
+    left: 34px; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(184, 74, 50, 0.2);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .problem-header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px 11px 48px;
+    background: linear-gradient(180deg, #fffdf8 0%, #faf6ec 100%);
+    border-bottom: 1.5px solid #dfd7c6;
+  }
+  .problem-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .badge {
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge.warn { background: var(--terra-soft); color: var(--terra); }
+  .problem-text {
+    margin: 0;
+    font: 600 18.5px/1.38 var(--serif);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+    font-size: 1.08em;
+    padding: 0 2px;
+  }
+  .header-tools {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mini-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #d5ccb8;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .mini-btn[aria-pressed="true"] {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  /* Optional Graph Strip inside paper */
+  .graph-drawer {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 18px 8px 48px;
+    background: #f5f2ea;
+    border-bottom: 1px dashed #d3c9b4;
+  }
+  .graph-drawer[hidden] { display: none; }
+  .graph-drawer svg { width: 220px; height: 116px; flex-shrink: 0; background: #fff; border: 1px solid #ddd4c0; border-radius: 8px; }
+  .graph-caption { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  .graph-caption strong { color: var(--navy); }
+
+  /* Writing Stage */
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    overflow: hidden;
+    background-color: var(--paper);
+  }
+  .stage.grid {
+    background-image:
+      linear-gradient(to right, rgba(72, 108, 145, 0.085) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(72, 108, 145, 0.085) 1px, transparent 1px),
+      linear-gradient(to right, rgba(72, 108, 145, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(72, 108, 145, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  }
+  .stage.lined {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(72, 108, 145, 0.17) 39px 40px);
+  }
+  .stage.blank { background-image: none; }
+
+  /* Handwritten intermediate sample SVG (behind user ink) */
+  .sample-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity .2s ease;
+  }
+  .sample-layer.hidden { opacity: 0; }
+
+  .blank-guide {
+    position: absolute;
+    right: 26px;
+    bottom: 84px;
+    font-size: 12px;
+    color: rgba(89, 96, 105, 0.55);
+    pointer-events: none;
+    z-index: 1;
+    border: 1px dashed rgba(89, 96, 105, 0.28);
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(252, 250, 244, 0.7);
+  }
+
+  canvas#inkCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  canvas#inkCanvas.eraser-cursor { cursor: cell; }
+
+  .pencil-status {
+    position: absolute;
+    left: 46px;
+    top: 8px;
+    z-index: 4;
+    font-size: 11px;
+    color: var(--ink-soft);
+    background: rgba(252, 250, 244, 0.88);
+    border: 1px solid rgba(217, 209, 192, 0.9);
+    border-radius: 6px;
+    padding: 2px 7px;
+    pointer-events: none;
+  }
+
+  /* Floating GoodNotes-style Pen Dock */
+  .pen-dock {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    background: rgba(255, 254, 250, 0.96);
+    border: 1px solid #d5ccb7;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(34, 28, 18, 0.16);
+    max-width: calc(100% - 20px);
+    overflow-x: auto;
+  }
+  .dock-sep { width: 1px; height: 24px; background: #dfd8c7; margin: 0 3px; flex-shrink: 0; }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 9px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .tool-btn:hover { background: #f2ede0; color: var(--ink); }
+  .tool-btn[aria-pressed="true"] {
+    background: var(--navy-soft);
+    border-color: #b7cce1;
+    color: var(--navy);
+  }
+  .tool-btn svg { width: 16px; height: 16px; }
+  .swatch {
+    width: 22px; height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #bfb5a1;
+    flex-shrink: 0;
+  }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--navy); transform: scale(1.08); }
+  .width-dot {
+    width: 26px; height: 26px;
+    padding: 0;
+    display: grid; place-items: center;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+  }
+  .width-dot span { display: block; border-radius: 50%; background: var(--ink); }
+  .width-dot[aria-pressed="true"] { background: #f1ece0; border-color: #cfc5b0; }
+
+  /* Right: Quiet Side Coach */
+  .coach {
+    display: flex;
+    flex-direction: column;
+    background: #f8f5ee;
+    border: 1px solid var(--paper-edge);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    min-height: 0;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px;
+    gap: 4px;
+    background: #efe9dc;
+    border-bottom: 1px solid var(--paper-edge);
+  }
+  .tab-btn {
+    padding: 8px 6px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .tab-btn[aria-selected="true"] {
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .panel[hidden] { display: none; }
+
+  .note-card {
+    background: #fff;
+    border: 1px solid #e2dac9;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .note-card h3 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .note-card p { margin: 0; font-size: 13px; color: #363d45; line-height: 1.55; }
+
+  .hint-item {
+    border: 1px solid #ddd4c0;
+    border-radius: 11px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .hint-trigger {
+    width: 100%;
+    text-align: left;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .hint-trigger:hover { background: #f8f5ed; }
+  .hint-trigger .step-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    margin-right: 6px;
+  }
+  .hint-body {
+    padding: 10px 12px 12px;
+    border-top: 1px dashed #e2dac9;
+    background: #fcfaf4;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #2b333c;
+  }
+  .hint-body[hidden] { display: none; }
+
+  .ask-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    padding: 5px 9px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: #f3efe6;
+    border: 1px solid #d9d0bd;
+    color: #3a4048;
+  }
+  .chip:hover { background: var(--navy-soft); border-color: #b7cce1; color: var(--navy); }
+  .ai-reply {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: var(--navy-soft);
+    border-left: 3px solid var(--navy);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #1c324a;
+  }
+  .ai-reply[hidden] { display: none; }
+
+  /* Past mistakes timeline */
+  .mistake {
+    border: 1px solid #e2d8c5;
+    border-radius: 12px;
+    padding: 11px 12px;
+    background: #fff;
+  }
+  .mistake.active {
+    border-color: var(--terra);
+    background: #fffaf8;
+  }
+  .mistake-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+  .mistake-quote {
+    margin: 5px 0 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--terra-soft);
+    color: #7d2c1b;
+    font-size: 12.5px;
+  }
+  .recheck-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .rc-step {
+    padding: 6px 4px;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #e0d8c6;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: #f9f6ef;
+  }
+  .rc-step.done { background: var(--sage-soft); border-color: #a9d2ba; color: var(--sage); }
+  .rc-step.now { background: var(--gold-soft); border-color: #dfc47f; color: #7a550d; }
+
+  /* Answer / Submit Panel */
+  .ans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .field input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1.5px solid #d5ccb8;
+    border-radius: 9px;
+    font: 700 16px var(--mono);
+    text-align: center;
+    background: #fff;
+    color: var(--ink);
+  }
+  .feedback-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    border: 1px solid transparent;
+  }
+  .feedback-box[hidden] { display: none; }
+  .feedback-box.ok { background: var(--sage-soft); border-color: #9ecfb4; color: #1d4d38; }
+  .feedback-box.warn { background: var(--terra-soft); border-color: #e4b1a6; color: #7a2c1c; }
+
+  .solution-box {
+    margin-top: 8px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: #fffdf8;
+    border: 1px solid #d9d0bd;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .solution-box[hidden] { display: none; }
+  .ans-final {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .coach-footer {
+    padding: 9px 14px;
+    border-top: 1px solid #e1d9c8;
+    background: #f2ede1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 980px) {
+    html, body { height: auto; }
+    .app { height: auto; min-height: 100vh; grid-template-rows: auto auto; }
+    header { flex-wrap: wrap; padding: 8px 4px; }
+    .workspace { grid-template-columns: 1fr; }
+    .stage { min-height: 460px; }
+    .problem-header { padding-left: 16px; flex-wrap: wrap; }
+    .notebook::before, .notebook::after { display: none; }
+    .pencil-status { left: 12px; }
+    .coach { max-height: none; }
+  }
+@media(max-width:980px){.app,.workspace{grid-template-columns:minmax(0,1fr)}.notebook,.coach,.top-actions,.brand,.crumb,.workspace,.problem-header>*{min-width:0}.top-actions,.header-tools{flex-wrap:wrap}.crumb span{display:none}.pen-dock{width:94%;height:auto;justify-content:center;flex-wrap:wrap;overflow:visible;max-width:590px;row-gap:5px}.dock-sep{display:none}.pen-dock>*{flex-shrink:0}.pencil-status{top:4px}.stage{min-width:0}.problem-header{padding-right:12px}.pen-dock button{min-height:32px}.tool-btn{padding:0 6px}.stage .pad-note{display:none}}@media(max-width:720px){.blank-guide{display:none}.stage .sample-layer{top:18px}.pen-dock .swatch,.pen-dock .width-dot{min-height:25px;height:25px;width:25px}} .problem-meta .badge.warn{color:#923320} </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo-mark">H</div>
+      <div class="crumb">
+        <strong>Hoon Study · 시안 1 (모눈 연습장)</strong>
+        <span>공통수학1 · 이차방정식과 이차함수</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill streak" id="streakPill">무힌트 연속 1 / 3</span>
+      <span class="pill lock" id="ansStatePill">정답 숨김</span>
+      <span class="pill hint-used" id="hintCountPill" hidden>힌트 0개 사용</span>
+      <button class="btn-primary" id="jumpSubmitBtn" type="button">풀이 제출 · 확인</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Wide Paper Notebook -->
+    <section class="notebook" aria-label="수학 모눈 필기판">
+      <div class="problem-header">
+        <div>
+          <div class="problem-meta">
+            <span class="badge">재확인 대상 · +3일</span>
+            <span class="badge warn">지난 오답: 최댓값 구간 누락</span>
+            <span>2027 고1 개인 노트</span>
+          </div>
+          <p class="problem-text">
+            <span class="math-inline">0 ≤ x ≤ 3</span>일 때, 이차함수
+            <span class="math-inline">y = x² − 4x + 5</span>의 최댓값과 최솟값을 구하세요.
+          </p>
+        </div>
+        <div class="header-tools">
+          <button class="mini-btn" id="toggleGraphBtn" type="button" aria-pressed="false">그래프 보조</button>
+          <button class="mini-btn" id="toggleSampleBtn" type="button" aria-pressed="true">손글씨 예시</button>
+          <button class="mini-btn" id="paperStyleBtn" type="button">모눈</button>
+        </div>
+      </div>
+
+      <div class="graph-drawer" id="graphDrawer" hidden>
+        <svg viewBox="0 0 220 116" role="img" aria-label="제한된 구간이 표시된 이차함수 개형">
+          <!-- axes -->
+          <line x1="26" y1="98" x2="205" y2="98" stroke="#9aa3ad" stroke-width="1"/>
+          <line x1="42" y1="10" x2="42" y2="108" stroke="#9aa3ad" stroke-width="1"/>
+          <!-- interval shading [0, 3] -->
+          <rect x="42" y="14" width="108" height="84" fill="#1c4470" fill-opacity="0.06"/>
+          <!-- axis of symmetry x=2 -->
+          <line x1="114" y1="12" x2="114" y2="98" stroke="#b84a32" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <!-- full curve light dashed (x from -0.4 to 4.1 -> px: 42 + x*36, y -> 98 - y*14) -->
+          <path d="M 27.6 3.5 Q 114 159 189.6 22.2" fill="none" stroke="#b8c3ce" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <!-- active curve [0,3]: (0,5)->(42,28), (1,2)->(78,70), (2,1)->(114,84), (3,2)->(150,70) -->
+          <polyline fill="none" stroke="#1c4470" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+            points="42,28 51,40.3 60,51.2 69,61 78,70 87,76.3 96,80.9 105,83.6 114,84 123,83.6 132,80.9 141,76.3 150,70"/>
+          <circle cx="42" cy="28" r="4" fill="#fcfaf4" stroke="#1c4470" stroke-width="2"/>
+          <circle cx="114" cy="84" r="4" fill="#b84a32"/>
+          <circle cx="150" cy="70" r="4" fill="#fcfaf4" stroke="#1c4470" stroke-width="2"/>
+          <text x="36" y="111" font-size="9" fill="#596069">0</text>
+          <text x="103" y="111" font-size="9" fill="#b84a32" font-weight="bold">축 x=2</text>
+          <text x="147" y="111" font-size="9" fill="#596069">3</text>
+          <text x="15" y="31" font-size="9" fill="#596069">?</text>
+          <text x="122" y="92" font-size="8.5" fill="#b84a32" font-weight="bold">꼭짓점</text>
+        </svg>
+        <div class="graph-caption">
+          <strong>시각 개형만 보여 드려요.</strong><br>
+          파란 실선이 <span class="math-inline">0 ≤ x ≤ 3</span> 구간이에요. 축 <span class="math-inline">x = 2</span>에서 어느 끝점이 더 멀리 떨어져 있는지 먼저 비교한 뒤 값을 직접 계산해 보세요.
+        </div>
+      </div>
+
+      <div class="stage grid" id="paperStage">
+        <div class="pencil-status" id="pencilStatus">입력: 펜·마우스·터치 모두</div>
+
+        <!-- Realistic handwritten-style intermediate work (answer intentionally omitted!) -->
+        <svg class="sample-layer" id="sampleLayer" viewBox="0 0 800 600" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+          <g fill="none" stroke="#244775" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" font-family="'AppleMyungjo', 'Georgia', serif" font-style="italic">
+            <!-- Step label -->
+            <text x="58" y="64" fill="#b84a32" stroke="none" font-size="14" font-style="normal" font-weight="700" opacity="0.78">풀이 1 · 완전제곱식으로 변형 (중간 예시)</text>
+
+            <!-- Hand-like slight slanted math text -->
+            <g transform="translate(64, 114) rotate(-0.8)">
+              <text x="0" y="0" fill="#1d4470" stroke="none" font-size="27">y = x² − 4x + 5</text>
+              <path d="M 52 10 Q 92 22 140 10" stroke="#b84a32" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <text x="148" y="18" fill="#b84a32" stroke="none" font-size="12.5" font-style="normal">반의 제곱 (+4, −4)</text>
+            </g>
+
+            <g transform="translate(92, 168) rotate(0.4)">
+              <text x="0" y="0" fill="#1d4470" stroke="none" font-size="27">= (x² − 4x + 4) − 4 + 5</text>
+            </g>
+
+            <g transform="translate(92, 224) rotate(-0.5)">
+              <text x="0" y="0" fill="#1d4470" stroke="none" font-size="27">= (x − 2)² + 1</text>
+              <!-- Underline highlighting vertex form -->
+              <path d="M 24 9 Q 94 14 166 7" stroke="#1d4470" stroke-width="1.8" stroke-opacity="0.5"/>
+            </g>
+
+            <!-- Margin mini sketch -->
+            <g transform="translate(520, 92)">
+              <rect x="0" y="0" width="218" height="142" rx="10" fill="#fffdf6" fill-opacity="0.72" stroke="#d9cfba" stroke-width="1.2"/>
+              <text x="14" y="24" fill="#596069" stroke="none" font-size="12" font-style="normal" font-weight="700">여백 메모 · 축 위치 체크</text>
+              <line x1="22" y1="86" x2="196" y2="86" stroke="#454d56" stroke-width="1.5"/>
+              <!-- ticks 0, 2, 3 -->
+              <line x1="42" y1="78" x2="42" y2="94" stroke="#1d4470" stroke-width="2"/>
+              <line x1="126" y1="74" x2="126" y2="98" stroke="#b84a32" stroke-width="2.2"/>
+              <line x1="168" y1="78" x2="168" y2="94" stroke="#1d4470" stroke-width="2"/>
+              <text x="38" y="114" fill="#1d4470" stroke="none" font-size="13" font-style="normal">0</text>
+              <text x="114" y="116" fill="#b84a32" stroke="none" font-size="13" font-style="normal" font-weight="700">축 2</text>
+              <text x="164" y="114" fill="#1d4470" stroke="none" font-size="13" font-style="normal">3</text>
+              <!-- distance arcs -->
+              <path d="M 42 64 Q 84 44 126 64" stroke="#2d6a4f" stroke-width="1.6"/>
+              <text x="68" y="48" fill="#2d6a4f" stroke="none" font-size="11.5" font-style="normal">거리 2</text>
+              <path d="M 126 64 Q 147 52 168 64" stroke="#596069" stroke-width="1.4"/>
+              <text x="133" y="48" fill="#596069" stroke="none" font-size="11.5" font-style="normal">거리 1</text>
+            </g>
+
+            <!-- Divider into generous blank student space -->
+            <line x1="58" y1="274" x2="740" y2="274" stroke="#c8bfa9" stroke-width="1.1" stroke-dasharray="6 6"/>
+            <text x="60" y="302" fill="#6d737c" stroke="none" font-size="13" font-style="normal" font-weight="700">↓ 여기서부터 직접 펜으로 마무리해 보세요 (여백 자유 필기)</text>
+            <text x="64" y="346" fill="#8b929c" stroke="none" font-size="21" opacity="0.45">x = 0 → y =</text>
+            <text x="64" y="396" fill="#8b929c" stroke="none" font-size="21" opacity="0.45">x = 2 → y =</text>
+            <text x="64" y="446" fill="#8b929c" stroke="none" font-size="21" opacity="0.45">x = 3 → y =</text>
+          </g>
+        </svg>
+
+        <div class="blank-guide">Apple Pencil · 마우스로 바로 필기하세요</div>
+        <canvas id="inkCanvas" aria-label="손글씨 풀이 캔버스"></canvas>
+
+        <!-- Floating Pen Toolbar -->
+        <div class="pen-dock" role="toolbar" aria-label="펜 도구 모음">
+          <button class="tool-btn" data-tool="pen" aria-pressed="true" type="button" title="만년필">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            펜
+          </button>
+          <button class="tool-btn" data-tool="highlighter" aria-pressed="false" type="button" title="형광펜">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+            형광
+          </button>
+          <button class="tool-btn" data-tool="eraser" aria-pressed="false" type="button" title="지우개">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.5 2.7c.8-.8 2-.8 2.8 0L21 7.4c.8.8.8 2 0 2.8L11.5 20"/></svg>
+            지우개
+          </button>
+          <div class="dock-sep"></div>
+          <button class="swatch" data-color="#1c4470" aria-pressed="true" aria-label="네이비 펜" style="background:#1c4470" type="button"></button>
+          <button class="swatch" data-color="#1e2329" aria-pressed="false" aria-label="차콜 펜" style="background:#1e2329" type="button"></button>
+          <button class="swatch" data-color="#b84a32" aria-pressed="false" aria-label="붉은 첨삭 펜" style="background:#b84a32" type="button"></button>
+          <div class="dock-sep"></div>
+          <button class="width-dot" data-width="2.2" aria-pressed="true" aria-label="가는 굵기" type="button"><span style="width:5px;height:5px"></span></button>
+          <button class="width-dot" data-width="4.2" aria-pressed="false" aria-label="중간 굵기" type="button"><span style="width:9px;height:9px"></span></button>
+          <button class="width-dot" data-width="7.0" aria-pressed="false" aria-label="굵은 굵기" type="button"><span style="width:13px;height:13px"></span></button>
+          <div class="dock-sep"></div>
+          <button class="tool-btn" id="undoBtn" type="button" title="되돌리기">↶ 실행취소</button>
+          <button class="tool-btn" id="redoBtn" type="button" title="다시실행">↷</button>
+          <button class="tool-btn" id="clearBtn" type="button" title="필기 지우기">비우기</button>
+          <div class="dock-sep"></div>
+          <button class="tool-btn" id="penOnlyBtn" aria-pressed="false" type="button" title="Apple Pencil 전용 입력">펜 전용</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Quiet Side Coach -->
+    <aside class="coach" aria-label="학습 코치 노트">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="hints" type="button">AI 힌트</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mistakes" type="button">지난 오답</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="submit" type="button">확인·제출</button>
+      </div>
+
+      <!-- Tab 1: Student-selected AI Hints -->
+      <div class="panel" id="panel-hints" role="tabpanel">
+        <div class="note-card">
+          <h3>필요할 때만 직접 여세요 <span class="badge">답 미공개</span></h3>
+          <p>AI가 먼저 끼어들지 않아요. 막힌 단계만 눌러 질문하면 힌트를 한 줄씩 열어 줘요. 힌트를 열면 이번 풀이는 보조 풀이로 표시돼요.</p>
+        </div>
+
+        <div class="hint-item">
+          <button class="hint-trigger" data-hint="1" aria-expanded="false" type="button">
+            <span><span class="step-tag">1단계</span>표준형으로 바꾸는 기준</span>
+            <span>열기 +</span>
+          </button>
+          <div class="hint-body" hidden>
+            <span class="math-inline">x² − 4x</span>에서 <span class="math-inline">x</span>의 계수 <span class="math-inline">−4</span>의 절반은 <span class="math-inline">−2</span>예요. 제곱한 <span class="math-inline">4</span>를 더하고 바로 빼서 식의 크기를 유지해 보세요.
+          </div>
+        </div>
+
+        <div class="hint-item">
+          <button class="hint-trigger" data-hint="2" aria-expanded="false" type="button">
+            <span><span class="step-tag">2단계</span>꼭짓점이 구간 안에 있나요?</span>
+            <span>열기 +</span>
+          </button>
+          <div class="hint-body" hidden>
+            구한 축 <span class="math-inline">x = 2</span>가 주어진 범위 <span class="math-inline">0 ≤ x ≤ 3</span> 안에 들어가요. 아래로 볼록한 포물선이므로 구간 안의 꼭짓점이 가장 낮은 지점이에요.
+          </div>
+        </div>
+
+        <div class="hint-item">
+          <button class="hint-trigger" data-hint="3" aria-expanded="false" type="button">
+            <span><span class="step-tag">3단계</span>최댓값 후보는 몇 개일까요?</span>
+            <span>열기 +</span>
+          </button>
+          <div class="hint-body" hidden>
+            축 <span class="math-inline">x = 2</span>에서 더 멀리 떨어진 경계값이 더 높게 올라가요. <span class="math-inline">x = 0</span>과 <span class="math-inline">x = 3</span>을 모두 대입해 직접 비교해 보세요.
+          </div>
+        </div>
+
+        <div class="note-card">
+          <h3>AI 튜터에게 내 궁금증 물어보기</h3>
+          <p>자주 막히는 질문을 눌러 소크라테스식 되묻기를 받아 보세요.</p>
+          <div class="ask-chips">
+            <button class="chip" data-ask="sign" type="button">상수항 부호가 헷갈려요</button>
+            <button class="chip" data-ask="end" type="button">x=3만 넣으면 안 되나요?</button>
+            <button class="chip" data-ask="check" type="button">실수 없는지 점검 질문</button>
+          </div>
+          <div class="ai-reply" id="aiReply" hidden></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Past Mistakes & Spaced Review -->
+      <div class="panel" id="panel-mistakes" role="tabpanel" hidden>
+        <div class="note-card">
+          <h3>재확인 경로 · 이차함수 최대·최소</h3>
+          <p>힌트 없이 <strong>서로 다른 날 2회</strong> 맞히면 통과해요. 지난 오답은 변형 문제로 한 번 더 확인해요.</p>
+          <div class="recheck-track" id="recheckTrack">
+            <div class="rc-step done">1차 오답<br>12/28</div>
+            <div class="rc-step now" id="rcNow">재확인<br>오늘</div>
+            <div class="rc-step" id="rcNext">+7일 변형<br>예정</div>
+          </div>
+        </div>
+
+        <div class="mistake active">
+          <div class="mistake-top">
+            <strong style="color:var(--terra)">2026-12-28 · 지난 오답 (유형 일치)</strong>
+            <span class="badge warn">경계 누락</span>
+          </div>
+          <div class="mistake-quote">내 이전 풀이: "꼭짓점 x=2일 때 1, 오른쪽 끝 x=3일 때 2니까 최댓값은 2"</div>
+          <p style="font-size:12.5px;margin:0;color:#4a5159">
+            왼쪽 경계 <span class="math-inline">x = 0</span>이 축에서 거리 2로 더 멀다는 점을 놓쳤어요. 오늘 풀이에서는 세 점 <span class="math-inline">0, 2, 3</span>을 모두 적어 보세요.
+          </p>
+        </div>
+
+        <div class="mistake">
+          <div class="mistake-top">
+            <strong>2026-12-22 · 해결됨</strong>
+            <span class="badge">부호 실수</span>
+          </div>
+          <div class="mistake-quote" style="background:#f3efe6;color:#4e4638">"y = (x−2)² − 1"로 적어 상수항 +5와 −4 계산이 뒤바뀜</div>
+          <p style="font-size:12.5px;margin:0;color:#4a5159">
+            전개해서 원래 상수항과 대조하는 습관으로 1회 재확인 통과했어요.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab 3: Self-check & Reveal Solution -->
+      <div class="panel" id="panel-submit" role="tabpanel" hidden>
+        <div class="note-card">
+          <h3>내 답으로 먼저 확인하기</h3>
+          <p>노트에 계산한 값을 적어 보세요. 흔한 오답이면 어느 줄을 다시 봐야 할지 먼저 짚어 줘요.</p>
+          <div class="ans-grid">
+            <div class="field">
+              <label for="inputMax">최댓값 M</label>
+              <input id="inputMax" type="number" step="any" placeholder="?">
+            </div>
+            <div class="field">
+              <label for="inputMin">최솟값 m</label>
+              <input id="inputMin" type="number" step="any" placeholder="?">
+            </div>
+          </div>
+          <button class="btn-primary" id="checkAnsBtn" style="width:100%" type="button">내 답 점검하기</button>
+          <div class="feedback-box" id="feedbackBox" hidden style="margin-top:10px"></div>
+        </div>
+
+        <div class="note-card">
+          <h3>정답 · 전체 풀이 열람 <span class="badge">처음 숨김</span></h3>
+          <p style="margin-bottom:8px">스스로 끝까지 푼 뒤에만 열어 보세요. 풀이 과정을 대조하고 오늘 복습 상태를 기록해요.</p>
+          <button id="revealBtn" style="width:100%" aria-expanded="false" type="button">정답과 전체 풀이 보기</button>
+          <div class="solution-box" id="solutionBox" hidden>
+            <div>① <span class="math-inline">y = x² − 4x + 5 = (x − 2)² + 1</span></div>
+            <div>② 아래로 볼록하고 축은 <span class="math-inline">x = 2</span> (구간 <span class="math-inline">[0, 3]</span> 포함)</div>
+            <div>③ 경계·꼭짓점 대입:<br>
+              &nbsp;&nbsp;• <span class="math-inline">x = 0 ⇒ y = 5</span><br>
+              &nbsp;&nbsp;• <span class="math-inline">x = 2 ⇒ y = 1</span><br>
+              &nbsp;&nbsp;• <span class="math-inline">x = 3 ⇒ y = 2</span>
+            </div>
+            <div class="ans-final">정답: 최댓값 5 (x=0), 최솟값 1 (x=2)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coach-footer">
+        <span id="strokeCount">그린 획 수 0</span>
+        <span>기기 내 임시 보관 · 외부 전송 없음</span>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+let helped=false, repeat=false;
+
+(() => {
+  const stage = document.getElementById('paperStage');
+  const canvas = document.getElementById('inkCanvas');
+  const ctx = canvas.getContext('2d');
+  const strokeCountEl = document.getElementById('strokeCount');
+  const pencilStatusEl = document.getElementById('pencilStatus');
+
+  let tool = 'pen';
+  let color = '#1c4470';
+  let baseWidth = 2.2;
+  let penOnly = false;
+  let strokes = [];
+  let redoStack = [];
+  let currentStroke = null;
+  let dpr = 1;
+
+  function resizeCanvas() {
+    dpr = Math.max(window.devicePixelRatio || 1, 1);
+    const rect = stage.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    redraw();
+  }
+
+  function drawStroke(s) {
+    if (!s.points.length) return;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.tool === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 22;
+    } else if (s.tool === 'highlighter') {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = '#f2c94c';
+      ctx.globalAlpha = 0.34;
+      ctx.lineWidth = Math.max(s.width * 4.4, 14);
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = s.color;
+      ctx.globalAlpha = 0.96;
+      ctx.lineWidth = s.width;
+    }
+
+    const pts = s.points;
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.fillStyle = s.tool === 'eraser' ? '#000' : (s.tool === 'highlighter' ? '#f2c94c' : s.color);
+      ctx.arc(pts[0].x, pts[0].y, ctx.lineWidth * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i].x + pts[i + 1].x) / 2;
+      const my = (pts[i].y + pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+    }
+    const last = pts[pts.length - 1];
+    ctx.lineTo(last.x, last.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function redraw() {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(dpr, dpr);
+    for (const s of strokes) drawStroke(s);
+    if (currentStroke) drawStroke(currentStroke);
+    ctx.restore();
+    strokeCountEl.textContent = `그린 획 수 ${strokes.length}`;
+  }
+
+  function getPoint(e) {
+    const r = canvas.getBoundingClientRect();
+    const p = e.pressure && e.pressure > 0 ? e.pressure : 0.5;
+    return { x: e.clientX - r.left, y: e.clientY - r.top, p };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (penOnly && e.pointerType === 'touch') return;
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    const pt = getPoint(e);
+    const pressureFactor = e.pointerType === 'pen' ? (0.7 + pt.p * 0.8) : 1;
+    currentStroke = {
+      tool,
+      color,
+      width: baseWidth * pressureFactor,
+      points: [pt]
+    };
+    redoStack = [];
+    redraw();
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!currentStroke) return;
+    if (penOnly && e.pointerType === 'touch') return;
+    e.preventDefault();
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of list) currentStroke.points.push(getPoint(ev));
+    redraw();
+  });
+
+  function endStroke(e) {
+    if (!currentStroke) return;
+    strokes.push(currentStroke);
+    currentStroke = null;
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    redraw();
+  }
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+
+  // Tool controls
+  document.querySelectorAll('[data-tool]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tool = btn.dataset.tool;
+      document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      canvas.classList.toggle('eraser-cursor', tool === 'eraser');
+    });
+  });
+  document.querySelectorAll('[data-color]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      color = btn.dataset.color;
+      tool = 'pen';
+      document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === 'pen')));
+      document.querySelectorAll('[data-color]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      canvas.classList.remove('eraser-cursor');
+    });
+  });
+  document.querySelectorAll('[data-width]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      baseWidth = parseFloat(btn.dataset.width);
+      document.querySelectorAll('[data-width]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+  document.getElementById('undoBtn').addEventListener('click', () => {
+    if (!strokes.length) return;
+    redoStack.push(strokes.pop());
+    redraw();
+  });
+  document.getElementById('redoBtn').addEventListener('click', () => {
+    if (!redoStack.length) return;
+    strokes.push(redoStack.pop());
+    redraw();
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (!strokes.length) return;
+    redoStack = [];
+    strokes = [];
+    redraw();
+  });
+  document.getElementById('penOnlyBtn').addEventListener('click', (e) => {
+    penOnly = !penOnly;
+    e.currentTarget.setAttribute('aria-pressed', String(penOnly));
+    pencilStatusEl.textContent = penOnly ? '입력: 펜 전용' : '입력: 펜·마우스·터치 모두';
+  });
+
+  // Paper toggles
+  const paperStyles = [
+    { cls: 'grid', label: '모눈' },
+    { cls: 'lined', label: '줄노트' },
+    { cls: 'blank', label: '무지' }
+  ];
+  let styleIdx = 0;
+  document.getElementById('paperStyleBtn').addEventListener('click', (e) => {
+    styleIdx = (styleIdx + 1) % paperStyles.length;
+    stage.className = 'stage ' + paperStyles[styleIdx].cls;
+    e.currentTarget.textContent = paperStyles[styleIdx].label;
+  });
+  document.getElementById('toggleSampleBtn').addEventListener('click', (e) => {
+    const next = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+    document.getElementById('sampleLayer').classList.toggle('hidden', !next);
+  });
+  document.getElementById('toggleGraphBtn').addEventListener('click', (e) => { helped=true;
+    const next = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+    document.getElementById('graphDrawer').hidden = !next;
+    requestAnimationFrame(resizeCanvas);
+  });
+
+  // Tabs
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + name; });
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.getElementById('jumpSubmitBtn').addEventListener('click', () => switchTab('submit'));
+
+  // Hints tracking
+  const openedHints = new Set();
+  const hintCountPill = document.getElementById('hintCountPill');
+  function markHintUsed(key) {
+    helped=true; openedHints.add(key);
+    hintCountPill.hidden = false;
+    hintCountPill.textContent = `힌트 ${openedHints.size}개 사용`;
+  }
+  document.querySelectorAll('.hint-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      body.hidden = expanded;
+      btn.lastElementChild.textContent = expanded ? '열기 +' : '접기 −';
+      if (!expanded) markHintUsed('h' + btn.dataset.hint);
+    });
+  });
+
+  const aiReply = document.getElementById('aiReply');
+  const askMap = {
+    sign: '괄호 안에 −4를 꺼낼 때 (x² − 4x + 4) − 4가 맞을까요? +4를 빌려왔으니 같은 만큼 빼고 원래 +5를 합쳐 보세요.',
+    end: 'x=2에서 x=3까지는 거리 1, x=2에서 x=0까지는 거리 2예요. 대칭축에서 더 먼 쪽과 가까운 쪽 중 어디가 더 높을까요?',
+    check: '방금 적은 식을 다시 전개해 x² − 4x + 5가 나오는지 확인해 보세요. 그다음 세 x값(0, 2, 3)을 모두 나란히 적었나요?'
+  };
+  document.querySelectorAll('[data-ask]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      aiReply.hidden = false;
+      aiReply.textContent = askMap[chip.dataset.ask];
+      markHintUsed('ask-' + chip.dataset.ask);
+    });
+  });
+
+  // Self-check & Reveal
+  const feedbackBox = document.getElementById('feedbackBox');
+  const streakPill = document.getElementById('streakPill');
+  const rcNow = document.getElementById('rcNow');
+  const rcNext = document.getElementById('rcNext');
+
+  document.getElementById('checkAnsBtn').addEventListener('click', () => {
+    const maxV = document.getElementById('inputMax').value.trim();
+    const minV = document.getElementById('inputMin').value.trim();
+    feedbackBox.hidden = false;
+    if (maxV === '' || minV === '') {
+      feedbackBox.className = 'feedback-box warn';
+      feedbackBox.textContent = '최댓값과 최솟값을 모두 입력한 뒤 점검해 주세요.';
+      return;
+    }
+    const M = Number(maxV), m = Number(minV);
+    if (M !== 5 || m !== 1) { if (!helped) { repeat = true; streakPill.textContent = "다시 연습 · 0/3"; } }
+    if (M === 5 && m === 1) {
+      feedbackBox.className = 'feedback-box ok';
+      if (!repeat && !helped && openedHints.size === 0) {
+        feedbackBox.textContent = '정답이에요! 세 번 중 두 번을 혼자 맞혔어요. +7일 변형 문제만 통과하면 이 유형의 복습을 마쳐요.';
+        streakPill.textContent = '무힌트 연속 2 / 3';
+        rcNow.className = 'rc-step done';
+        rcNow.innerHTML = '재확인<br>무힌트 통과';
+        rcNext.className = 'rc-step now';
+      } else {
+        feedbackBox.textContent = repeat ? "이번에는 맞았어요. 틀린 뒤 같은 날 다시 푼 기록은 연습으로 남겨요." : "맞았어요. 도움을 받은 풀이는 연습으로 남겨요. 다음에는 혼자 도전해 봐요.";
+      }
+    } else if (M === 2 && m === 1) {
+      feedbackBox.className = 'feedback-box warn';
+      feedbackBox.textContent = '지난번과 같은 함정에 걸렸어요. 축 x=2에서 더 먼 왼쪽 끝 x=0의 y값을 다시 구해 보세요.';
+    } else if (m === -1) {
+      feedbackBox.className = 'feedback-box warn';
+      feedbackBox.textContent = '최솟값의 부호를 다시 확인해요. (x²−4x+4)를 만들면서 뺀 4와 원래 상수항 +5의 합을 보세요.';
+    } else if (M === 5 && m === 2) {
+      feedbackBox.className = 'feedback-box warn';
+      feedbackBox.textContent = '최댓값은 정확해요! 그런데 꼭짓점 x=2가 범위 [0, 3] 안에 있어 x=3보다 더 낮은 점이 있어요.';
+    } else {
+      feedbackBox.className = 'feedback-box warn';
+      feedbackBox.textContent = '아직 어긋난 값이 있어요. 세 지점 x=0, x=2, x=3을 원래 식에 하나씩 대입해 노트에 비교해 보세요.';
+    }
+  });
+
+  const revealBtn = document.getElementById('revealBtn');
+  const solutionBox = document.getElementById('solutionBox');
+  const ansStatePill = document.getElementById('ansStatePill');
+  revealBtn.addEventListener('click', () => {
+    helped=true;
+    const open = revealBtn.getAttribute('aria-expanded') === 'true';
+    revealBtn.setAttribute('aria-expanded', String(!open));
+    solutionBox.hidden = open;
+    revealBtn.textContent = open ? '정답과 전체 풀이 보기' : '정답과 풀이 다시 숨기기';
+    ansStatePill.textContent = open ? '정답 숨김' : '정답 공개됨';
+  });
+
+  new ResizeObserver(resizeCanvas).observe(stage);
+  resizeCanvas();
+})();
+</script>
+</body>
+</html>

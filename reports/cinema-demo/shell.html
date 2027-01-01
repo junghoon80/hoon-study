@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hoon Study · 넓은 강의실 비교</title><style>/*CSS*/</style></head>
+<body>
+<main id="gallery">
+<header class="ghead row"><div class="brand"><i>h</i> Hoon Study</div><span>iPad　/　넓은 강의실</span></header>
+<section class="intro"><div><p class="eyebrow">영상과 필기　 ·　 다섯 가지 시안</p><h1>강의를 보면서 바로 필기해요</h1></div><p>같은 장면에서 다섯 공간을 바꿔 보세요.<br>시청 위치와 필기, 시간 메모는 그대로 이어져요.</p></section>
+<div id="choices"></div>
+<footer>이차함수 예제 강의는 자체 제작 영상과 한국어 합성 음성을 사용해요. 실제 계정이나 AI에 연결하지 않아요. 입력한 내용은 현재 창에서만 남고 새로고침하면 사라져요.</footer>
+</main>
+<div id="studio" hidden>
+<nav id="comparison" aria-label="디자인 시안 비교"><button data-act="gallery" class="home">‹ 시안 목록</button><div id="switches"></div><button data-act="focus" id="focus">집중 보기</button></nav>
+<main class="room" id="room">
+<header id="mast" class="row">
+ <div class="identity row"><div class="brand"><i>h</i><b>Hoon Study</b></div><div class="course"><small>공통수학1　 ·　 이차함수</small><h1>이차함수의 최대와 최소</h1></div></div>
+ <div id="actions" class="row"></div>
+</header>
+<div id="railTop"></div>
+<div id="deck">
+<section id="stage" aria-label="강의 플레이어">
+ <div id="movie">
+   <video id="clip" aria-label="공통수학1 이차함수의 최대와 최소" playsinline preload="auto"></video>
+   <button id="overlay" data-act="play" aria-label="영상 재생"></button>
+ </div>
+ <div class="controller">
+  <div class="timeline">
+   <div class="groove"><div id="progress"></div><div id="ticks"></div><div id="points"></div><i id="thumb"></i></div>
+   <input type="range" aria-label="재생 위치" id="seek" min="0" step="0.01" value="0">
+  </div>
+  <div id="controls" class="row"></div>
+ </div>
+</section>
+<aside id="index" aria-label="강의 구성"></aside>
+<aside id="book" hidden aria-label="필기장">
+ <div class="bookTitle row"><div class="tabs row"><button data-act="ink">손필기</button><button data-act="type">메모</button></div><div id="notesControls" class="row"></div></div>
+ <div class="pages">
+  <section id="reference" hidden><div id="pinHolder"><img alt="필기장에 고정한 강의 장면" id="still"></div><div class="row" id="refControls"></div></section>
+  <section id="inkArea"><div id="tools" role="group" aria-label="필기 도구"></div>
+    <div class="paper"><div id="sample"></div><canvas aria-label="손필기 영역" id="canvas"></canvas></div>
+  </section>
+  <section id="textArea" hidden><label for="text">내 강의 메모</label><textarea id="text" rows="6" placeholder="나중에 기억할 핵심을 적어 보세요."></textarea></section>
+  <section id="timeMarks"></section>
+ </div>
+</aside>
+<div id="sideTools"></div>
+<button id="clayHandle" data-act="pad" aria-label="필기장 열기" hidden></button>
+</div>
+<div id="under"></div>
+</main>
+</div>
+<dialog id="sheet" aria-labelledby="dialogTitle"><header class="row"><h2 id="dialogTitle"></h2><button class="icon" data-act="close" aria-label="닫기" id="close"></button></header><div id="content"></div></dialog>
+<output role="status" id="message" hidden></output>
+<script>/*JS*/</script>
+</body></html>

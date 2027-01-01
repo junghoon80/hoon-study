@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>국어 · 영어 · 과학 | Hoon Study 체험 교실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f9;color:#30273f;font:16px/1.65 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+main,header,footer{width:min(1080px,94%);margin:auto}header,footer,.row,.stepper,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{padding:17px 4px}header b{font-size:21px;letter-spacing:-1px}header b:before{content:"";display:inline-block;width:16px;height:19px;background:#503987;border-radius:2px 6px 6px 2px;box-shadow:inset 4px 0 #bcaaf0;margin-right:9px;vertical-align:-2px}
+button{font:inherit;font-weight:600;letter-spacing:inherit;color:#503987;cursor:pointer;background:white;border:1px solid #cec6dd;border-radius:12px;padding:10px 15px;min-width:44px;min-height:46px;text-align:left}button:hover{background:#f1eefb;border-color:#503987}button:focus-visible{outline:3px solid #ad4306;outline-offset:3px}button[aria-pressed=true]{background:#503987;color:white;border-color:#503987}button:disabled{opacity:.5;cursor:default}
+h1,h2,h3,p{margin:0 0 14px}h1,h2,h3{line-height:1.36;letter-spacing:-.055em}h1{font-size:clamp(26px,4vw,38px)}h2{font-size:clamp(23px,3vw,31px)}h3{font-size:19px}p:last-child{margin:0}.banner{border-radius:22px;padding:26px 34px;background:#30273f;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}.banner p{color:#e2ddec}.ey{font:bold 13px/1.6 Arial,sans-serif;color:#65489d;letter-spacing:.09em;margin-bottom:8px}.banner .ey{color:#ecf3b1}.banner svg{width:190px;flex:none}
+nav{margin:16px 0}nav button{flex:1;text-align:center}nav span{margin-left:10px;font-size:14px;font-weight:400}section{padding:clamp(18px,3.3vw,38px);background:white;border-radius:22px;border:1px solid #e4dfeb}.row{flex-wrap:wrap}.sub,.reset,footer,small{font-size:14px;color:#655e74}.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;margin-top:20px;align-items:start}article{padding:22px;background:#f6f4fa;border-radius:16px}.options{display:grid;gap:9px}.options button{width:100%}.feedback{padding:15px;border-radius:13px;color:#42296f;background:#f0ebfc;margin-top:15px}.ok{background:#f0f5cd;color:#334117}.passage{font-size:17px;line-height:1.88}.number{color:#674b9c;font-weight:bold}.transfer{border-top:1px solid #e4dfeb;margin-top:24px;padding-top:22px}.transfer .options{display:flex;flex-wrap:wrap}.transfer button{width:auto;flex:1 1 210px}.english{font:19px/1.7 Georgia,serif;letter-spacing:0;word-break:normal}.insert{display:block;background:#ecf3b1;border-radius:9px;padding:9px 12px;margin:10px 0}.gap{display:block;color:#503987;font:bold 15px/1.7 Arial;margin:6px 0;border-bottom:1px dashed #b6a9cb}.chem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}.chem article{text-align:center;padding:14px 8px}.stepper{justify-content:center;gap:8px}.stepper button{padding:6px;text-align:center;font-size:19px}.stepper output{font-weight:bold;font-size:20px;min-width:20px}.molecules{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;min-height:84px;align-content:center;max-width:220px;margin:0 auto 12px}.molecules svg{width:100%;height:38px}.formula{text-align:center;font-size:23px;font-weight:bold;background:#30273f;color:#ecf3b1;border-radius:12px;padding:12px}.bars{display:grid;grid-template-columns:68px 1fr 25px;align-items:center;gap:8px;font-size:14px}.track{background:#dfdbea;height:10px;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:#62459a}.oxygen i{background:#b24445}.compact{margin:8px 0}.paper{display:none}[hidden]{display:none!important}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:18px}.banner{padding:22px}.banner svg,nav span{display:none}article{padding:15px}.chem{grid-template-columns:1fr}.chem article{display:grid;grid-template-columns:1fr 1fr;align-items:center}.chem h3{font-size:17px;margin:0}.molecules{grid-column:1/-1;grid-row:2;min-height:44px;grid-template-columns:repeat(6,1fr);width:100%;max-width:360px;margin:0 auto}.formula{font-size:18px}nav{gap:8px}nav button{padding-inline:6px}footer{display:block}.passage{font-size:16px}}
+@page{size:A4;margin:15mm}
+@media print{section[hidden],.paper{display:block!important}.banner,nav,footer,header button,.reset,.stepper button{display:none}section+section{break-before:page}section{padding:0;border:0}body{background:white;font-size:10pt}main,header{width:100%}.grid{gap:15px}.passage,.english,button,.feedback{font-size:11pt}.transfer{margin-top:15px;padding-top:15px}article,button,.feedback{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><header><b>Hoon Study</b><button onclick="print()">세 과목 인쇄</button></header><main>
+<div class="banner"><div><div class="ey">OPEN CLASS　 /　 고등학교 1학년</div><h1>읽고, 바꾸고, 설명하는 수업</h1><p>한 가지를 직접 확인한 뒤, 새 문제에서 같은 원리를 찾아보세요.</p></div>
+<svg viewBox="0 0 200 108" aria-hidden="true" fill="none" stroke-width="2.5" stroke="#ecf3b1"><path d="M5 25Q40 10 80 29Q115 10 155 25V90Q115 76 80 96Q45 76 5 90ZM80 29V96M19 42Q39 35 65 46M19 57Q39 50 65 61M19 72Q39 65 52 70"/><g fill="#30273f" stroke="#c5b3f6"><path d="M125 23L164 59L112 77Z"/><circle cx="125" cy="23" r="12"/><circle cx="112" cy="77" r="9"/><circle cx="164" cy="59" r="18" fill="#ecf3b1"/></g></svg></div>
+<nav aria-label="과목 선택"><button aria-controls="ko" aria-pressed="true">국어<span>근거 읽기</span></button><button aria-controls="en" aria-pressed="false">영어<span>문장 복원</span></button><button aria-controls="sci" aria-pressed="false">과학<span>반응식 실험</span></button></nav>
+<section id="ko"><div class="row"><div class="ey">01　 /　 공통국어 · 독서</div><button class="reset">다시 풀기</button></div>
+<h2>설문 결과를 어디까지 믿을 수 있을까?</h2><p>학생회가 쓴 문장을 검토하고, 판단의 근거가 되는 문장을 직접 고르세요.</p>
+<div class="grid"><article><h3>도서관 야간 개방 설문</h3><div class="options" id="evidence">
+<button>① 학생회는 도서관 야간 개방에 대한 의견을 조사했다.</button>
+<button>② 지난달 도서관을 이용한 학생 80명에 한해 설문을 진행했다.</button>
+<button>③ 응답자 80명 중 60명이 야간 개방을 원했다.</button></div><p class="sub compact">필요한 근거 두 개를 선택하세요. 다시 누르면 선택이 해제됩니다.</p></article>
+<div><h3>학생회 초안</h3><p class="passage">“우리 학교 <b>전체 학생의 75%</b>가 도서관 야간 개방을 원한다.”</p>
+<h3>가장 정확한 수정안은?</h3><div id="edit" class="options"><button>전체 학생의 60%가 원한다.</button><button>설문에 응답한 학생의 75%가 원한다.</button><button>도서관 이용자 모두가 원한다.</button></div></div></div>
+<div class="feedback" id="koMsg" role="status">조사 대상과 응답 결과를 알려 주는 문장을 찾아보세요.</div>
+<div class="transfer"><h3>새 지문에 적용하기</h3><p>방과 후 운동 동아리 학생 30명 중 24명이 체육관 연장 개방에 찬성했다. 자료만으로 확신할 수 있는 것은?</p><div class="options" id="koTest"><button>전교생의 80%가 찬성한다.</button><button>조사한 동아리 학생 중 80%가 찬성한다.</button></div><div class="feedback" role="status">80%의 분모가 누구인지 먼저 떠올리세요.</div></div>
+<p class="paper">해설　②와 ③을 함께 읽으면 75%는 응답자 80명에 대한 비율입니다. 새 지문도 조사한 30명에게만 적용됩니다.</p></section>
+<section id="en" hidden><div class="row"><div class="ey">02　 /　 공통영어 · 문장 삽입</div><button class="reset">다시 풀기</button></div>
+<h2>However는 어떤 생각을 뒤집을까?</h2><p>아래 문장을 A, B, C 중 한 곳에 넣으세요. 바뀐 문단을 읽고 두 문장을 연결하는 단서를 찾아보세요.</p>
+<p class="english insert" lang="en">However, these roofs cost more to install than ordinary ones.</p>
+<div class="grid"><article lang="en" class="english" id="text">Our school needed a way to keep its classrooms cool.<span class="gap">A</span>Green roofs seemed ideal because their plants could reduce indoor temperatures.<span class="gap">B</span>To cover the extra cost, the school applied for a grant.<span class="gap">C</span>The grant paid for the project.</article>
+<div><h3>1　삽입 위치</h3><div class="row" id="slot"><button>A</button><button>B</button><button>C</button></div><div class="feedback" role="status">문장을 넣은 뒤 앞뒤를 함께 읽어 보세요.</div>
+<h3 style="margin-top:18px">2　<span lang="en">these roofs</span>가 가리키는 것은?</h3><div class="options" id="ante"><button lang="en">ordinary ones</button><button lang="en">green roofs</button><button lang="en">classrooms</button></div><div class="feedback" role="status">앞에 등장한 명사를 찾아보세요.</div></div></div>
+<div class="transfer"><h3>새 지문에 적용하기</h3><p class="english" lang="en">The new buses are quieter. However, they need longer charging times.</p>
+<p>두 번째 문장은 어떤 역할을 하나요?</p><div class="options" id="enTest"><button>조용해진 원인을 설명한다.</button><button>앞서 말한 장점과 대비되는 한계를 제시한다.</button></div><div class="feedback" role="status">두 특징을 각각 장점과 단점으로 읽을 수 있을까요?</div></div><p class="paper">해설　B에 넣으면 green roofs → these roofs, cost more → extra cost가 연결됩니다. 새 지문은 소음 감소와 충전 시간 증가를 대비합니다.</p></section>
+<section id="sci" hidden><div class="row"><div class="ey">03　 /　 통합과학 · 원자 수 보존</div><button class="reset">다시 실험</button></div>
+<h2>물이 만들어질 때 원자는 어디로 갈까?</h2><p>수소 분자와 산소 분자가 물이 됩니다. 각 물질의 <b>분자 수</b>를 바꿔 반응 전후 원자 수를 맞추세요. 아래첨자는 한 분자 속 원자 수여서 바꾸지 않습니다.</p>
+<div class="formula" id="formula"></div>
+<div class="chem"><article><h3>수소 H₂</h3><div class="molecules" aria-hidden="true"></div><div class="stepper"><button aria-label="수소 H₂ 분자 줄이기">−</button><output aria-label="수소 H₂ 분자 수">1</output><button aria-label="수소 H₂ 분자 늘리기">+</button></div></article><article><h3>산소 O₂</h3><div class="molecules" aria-hidden="true"></div><div class="stepper"><button aria-label="산소 O₂ 분자 줄이기">−</button><output aria-label="산소 O₂ 분자 수">1</output><button aria-label="산소 O₂ 분자 늘리기">+</button></div></article><article><h3>물 H₂O</h3><div class="molecules" aria-hidden="true"></div><div class="stepper"><button aria-label="물 H₂O 분자 줄이기">−</button><output aria-label="물 H₂O 분자 수">1</output><button aria-label="물 H₂O 분자 늘리기">+</button></div></article></div>
+<p class="sub">보라색 H는 수소 원자, 붉은색 O는 산소 원자입니다. 각 분자 수는 1~6개로 조절할 수 있습니다.</p>
+<div class="grid"><article><h3>원자 수 비교</h3><div class="bars ">H 반응 전<div class="track"><i></i></div><b></b></div><div class="bars ">H 반응 후<div class="track"><i></i></div><b></b></div><div class="bars oxygen">O 반응 전<div class="track"><i></i></div><b></b></div><div class="bars oxygen">O 반응 후<div class="track"><i></i></div><b></b></div></article><div><h3>가장 작은 정수비를 찾아보세요</h3><div class="feedback" role="status" id="sciMsg"></div></div></div>
+<div class="transfer"><h3>새 반응에 적용하기</h3><p class="passage">N₂ + <b>?</b> H₂ → 2NH₃</p><p>암모니아 두 분자를 만들려면 수소 분자가 몇 개 필요할까요?</p><div id="sciTest" class="row"><button>2개</button><button>3개</button><button>6개</button></div><div class="feedback" role="status">암모니아 한 분자에는 수소 원자가 3개 들어 있습니다.</div></div><p class="paper">해설　2H₂ + O₂ → 2H₂O입니다. 암모니아 두 분자에는 수소 원자 6개가 필요하므로 수소 분자는 3개입니다.</p></section>
+</main><footer>Hoon Study　·　자체 제작 체험 수업 <small>기기에서만 작동하며 새로고침하면 답이 초기화됩니다.</small></footer>
+<script>
+const $=id=>document.getElementById(id);
+const sections=[...document.querySelectorAll('section')];
+const nav=[...document.querySelectorAll('nav button')];
+nav.forEach((btn,i)=>btn.onclick=()=>{
+ sections.forEach((s,j)=>{s.hidden=i!==j;nav[j].setAttribute('aria-pressed',i===j)});
+});
+const states={};
+function feedback(node,message,ok){node.textContent=message;node.classList.toggle('ok',!!ok)}
+function choose(id,action,multi=false){
+ const buttons=[...$(id).querySelectorAll('button')];
+ buttons.forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed','false');
+  btn.onclick=()=>{
+   if(multi)btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')!=='true');
+   else{buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));states[id]=i}
+   action(i);
+  };
+ });
+}
+function quiz(id,right,hints,extra){
+ choose(id,i=>{feedback($(id).nextElementSibling,hints[i],i===right);if(extra)extra(i)})
+}
+function korean(){
+ const [topic,group,count]=[...$('evidence').children].map(b=>b.getAttribute('aria-pressed')==='true');
+ let msg='두 근거를 찾았습니다. 이제 그 범위를 정확히 반영한 문장을 고르세요.',good=false;
+ if(topic)msg='①은 조사의 목적입니다. 누구에게 물었는지와 몇 명이 원했는지를 알려 주는 두 문장만 남겨 보세요.';
+ else if(!group)msg='응답한 사람이 전교생인가요? 조사 참여 조건을 알려 주는 문장이 필요합니다.';
+ else if(!count)msg='대상은 찾았습니다. 이제 비율을 계산할 수 있는 숫자를 찾아보세요.';
+ else if(states.edit===0)msg='60은 사람 수입니다. 응답자 수로 나누고 100을 곱해 보세요.';
+ else if(states.edit===2)msg='응답자 중 20명은 야간 개방을 원한다고 답하지 않았습니다. 모두라고 할 수 있을까요?';
+ else if(states.edit===1){good=true;msg='맞습니다. ②로 조사 범위를 한정하고 ③에서 60 ÷ 80 = 75%를 구합니다. 전교생의 의견은 알 수 없습니다.'}
+ feedback($('koMsg'),msg,good)
+}
+function bind(id){
+ if(id==='ko'){
+ choose('evidence',korean,true);choose('edit',korean);
+ quiz('koTest',1,['전교생 중 운동 동아리에 속하지 않은 학생도 조사했는지 확인하세요.','맞습니다. 24 ÷ 30 = 80%이고 조사 대상은 운동 동아리 학생 30명입니다.']);
+ }else if(id==='en'){
+ quiz('slot',1,['앞 문장에 these roofs가 가리킬 지붕이 아직 없습니다.','B가 맞습니다. 식물의 장점 다음에 비용 문제가 나오고, extra cost가 그 내용을 받습니다.','extra cost가 먼저 나옵니다. 무엇이 더 비싼지 설명하는 문장을 그 앞에 넣으세요.'],i=>{
+ [...$('text').children].forEach((s,j)=>{s.textContent=i===j?document.querySelector('#en > .insert').textContent:'ABC'[j];s.className=i===j?'insert':'gap'})
+ });
+ quiz('ante',1,['ordinary ones는 비교 대상입니다. 그보다 비싼 지붕은 무엇인가요?','맞습니다. green roofs를 these roofs로 다시 가리킵니다.','classrooms는 교실입니다. 식물이 있는 지붕을 찾아보세요.']);
+ quiz('enTest',1,['However 뒤에서 충전 시간이 소음의 원인이라고 설명하나요?','맞습니다. 조용하다는 장점에 이어 충전 시간이 길다는 한계를 제시합니다.']);
+ }else{
+ let n=[1,1,1];const cards=[...document.querySelectorAll('.chem article')];
+ cards.forEach((c,i)=>c.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{n[i]+=j?1:-1;paint(n,cards)}));paint(n,cards);
+ quiz('sciTest',1,['2H₂에는 수소 원자가 4개입니다. 오른쪽의 6개와 비교해 보세요.','맞습니다. 3H₂에는 수소 원자가 6개, 2NH₃에도 6개입니다. 질소 원자도 양쪽에 2개씩 있습니다.','6은 원자 수입니다. 수소 한 분자에는 원자가 두 개 들어 있습니다.'])
+ }
+}
+function atom(symbol,x,y){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+(symbol==='H'?'#62459a':'#b24445')+'"/><text x="'+x+'" y="'+(y+4)+'" font-size="12" fill="white" text-anchor="middle">'+symbol+'</text>'}
+function paint(n,cards){
+ const [a,b,c]=n;
+ const forms=[atom('H',18,20)+atom('H',41,20),atom('O',18,20)+atom('O',41,20),atom('H',11,28)+atom('O',30,13)+atom('H',49,28)];
+ cards.forEach((el,i)=>{el.querySelector('output').textContent=n[i];el.querySelector('.molecules').innerHTML=('<svg viewBox="0 0 60 40">'+forms[i]+'</svg>').repeat(n[i]);const btn=el.querySelectorAll('button');btn[0].disabled=n[i]===1;btn[1].disabled=n[i]===6});
+ const fmt=v=>v===1?'':v;
+ $('formula').textContent=fmt(a)+'H₂ + '+fmt(b)+'O₂ → '+fmt(c)+'H₂O';
+ document.querySelectorAll('.bars').forEach((el,i)=>{const v=[2*a,2*c,2*b,c][i];el.querySelector('i').style.width=(100*v/12)+'%';el.querySelector('b').textContent=v});
+ const ok=2*b===c&&a===c;
+ feedback($('sciMsg'),2*b!==c?'산소 원자는 반응 전 '+2*b+'개, 후 '+c+'개입니다. 물 분자 수를 산소 분자 수의 두 배로 맞추세요.':a!==c?'산소는 맞았습니다. 수소 원자는 반응 전 '+2*a+'개, 후 '+2*c+'개입니다. 수소 분자 수와 물 분자 수를 같게 해보세요.':b!==1?'양쪽 원자 수가 같습니다. 세 계수를 모두 '+b+'로 나누면 가장 작은 정수비가 됩니다.':'맞습니다. 2 : 1 : 2로 반응하면 양쪽 모두 수소 원자 4개와 산소 원자 2개입니다.',ok&&b===1);
+}
+sections.forEach(section=>{
+ const initial=section.innerHTML;
+ function init(){
+  bind(section.id);
+  section.querySelector('.reset').onclick=()=>{
+   if(section.id==='ko')delete states.edit;
+   section.innerHTML=initial;init();section.querySelector('.reset').focus()
+  };
+ }
+ init()
+});
+</script></body></html>
