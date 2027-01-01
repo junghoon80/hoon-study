@@ -2,6 +2,8 @@
 
 학생은 문제 옆에 풀이를 쓰고 다음 시험 때 다시 볼 목표를 남깁니다. 선생님은 한 번 입력한 반 성적으로 학생별 상담표를 만듭니다. 주소를 열면 바로 사용할 수 있습니다.
 
+[새 PC에서 개발 이어가기](docs/START-HERE.md) · [개발 내역과 커밋별 변경점](docs/HISTORY.md)
+
 | 열기 | 첫 사용 |
 | --- | --- |
 | [학생 학습 공간](https://junghoon80.github.io/hoon-study/) | **내 학습 계획 만들기**에서 학년과 목표를 정하거나 [예시 학생](https://junghoon80.github.io/hoon-study/?example=1)으로 오답·학원 진도·성적을 둘러보세요. |
