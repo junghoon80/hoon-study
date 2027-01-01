@@ -36,7 +36,14 @@
 
 ## 실행과 테스트
 
-Node.js 22 이상에서 실행합니다.
+Node.js 22 이상에서 실행합니다. 개발과 CI에는 Node.js 26 LTS를 권장합니다.
+
+Windows에서는 아래 명령의 `npm`, `npx`를 `npm.cmd`, `npx.cmd`로 실행할 수 있습니다. 다른 PC에서 복사한 경우에도 `npm ci`로 Windows용 실행 파일을 다시 만듭니다. 이 PC에서 검증한 npm 12.2.3을 전역 설치 없이 사용하려면 PowerShell에서 다음을 실행합니다. 경로 변경은 현재 터미널에만 적용됩니다.
+
+```powershell
+npm.cmd install --prefix tools/npm --no-save --package-lock=false --ignore-scripts npm@12.2.3
+$env:Path = "$(Resolve-Path tools/npm/node_modules/.bin);$env:Path"
+```
 
 ```sh
 npm ci
@@ -48,7 +55,7 @@ npm start
 
 ```sh
 npm test
-npx playwright install --with-deps chromium
+npx playwright install --only-shell chromium
 npm run test:browser
 ```
 

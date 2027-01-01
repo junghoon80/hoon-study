@@ -4,7 +4,7 @@
 
 ## 처음 받을 때
 
-Git과 Node.js 22 이상을 준비한다. [자동 배포](../.github/workflows/pages.yml)는 Node.js 24를 쓴다. Windows 명령 프롬프트와 macOS 터미널에서 같은 명령으로 시작할 수 있다.
+Git과 Node.js 22 이상을 준비한다. 개발 환경은 [CI 설정](../.github/workflows/pages.yml)과 같은 Node.js 26 LTS를 권장한다. Windows 명령 프롬프트와 macOS 터미널에서 같은 명령으로 시작할 수 있다. Windows에서 프로젝트 전용 npm을 사용하는 방법은 [실행과 테스트](../README.md#실행과-테스트)를 참고한다.
 
 ```sh
 git clone https://github.com/junghoon80/hoon-study.git Hoon-Study
@@ -29,10 +29,10 @@ npm start
 | [펜 예제](http://127.0.0.1:4173/pen/#example) | 원본 대조를 확인하고 풀이를 검산한다. 원래 풀이의 전개 오류와 고친 풀이 세 줄의 결과를 비교한다. |
 | [학원 상담](http://127.0.0.1:4173/classroom/) | 예시 반에서 학생을 선택하고 인쇄 미리보기에 해당 학생만 나오는지 확인한다. |
 
-브라우저 검사는 최초 한 번 Chromium을 설치한 뒤 실행한다. Linux에서 시스템 라이브러리가 필요하면 `npx playwright install --with-deps chromium`을 사용한다.
+브라우저 검사는 처음 설치하거나 Playwright 버전을 바꿀 때 해당 버전의 Chromium Headless Shell을 준비한 뒤 실행한다. Linux에서 시스템 라이브러리가 필요하면 `npx playwright install --with-deps --only-shell chromium`을 사용한다.
 
 ```sh
-npx playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:browser
 ```
 
