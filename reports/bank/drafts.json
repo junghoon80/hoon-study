@@ -1,0 +1,56 @@
+[
+  {
+    "alternative" : "44명",
+    "answer" : "56명",
+    "material" : "방과 후 열람실 이용 시간을 늘리자는 주장이 있다. 설문 응답자 80명 중 56명이 연장을 희망했다.",
+    "question" : "연장을 희망한 학생 수를 명 단위로 답하세요.",
+    "reason" : "80명의 응답자 중 56명이 연장을 희망했으므로, 연장을 희망한 학생 수는 56명입니다.",
+    "subject" : "국어",
+    "task" : "연장을 희망한 학생 수를 묻고 명 단위로 답하세요."
+  },
+  {
+    "alternative" : "painter",
+    "answer" : "artist",
+    "material" : "The artist who painted this wall lives nearby.",
+    "question" : "Who lives nearby?",
+    "reason" : "The text says the artist who painted the wall lives nearby.",
+    "subject" : "영어",
+    "task" : "who의 선행사를 물으세요. 답은 영어 명사구로 쓰세요."
+  },
+  {
+    "alternative" : "1",
+    "answer" : "2",
+    "material" : "y = x² − 6x + 9",
+    "question" : "그래프와 x축의 서로 다른 교점 수를 물으세요.",
+    "reason" : "이 이차함수는 그래프와 x축에서 두 점에서 교점을 가집니다.",
+    "subject" : "수학",
+    "task" : "그래프와 x축의 서로 다른 교점 수를 물으세요."
+  },
+  {
+    "alternative" : "6 m\/s",
+    "answer" : "5 m\/s",
+    "material" : "물체가 12초 동안 총 60 m를 이동했다.",
+    "question" : "물체가 12초 동안 총 60 m를 이동했다. 평균 속력을 물으세요. 단위는 m\/s입니다. 선지는 문장 아래 별도 표시됩니다. 제공된 자료만 사용하세요.",
+    "reason" : "평균 속도는 이동 거리와 이동 시간의 비율로 계산되며, 주어진 자료에서 60 m와 12초를 사용하면 5 m\/s가 됩니다.",
+    "subject" : "과학",
+    "task" : "평균 속력을 물으세요. 단위는 m\/s입니다."
+  },
+  {
+    "alternative" : "100명\/km²",
+    "answer" : "200명\/km²",
+    "material" : "가상 지역 누리의 인구는 120000명, 면적은 60 km²이다.",
+    "question" : "누리 지역의 인구 밀도는 얼마입니까? 단위는 명\/km²입니다.",
+    "reason" : "주어진 자료에 따르면 누리 지역의 인구는 120,000명이고 면적은 60km²이므로 인구 밀도는 120,000 ÷ 60 = 200명\/km²입니다.",
+    "subject" : "통합사회",
+    "task" : "인구 밀도를 물으세요. 단위는 명\/km²입니다."
+  },
+  {
+    "alternative" : "1884년 갑신정변",
+    "answer" : "1876년 강화도 조약 체결",
+    "material" : "우리역사넷 연표의 두 사건은 1876년 강화도 조약 체결, 1884년 갑신정변이다.",
+    "question" : "우리역사넷 연표에 제시된 두 사건 중 먼저 일어난 사건은 무엇입니까?",
+    "reason" : "강화도 조약 체결이 갑신정변보다 먼저 발생했습니다.",
+    "subject" : "한국사",
+    "task" : "먼저 일어난 사건을 물으세요."
+  }
+]

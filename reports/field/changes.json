@@ -1,0 +1,354 @@
+[
+ {
+  "number": 2,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 4,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 5,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "분류 기준 명시"
+  ],
+  "changed": true
+ },
+ {
+  "number": 7,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "질문 범위 한정"
+  ],
+  "changed": true
+ },
+ {
+  "number": 8,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 10,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "적용 규칙 명시"
+  ],
+  "changed": true
+ },
+ {
+  "number": 12,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "적용 규칙 명시"
+  ],
+  "changed": true
+ },
+ {
+  "number": 14,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 15,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 16,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 18,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "발음 조건 명시"
+  ],
+  "changed": true
+ },
+ {
+  "number": 21,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 22,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 23,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "적용 규칙 명시"
+  ],
+  "changed": true
+ },
+ {
+  "number": 24,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 26,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 29,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 30,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 37,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 40,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "발문 또는 오답 명료화",
+   "발문 또는 오답 명료화"
+  ],
+  "changed": true
+ },
+ {
+  "number": 43,
+  "actions": [
+   "보기 순서 교차 검사 불일치",
+   "진행과 완료 구분"
+  ],
+  "changed": true
+ },
+ {
+  "number": 47,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 49,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 51,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 54,
+  "actions": [
+   "발문 또는 오답 명료화"
+  ],
+  "changed": true
+ },
+ {
+  "number": 57,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 68,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 69,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 72,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 75,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 88,
+  "actions": [
+   "보기 위치 의존 제거"
+  ],
+  "changed": true
+ },
+ {
+  "number": 99,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 102,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 111,
+  "actions": [
+   "방향 명시"
+  ],
+  "changed": true
+ },
+ {
+  "number": 123,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 125,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 126,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 150,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 151,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 159,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 160,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 162,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 165,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 169,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 172,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 173,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 174,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 176,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ },
+ {
+  "number": 180,
+  "actions": [
+   "보기 순서 교차 검사 불일치"
+  ],
+  "changed": false
+ }
+]

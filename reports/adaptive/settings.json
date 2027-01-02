@@ -1,0 +1,260 @@
+[
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": false
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": false
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90,
+  "alert": ""
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90,
+  "alert": "네 값을 모두 세 자리 이내 정수로 입력해 주세요."
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90,
+  "alert": "네 값을 모두 세 자리 이내 정수로 입력해 주세요."
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 5,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "Q2",
+  "count": 30,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "Q2",
+  "count": 30,
+  "focus": 0,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "Q2",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90,
+  "hint": true
+ },
+ {
+  "errors": [],
+  "view": "Q2",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90,
+  "hint": false
+ },
+ {
+  "errors": [],
+  "view": "Q2",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90,
+  "hint": true
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": true,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": false,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": false,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": false,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": false,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 90
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 40
+ },
+ {
+  "errors": [],
+  "view": "T1",
+  "count": 30,
+  "focus": 29,
+  "connected": true,
+  "board": false,
+  "first": "판서 직접 확인",
+  "profile": 40
+ },
+ {
+  "errors": [],
+  "view": "Q2",
+  "count": 15,
+  "focus": 0,
+  "connected": true,
+  "board": false,
+  "first": "단원 연습",
+  "profile": 40
+ }
+]

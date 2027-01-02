@@ -1,0 +1,222 @@
+{
+  "reviews": [
+    {
+      "verdict": "A",
+      "raw": "54명 = 찬성 인원. VERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+      "options": [
+        "54명",
+        "90명"
+      ],
+      "signature": "[\"국어1\",\"근거 추출\",\"국어\",\"학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?\",\"54명\",\"90명\",\"응답자 전체는 90명이고 그중 찬성한 사람은 54명이에요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "68% ≠ 50%, so cannot generalize to all students. VERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "도서관 이용자 100명 중 68명이 운영 연장에 찬성했다. 이 조사만으로 전교생 과반이 찬성한다고 단정할 수 있는가?",
+      "options": [
+        "단정할 수 있다",
+        "단정할 수 없다"
+      ],
+      "signature": "[\"국어2\",\"근거 범위\",\"국어\",\"도서관 이용자 100명 중 68명이 운영 연장에 찬성했다. 이 조사만으로 전교생 과반이 찬성한다고 단정할 수 있는가?\",\"단정할 수 없다\",\"단정할 수 있다\",\"응답자는 도서관 이용자 100명으로 한정돼요. 찬성한 68명이 전교생의 과반이라는 근거는 없어요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "\"급식실 좌석을 늘려야 한다\"는 주장이 담긴 문장.  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?",
+      "options": [
+        "첫 번째 문장",
+        "두 번째 문장"
+      ],
+      "signature": "[\"국어3\",\"주장 구분\",\"국어\",\"“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?\",\"첫 번째 문장\",\"두 번째 문장\",\"첫 번째 문장은 좌석 확대를 요구하고 두 번째 문장은 그 근거인 관찰 결과를 제시해요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "My uncle, who teaches art, lives in Busan.  \nVERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+      "options": [
+        "whom",
+        "who"
+      ],
+      "signature": "[\"영어1\",\"사람 주격\",\"영어\",\"빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.\",\"who\",\"whom\",\"사람을 가리키고 teaches의 주어가 필요해요. 목적격 whom 대신 주격 who를 써요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "My watch, which stopped yesterday, is expensive.  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.",
+      "options": [
+        "which",
+        "who"
+      ],
+      "signature": "[\"영어2\",\"사물 주격\",\"영어\",\"빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.\",\"which\",\"who\",\"시계는 사물이고 빈칸이 stopped의 주어이므로 사람을 가리키는 who가 아니라 which를 써요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "The author whose novel won the award is here.  \nVERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.",
+      "options": [
+        "who",
+        "whose"
+      ],
+      "signature": "[\"영어3\",\"소유격\",\"영어\",\"빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.\",\"whose\",\"who\",\"작가와 소설의 소유 관계를 나타내고 novel을 한정하므로 주격 who 대신 소유격 whose를 써요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "Discriminant = (-10)² - 4(1)(21) = 100 - 84 = 16 > 0 → two distinct real roots → two x-intercepts.  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?",
+      "options": [
+        "2",
+        "1"
+      ],
+      "signature": "[\"수학1\",\"교점 수\",\"수학\",\"y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?\",\"2\",\"1\",\"판별식은 10² − 4 × 21 = 16 > 0이므로 서로 다른 두 실근이 있어 교점은 2개예요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "k = 12/2 = 6 → x = 6  \nVERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+      "options": [
+        "-6",
+        "6"
+      ],
+      "signature": "[\"수학2\",\"대칭축\",\"수학\",\"y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?\",\"6\",\"-6\",\"y = (x − 6)² − 1이므로 대칭축은 x = 6이에요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "The minimum value occurs when (x − 4)² = 0, so y = 7.  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "y = (x − 4)² + 7의 최솟값은?",
+      "options": [
+        "7",
+        "4"
+      ],
+      "signature": "[\"수학3\",\"최솟값\",\"수학\",\"y = (x − 4)² + 7의 최솟값은?\",\"7\",\"4\",\"제곱항은 0 이상이고 x = 4일 때 0이므로 최솟값은 7이에요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "240 m = 0.24 km, 40 s = 40/3600 h → 0.24 / (40/3600) = 21.6 km/h. VERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+      "options": [
+        "6 km/h",
+        "21.6 km/h"
+      ],
+      "signature": "[\"과학1\",\"속력\",\"과학\",\"240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?\",\"21.6 km/h\",\"6 km/h\",\"240 ÷ 40 = 6 m/s이고 6 × 3.6 = 21.6 km/h예요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "54 km/h = 15 m/s; 15 × 120 s = 1800 m → A: 1800 m (correct). B: 900 m (incorrect). VERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?",
+      "options": [
+        "1800 m",
+        "900 m"
+      ],
+      "signature": "[\"과학2\",\"거리\",\"과학\",\"시속 54 km로 2분 동안 이동한 거리는 몇 m인가?\",\"1800 m\",\"900 m\",\"54 ÷ 3.6 = 15 m/s이고 2분은 120초이므로 15 × 120 = 1800 m예요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "시간 = 거리 ÷ 속력 = 1600 m ÷ 8 m/s = 200 s → B: 200초  \nVERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+      "options": [
+        "20초",
+        "200초"
+      ],
+      "signature": "[\"과학3\",\"시간\",\"과학\",\"일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?\",\"200초\",\"20초\",\"1.6 km는 1600 m이므로 1600 ÷ 8 = 200초예요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "120,000 ÷ 40 = 3,000 명/km². VERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+      "options": [
+        "300명/km²",
+        "3000명/km²"
+      ],
+      "signature": "[\"통합사회1\",\"밀도\",\"통합사회\",\"가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?\",\"3000명/km²\",\"300명/km²\",\"12만 명은 120000명이므로 120000 ÷ 40 = 3000명/km²예요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "(60000 - 50000)/50000 = 0.2 → 20%  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+      "options": [
+        "20%",
+        "10%"
+      ],
+      "signature": "[\"통합사회2\",\"증가율\",\"통합사회\",\"가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?\",\"20%\",\"10%\",\"증가분 1만 명을 전년도 5만 명으로 나눠요. (6 − 5) ÷ 5 × 100 = 20%예요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "(19 - 12) = 7% increase → 7 percentage points.  \nVERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+      "options": [
+        "19%p",
+        "7%p"
+      ],
+      "signature": "[\"통합사회3\",\"비율 차\",\"통합사회\",\"가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?\",\"7%p\",\"19%p\",\"두 비율의 차이는 19 − 12 = 7%p예요. 상대 증가율과 구분해요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "1882 − 1876 = 6년 → A: 6년 (correct)  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+      "options": [
+        "6년",
+        "7년"
+      ],
+      "signature": "[\"한국사1\",\"연도 차\",\"한국사\",\"1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?\",\"6년\",\"7년\",\"두 연도를 빼면 1882 − 1876 = 6년이에요. 양 끝 해를 모두 세지 않아요.\"]"
+    },
+    {
+      "verdict": "B",
+      "raw": "1875 < 1876 → 운요호 사건 먼저 일어난다.  \nVERDICT=B",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+      "options": [
+        "강화도 조약",
+        "운요호 사건"
+      ],
+      "signature": "[\"한국사2\",\"사건 순서\",\"한국사\",\"연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?\",\"운요호 사건\",\"강화도 조약\",\"1875년이 1876년보다 앞서므로 운요호 사건이 먼저예요.\"]"
+    },
+    {
+      "verdict": "A",
+      "raw": "Answer: A: 강화도 조약  \nVerification: 1876년 조선-일본 강화도 조약 → 일본과의 조약; 1882년 조미 수호 통상 조약 → 미국과의 조약.  \nVERDICT=A",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "question": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+      "options": [
+        "강화도 조약",
+        "조미 수호 통상 조약"
+      ],
+      "signature": "[\"한국사3\",\"사건 식별\",\"한국사\",\"1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?\",\"강화도 조약\",\"조미 수호 통상 조약\",\"강화도 조약의 상대국은 일본이고 조미 수호 통상 조약의 상대국은 미국이에요.\"]"
+    }
+  ],
+  "issues": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

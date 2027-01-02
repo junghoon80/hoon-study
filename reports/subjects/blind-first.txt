@@ -1,0 +1,12 @@
+SUBJECT 국어
+1. 선택지 둘째 문장  
+2. 선택지 둘째 문장  
+3. 표본이 전교생을 대표하지 않을 수 있어요.  
+4. 70
+NEW **문제:** 시험 기간에 도서관을 한 시간 더 운영해야 하는 근거로 제시된 학생 수는 몇 명인가요?  
+**정답:** 60명 중 42명이 더 공부할 곳을 찾았다고 답했으므로, 42명입니다.
+SUBJECT 영어
+1. 여자 형제  
+2. the boy  
+3. whose
+ERROR Response may contain sensitive or unsafe content

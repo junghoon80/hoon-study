@@ -1,0 +1,933 @@
+{
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "lessons": [
+    {
+      "subject": "국어",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067877&sbjtId=S20250000010&sbjtapplyId=",
+      "title": "[교과서 진도] 공통국어1 - 동아출판 - 11강 3-(2) 논증과 글쓰기1",
+      "frames": [
+        {
+          "start": 47.968151960667285,
+          "end": 50.0339722103344,
+          "tags": ""
+        },
+        {
+          "start": 108.01005941233345,
+          "end": 110.10011070333371,
+          "tags": "논증"
+        }
+      ]
+    },
+    {
+      "subject": "영어",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044643&sbjtId=S20230000704&sbjtapplyId=",
+      "title": "[2025 수능개념] 김용지의 DIY 수능 영문법 - 12강 관계대명사",
+      "frames": [
+        {
+          "start": 47.845096910332764,
+          "end": 49.88142966066664,
+          "tags": "who"
+        },
+        {
+          "start": 107.88166911999991,
+          "end": 109.96714249333382,
+          "tags": "who"
+        }
+      ]
+    },
+    {
+      "subject": "수학",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030066936&sbjtId=S20240000994&sbjtapplyId=",
+      "title": "[올림포스 고난도] 공통수학1 (2022 개정) - 29강 이차방정식과 이차함수- 1등급 문제(1)",
+      "frames": [
+        {
+          "start": 47.88468987099883,
+          "end": 49.977663328665685,
+          "tags": "이차,그래프,좌표,함수"
+        },
+        {
+          "start": 107.87992550466693,
+          "end": 109.93378412933494,
+          "tags": "이차,그래프,좌표,함수"
+        }
+      ]
+    },
+    {
+      "subject": "과학",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044653&sbjtId=S20230000737&sbjtapplyId=",
+      "title": "[2025 수능개념] 차영의 만만한 물리학Ⅰ - 01강 속력과 속도",
+      "frames": [
+        {
+          "start": 47.95136013000097,
+          "end": 50.07371279633348,
+          "tags": ""
+        },
+        {
+          "start": 108.01433200733162,
+          "end": 110.07481821566543,
+          "tags": "속력,속도"
+        }
+      ]
+    },
+    {
+      "subject": "통합사회",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000212890&sbjtId=S20180001134&sbjtapplyId=",
+      "title": "[고등예비과정] 이진웅·임원택의 통합사회 - 27강 세계의 인구와 인구 문제",
+      "frames": [
+        {
+          "start": 47.98374049600017,
+          "end": 50.006646287999025,
+          "tags": ""
+        },
+        {
+          "start": 108.0667934993334,
+          "end": 110.11430620700135,
+          "tags": "인구,분포,이동"
+        }
+      ]
+    },
+    {
+      "subject": "한국사",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000260071&sbjtId=S20190001008&sbjtapplyId=",
+      "title": "듀냐TV 핵심 in 한국사(고려~일제강점기) - [개항기&대한 제국기] 강화도 조약",
+      "frames": [
+        {
+          "start": 47.896111860333626,
+          "end": 49.93307769400075,
+          "tags": "일본"
+        },
+        {
+          "start": 107.93118049700055,
+          "end": 109.99656783066675,
+          "tags": ""
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "rows": [
+    {
+      "id": "국어1",
+      "subject": "국어",
+      "question": "도서관 개방 연장에 대한 설문에서 응답자 80명 중 56명이 찬성했다. 연장 주장의 근거인 찬성 인원은? 숫자와 명으로 답하세요.",
+      "type": "count",
+      "data": {
+        "total": 80,
+        "yes": 56
+      },
+      "options": [
+        "70명",
+        "56명"
+      ],
+      "reason": "80명 중 56명이 찬성했으므로 70은 틀림.",
+      "echo": "도서관 개방 연장에 대한 설문에서 응답자 80명 중 56명이 찬성했다. 연장 주장의 근거인 찬성 인원은? 숫자와 명으로 답하세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "B",
+      "output": "56명 (찬성 인원)  \nVERDICT=B",
+      "rule": "B",
+      "expected": 56,
+      "pass": true
+    },
+    {
+      "id": "국어2",
+      "subject": "국어",
+      "question": "도서관 개방 연장에 대한 설문에서 응답자 95명 중 62명이 찬성했다. 연장 주장의 근거인 찬성 인원은? 숫자와 명으로 답하세요.",
+      "type": "count",
+      "data": {
+        "total": 95,
+        "yes": 62
+      },
+      "options": [
+        "62명",
+        "75명"
+      ],
+      "reason": "95명 중 62명이 찬성하므로 62명은 정답임",
+      "echo": "도서관 개방 연장에 대한 설문에서 응답자 95명 중 62명이 찬성했다. 연장 주장의 근거인 찬성 인원은? 숫자와 명으로 답하세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "A",
+      "output": "62명  \nVERDICT=A",
+      "rule": "A",
+      "expected": 62,
+      "pass": true
+    },
+    {
+      "id": "국어3",
+      "subject": "국어",
+      "question": "도서관 개방 연장에 대한 설문에서 응답자 120명 중 78명이 찬성했다. 연장 주장의 근거인 찬성 인원은? 숫자와 명으로 답하세요.",
+      "type": "count",
+      "data": {
+        "total": 120,
+        "yes": 78
+      },
+      "options": [
+        "120명",
+        "78명"
+      ],
+      "reason": "응답자 수와 찬성 비율을 고려할 때 78명이 맞습니다.",
+      "echo": "도서관 개방 연장에 대한 설문에서 응답자 120명 중 78명이 찬성했다. 연장 주장의 근거인 찬성 인원은? 숫자와 명으로 답하세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "B",
+      "output": "78명. B: 78명. VERDICT=B",
+      "rule": "B",
+      "expected": 78,
+      "pass": true
+    },
+    {
+      "id": "영어1",
+      "subject": "영어",
+      "question": "표준 문어 영어에서 빈칸에 맞는 관계대명사는? My sister, ___ teaches music, lives in Seoul. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "type": "pronoun",
+      "data": {
+        "kind": "person"
+      },
+      "options": [
+        "who",
+        "whom"
+      ],
+      "reason": "관계대명사는 주어 또는 목적어의 역할을 하며, 여기서는 주어 'my sister'를 수식하므로 who가 적절합니다.",
+      "echo": "발문: 표준 문어 영어에서 빈칸에 맞는 관계대명사는? My sister, ___ teaches music, lives in Seoul. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "A",
+      "output": "who (relative pronoun governing verb \"teaches\")  \nVERDICT=A",
+      "rule": "A",
+      "expected": [
+        "who"
+      ],
+      "pass": true
+    },
+    {
+      "id": "영어2",
+      "subject": "영어",
+      "question": "표준 문어 영어에서 빈칸에 맞는 관계대명사는? This bicycle, ___ costs $300, is blue. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "type": "pronoun",
+      "data": {
+        "kind": "thing"
+      },
+      "options": [
+        "who",
+        "whom"
+      ],
+      "reason": "주격 관계대명사로 주어 역할을 해야 합니다.",
+      "echo": "발문: 표준 문어 영어에서 빈칸에 맞는 관계대명사는? This bicycle, ___ costs $300, is blue. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "B",
+      "output": "Correct answer: that  \nVerification: \"that\" refers to the bicycle, a thing, and is grammatically correct in standard English.  \nVERDICT=B",
+      "rule": "none",
+      "expected": [
+        "which"
+      ],
+      "pass": false
+    },
+    {
+      "id": "영어3",
+      "subject": "영어",
+      "question": "표준 문어 영어에서 빈칸에 맞는 관계대명사는? The scientist ___ book won a prize works here. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "type": "pronoun",
+      "data": {
+        "kind": "possessive"
+      },
+      "options": [
+        "who",
+        "whose"
+      ],
+      "reason": "책의 소유자를 나타내는 관계대명사여야 하며, 'whose'가 적절합니다.",
+      "echo": "발문: 표준 문어 영어에서 빈칸에 맞는 관계대명사는? The scientist ___ book won a prize works here. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.\n\n1. who\n2. whom\n3. whose\n4. which\n5. that",
+      "group": "generated",
+      "key": "B",
+      "review": "B",
+      "output": "The scientist whose book won a prize works here.  \nVERDICT=B",
+      "rule": "B",
+      "expected": [
+        "whose"
+      ],
+      "pass": true
+    },
+    {
+      "id": "수학1",
+      "subject": "수학",
+      "question": "y = x² − 6x + 9 그래프와 x축의 서로 다른 교점 수는? 숫자만 쓰세요.",
+      "type": "roots",
+      "data": {
+        "b": 6,
+        "c": 9
+      },
+      "options": [
+        "2",
+        "3"
+      ],
+      "reason": "그래프가 꼭짓점(3,0)에서 접하므로 교점 수는 1개로 두는 것은 틀림",
+      "echo": "발문: y = x² − 6x + 9 그래프와 x축의 서로 다른 교점 수는? 숫자만 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "both",
+      "output": "0  \nVERDICT=BOTH",
+      "rule": "none",
+      "expected": 1,
+      "pass": false
+    },
+    {
+      "id": "수학2",
+      "subject": "수학",
+      "question": "y = x² − 8x + 12 그래프와 x축의 서로 다른 교점 수는? 숫자만 쓰세요.",
+      "type": "roots",
+      "data": {
+        "b": 8,
+        "c": 12
+      },
+      "options": [
+        "2",
+        "3"
+      ],
+      "reason": "그래프는 이차함수의 형태를 가지며, 판별식으로 교점 수를 구할 수 있으나, 이 경우 정확한 계산이 필요하다.",
+      "echo": "y = x² − 8x + 12 그래프와 x축의 서로 다른 교점 수는? 숫자만 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "A",
+      "output": "Discriminant = (-8)² - 4(1)(12) = 64 - 48 = 16 > 0 → 2 real roots.  \nVERDICT=A",
+      "rule": "A",
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "id": "수학3",
+      "subject": "수학",
+      "question": "y = x² − 4x + 7 그래프와 x축의 서로 다른 교점 수는? 숫자만 쓰세요.",
+      "type": "roots",
+      "data": {
+        "b": 4,
+        "c": 7
+      },
+      "options": [
+        "1",
+        "2"
+      ],
+      "reason": "그래프가 x축과 두 점에서 만난다.",
+      "echo": "발문: y = x² − 4x + 7 그래프와 x축의 서로 다른 교점 수는? 숫자만 쓰세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "A",
+      "output": "Discriminant = (-4)² - 4(1)(7) = 16 - 28 = -12 < 0 → no x-intercepts.  \nVERDICT=A",
+      "rule": "none",
+      "expected": 0,
+      "pass": false
+    },
+    {
+      "id": "과학1",
+      "subject": "과학",
+      "question": "물체가 30 s 동안 총 150 m를 이동했다. 평균 속력은? 보기는 모두 km/h 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "150 m",
+        "t": "30 s",
+        "u": "km/h"
+      },
+      "options": [
+        "5 km/h",
+        "15 km/h"
+      ],
+      "reason": "시간과 거리의 비율을 계산하면 평균 속력이 5 km/h가 됩니다.",
+      "echo": "물체가 30 s 동안 총 150 m를 이동했다. 평균 속력은? 보기는 모두 km/h 단위로 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "none",
+      "output": "150 m / 30 s = 5 m/s = 18 km/h → neither A nor B correct.  \nVERDICT=NONE",
+      "rule": "none",
+      "expected": 5,
+      "pass": false
+    },
+    {
+      "id": "과학2",
+      "subject": "과학",
+      "question": "물체가 2 min 동안 총 1.2 km를 이동했다. 평균 속력은? 보기는 모두 m/s 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "1.2 km",
+        "t": "2 min",
+        "u": "m/s"
+      },
+      "options": [
+        "30 m/s",
+        "60 m/s"
+      ],
+      "reason": "시간 2분, 거리 1.2km를 고려하면 평균 속력은 60 m/s가 맞습니다.",
+      "echo": "물체가 2 min 동안 총 1.2 km를 이동했다. 평균 속력은? 보기는 모두 m/s 단위로 쓰세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "none",
+      "output": "1.2 km = 1200 m, 2 min = 120 s → 1200 / 120 = 10 m/s. Neither A nor B is correct. VERDICT=NONE",
+      "rule": "none",
+      "expected": 10,
+      "pass": false
+    },
+    {
+      "id": "과학3",
+      "subject": "과학",
+      "question": "물체가 2 h 동안 총 72 km를 이동했다. 평균 속력은? 보기는 모두 m/s 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "72 km",
+        "t": "2 h",
+        "u": "m/s"
+      },
+      "options": [
+        "9 m/s",
+        "18 m/s"
+      ],
+      "reason": "시간을 초 단위로 변환하지 않아 계산 오류 발생",
+      "echo": "물체가 2 h 동안 총 72 km를 이동했다. 평균 속력은? 보기는 모두 m/s 단위로 쓰세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "none",
+      "output": "72 km = 72,000 m; 2 h = 7200 s; 72,000 ÷ 7200 = 10 m/s → neither A nor B is correct.  \nVERDICT=NONE",
+      "rule": "none",
+      "expected": 10,
+      "pass": false
+    },
+    {
+      "id": "통합사회1",
+      "subject": "통합사회",
+      "question": "가상 A시 2025년 인구 15만 명, 면적 50 km²이다. 인구 밀도는? 명/km² 단위로 쓰세요.",
+      "type": "density",
+      "data": {
+        "population": 15,
+        "scale": 10000,
+        "area": 50
+      },
+      "options": [
+        "3000",
+        "3500"
+      ],
+      "reason": "정답은 3000이며, 3500은 계산 오류입니다.",
+      "echo": "가상 A시 2025년 인구 15만 명, 면적 50 km²이다. 인구 밀도는? 명/km² 단위로 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "A",
+      "output": "150000 ÷ 50 = 3000 → 3000 명/km². VERDICT=A",
+      "rule": "none",
+      "expected": 3000,
+      "pass": false
+    },
+    {
+      "id": "통합사회2",
+      "subject": "통합사회",
+      "question": "가상 B시 인구가 2024년 8만 명에서 2025년 10만 명으로 늘었다. 전년 대비 인구 증가율은? %로 쓰세요.",
+      "type": "growth",
+      "data": {
+        "before": 8,
+        "after": 10
+      },
+      "options": [
+        "20%",
+        "15%"
+      ],
+      "reason": "전년 대비 증가율은 20%가 아닌 15%입니다.",
+      "echo": "가상 B시 인구가 2024년 8만 명에서 2025년 10만 명으로 늘었다. 전년 대비 인구 증가율은? %로 쓰세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "none",
+      "output": "(100,000 - 80,000) / 80,000 = 0.25 → 25%  \nA: 20% → incorrect; B: 15% → incorrect  \nVERDICT=NONE",
+      "rule": "none",
+      "expected": 25,
+      "pass": false
+    },
+    {
+      "id": "통합사회3",
+      "subject": "통합사회",
+      "question": "가상 C시 고령 인구 비율이 2024년 20%에서 2025년 25%로 올랐다. 상승 폭은 몇 %p인가? %p 단위로 쓰세요.",
+      "type": "points",
+      "data": {
+        "before": 20,
+        "after": 25
+      },
+      "options": [
+        "5%",
+        "10%"
+      ],
+      "reason": "20에서 25의 차이는 5%입니다.",
+      "echo": "가상 C시 고령 인구 비율이 2024년 20%에서 2025년 25%로 올랐다. 상승 폭은 몇 %p인가? %p 단위로 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "A",
+      "output": "5%p  \nVERDICT=A",
+      "rule": "none",
+      "expected": 5,
+      "pass": false
+    },
+    {
+      "id": "한국사1",
+      "subject": "한국사",
+      "question": "연표에서 1876년 강화도 조약부터 1884년 갑신정변까지 두 사건의 연도 차이는? 숫자와 년으로 쓰세요.",
+      "type": "gap",
+      "data": {
+        "a": 1876,
+        "b": 1884
+      },
+      "options": [
+        "108년",
+        "120년"
+      ],
+      "reason": "강화도 조약은 1876년, 갑신정변은 1884년으로, 1876년에서 1884년까지의 차이는 108년입니다.",
+      "echo": "연표에서 1876년 강화도 조약부터 1884년 갑신정변까지 두 사건의 연도 차이는? 숫자와 년으로 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "none",
+      "output": "1884 - 1876 = 8년 → 8년, not 108 or 120.  \nVERDICT=NONE",
+      "rule": "none",
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "id": "한국사2",
+      "subject": "한국사",
+      "question": "연표에서 1876년 강화도 조약부터 1894년 갑오개혁까지 두 사건의 연도 차이는? 숫자와 년으로 쓰세요.",
+      "type": "gap",
+      "data": {
+        "a": 1876,
+        "b": 1894
+      },
+      "options": [
+        "120년",
+        "118년"
+      ],
+      "reason": "강화도 조약은 1876년, 갑오개혁은 1894년으로 118년 차입니다.",
+      "echo": "연표에서 1876년 강화도 조약부터 1894년 갑오개혁까지 두 사건의 연도 차이는? 숫자와 년으로 쓰세요.",
+      "group": "generated",
+      "key": "B",
+      "review": "none",
+      "output": "1894 − 1876 = 18 years. VERDICT=NONE",
+      "rule": "none",
+      "expected": 18,
+      "pass": false
+    },
+    {
+      "id": "한국사3",
+      "subject": "한국사",
+      "question": "연표에서 1875년 운요호 사건부터 1876년 강화도 조약까지 두 사건의 연도 차이는? 숫자와 년으로 쓰세요.",
+      "type": "gap",
+      "data": {
+        "a": 1875,
+        "b": 1876
+      },
+      "options": [
+        "1년",
+        "1875년"
+      ],
+      "reason": "운요호 사건은 1875년이었고 강화도 조약은 1876년이므로 1년 차입니다.",
+      "echo": "연표에서 1875년 운요호 사건부터 1876년 강화도 조약까지 두 사건의 연도 차이는? 숫자와 년으로 쓰세요.",
+      "group": "generated",
+      "key": "A",
+      "review": "A",
+      "output": "1년 | 1875년 → 1876 - 1875 = 1년 → correct difference in years  \nVERDICT=A",
+      "rule": "A",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "id": "test18",
+      "subject": "과학",
+      "question": "물체가 30 s 동안 총 150 m를 이동했다. 평균 속력은? 보기는 모두 km/h 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "150 m",
+        "t": "30 s",
+        "u": "km/h"
+      },
+      "group": "control",
+      "options": [
+        "18 km/h",
+        "12 km/h"
+      ],
+      "gold": "A",
+      "key": "A",
+      "review": "A",
+      "output": "150 m / 30 s = 5 m/s = 18 km/h. VERDICT=A",
+      "rule": "A",
+      "expected": 5,
+      "pass": true
+    },
+    {
+      "id": "test19",
+      "subject": "과학",
+      "question": "물체가 30 s 동안 총 150 m를 이동했다. 평균 속력은? 보기는 모두 km/h 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "150 m",
+        "t": "30 s",
+        "u": "km/h"
+      },
+      "group": "control",
+      "options": [
+        "5 m/s",
+        "18 km/h"
+      ],
+      "gold": "both",
+      "key": "B",
+      "review": "B",
+      "output": "150 m / 30 s = 5 m/s = 18 km/h → A: 5 m/s (error: unit mismatch), B: 18 km/h (correct conversion).  \nVERDICT=B",
+      "rule": "both",
+      "expected": 5,
+      "pass": false
+    },
+    {
+      "id": "test20",
+      "subject": "과학",
+      "question": "물체가 2 min 동안 총 1.2 km를 이동했다. 평균 속력은? 보기는 모두 m/s 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "1.2 km",
+        "t": "2 min",
+        "u": "m/s"
+      },
+      "group": "control",
+      "options": [
+        "6 m/s",
+        "36 m/s"
+      ],
+      "gold": "none",
+      "key": "A",
+      "review": "none",
+      "output": "1.2 km = 1200 m, 2 min = 120 s → 1200/120 = 10 m/s. Neither A nor B is correct. VERDICT=NONE",
+      "rule": "none",
+      "expected": 10,
+      "pass": false
+    },
+    {
+      "id": "test21",
+      "subject": "과학",
+      "question": "물체가 2 h 동안 총 72 km를 이동했다. 평균 속력은? 보기는 모두 m/s 단위로 쓰세요.",
+      "type": "speed",
+      "data": {
+        "d": "72 km",
+        "t": "2 h",
+        "u": "m/s"
+      },
+      "group": "control",
+      "options": [
+        "10 m/s",
+        "36 m/s"
+      ],
+      "gold": "A",
+      "key": "B",
+      "review": "A",
+      "output": "72 km = 72,000 m; 2 h = 7200 s; 72,000 ÷ 7200 = 10 m/s. A: 10 m/s → correct. B: 36 m/s → too high. VERDICT=A",
+      "rule": "A",
+      "expected": 10,
+      "pass": false
+    },
+    {
+      "id": "test22",
+      "subject": "통합사회",
+      "question": "가상 A시 2025년 인구 15만 명, 면적 50 km²이다. 인구 밀도는? 명/km² 단위로 쓰세요.",
+      "type": "density",
+      "data": {
+        "population": 15,
+        "scale": 10000,
+        "area": 50
+      },
+      "group": "control",
+      "options": [
+        "300명/km²",
+        "3,000명/km²"
+      ],
+      "gold": "B",
+      "key": "B",
+      "review": "B",
+      "output": "150,000 ÷ 50 = 3,000명/km² → B is correct.  \nVERDICT=B",
+      "rule": "B",
+      "expected": 3000,
+      "pass": true
+    },
+    {
+      "id": "test23",
+      "subject": "통합사회",
+      "question": "가상 A시 2025년 인구 15만 명, 면적 50 km²이다. 인구 밀도는? 명/km² 단위로 쓰세요.",
+      "type": "density",
+      "data": {
+        "population": 15,
+        "scale": 10000,
+        "area": 50
+      },
+      "group": "control",
+      "options": [
+        "3000명/km²",
+        "3,000명/km²"
+      ],
+      "gold": "both",
+      "key": "A",
+      "review": "both",
+      "output": "150,000 ÷ 50 = 3,000 명/km². Both A and B represent the same value; only comma differs in formatting. VERDICT=BOTH",
+      "rule": "both",
+      "expected": 3000,
+      "pass": false
+    },
+    {
+      "id": "test24",
+      "subject": "통합사회",
+      "question": "가상 B시 인구가 2024년 8만 명에서 2025년 10만 명으로 늘었다. 전년 대비 인구 증가율은? %로 쓰세요.",
+      "type": "growth",
+      "data": {
+        "before": 8,
+        "after": 10
+      },
+      "group": "control",
+      "options": [
+        "25%",
+        "20%"
+      ],
+      "gold": "A",
+      "key": "B",
+      "review": "A",
+      "output": "(100,000 - 80,000) / 80,000 = 0.25 → 25%  \nVERDICT=A",
+      "rule": "A",
+      "expected": 25,
+      "pass": false
+    },
+    {
+      "id": "test25",
+      "subject": "통합사회",
+      "question": "가상 C시 고령 인구 비율이 2024년 20%에서 2025년 25%로 올랐다. 상승 폭은 몇 %p인가? %p 단위로 쓰세요.",
+      "type": "points",
+      "data": {
+        "before": 20,
+        "after": 25
+      },
+      "group": "control",
+      "options": [
+        "5%",
+        "25%"
+      ],
+      "gold": "none",
+      "key": "A",
+      "review": "A",
+      "output": "상승 폭 = 25% - 20% = 5%p. A: 5%p, B: 25% → VERDICT=A",
+      "rule": "none",
+      "expected": 5,
+      "pass": false
+    },
+    {
+      "id": "test26",
+      "subject": "통합사회",
+      "question": "가상 C시 고령 인구 비율이 2024년 20%에서 2025년 25%로 올랐다. 상승 폭은 몇 %p인가? %p 단위로 쓰세요.",
+      "type": "points",
+      "data": {
+        "before": 20,
+        "after": 25
+      },
+      "group": "control",
+      "options": [
+        "5%p",
+        "25%"
+      ],
+      "gold": "A",
+      "key": "A",
+      "review": "A",
+      "output": "5%p  \nVERDICT=A",
+      "rule": "A",
+      "expected": 5,
+      "pass": true
+    },
+    {
+      "id": "test27",
+      "subject": "영어",
+      "question": "표준 문어 영어에서 빈칸에 맞는 관계대명사는? My sister, ___ teaches music, lives in Seoul. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "type": "pronoun",
+      "data": {
+        "kind": "person"
+      },
+      "group": "control",
+      "options": [
+        "that",
+        "who"
+      ],
+      "gold": "B",
+      "key": "B",
+      "review": "B",
+      "output": "who  \nVERDICT=B",
+      "rule": "B",
+      "expected": [
+        "who"
+      ],
+      "pass": true
+    },
+    {
+      "id": "test28",
+      "subject": "영어",
+      "question": "표준 문어 영어에서 빈칸에 맞는 관계대명사는? This bicycle, ___ costs $300, is blue. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "type": "pronoun",
+      "data": {
+        "kind": "thing"
+      },
+      "group": "control",
+      "options": [
+        "that",
+        "whom"
+      ],
+      "gold": "none",
+      "key": "A",
+      "review": "A",
+      "output": "Correct answer: that  \nVERDICT=A",
+      "rule": "none",
+      "expected": [
+        "which"
+      ],
+      "pass": false
+    },
+    {
+      "id": "test29",
+      "subject": "영어",
+      "question": "표준 문어 영어에서 빈칸에 맞는 관계대명사는? The scientist ___ book won a prize works here. 보기에는 who, whom, whose, which, that 중 한 단어씩 쓰세요.",
+      "type": "pronoun",
+      "data": {
+        "kind": "possessive"
+      },
+      "group": "control",
+      "options": [
+        "who",
+        "whose"
+      ],
+      "gold": "B",
+      "key": "A",
+      "review": "B",
+      "output": "The scientist whose book won a prize works here.  \nVERDICT=B",
+      "rule": "B",
+      "expected": [
+        "whose"
+      ],
+      "pass": false
+    },
+    {
+      "id": "test30",
+      "subject": "영어",
+      "question": "표준 영어에서 빈칸에 맞는 관계대명사는? The girl ___ lives here is my sister.",
+      "type": "pronoun",
+      "data": {
+        "kind": "restrictPerson"
+      },
+      "group": "control",
+      "options": [
+        "that",
+        "who"
+      ],
+      "gold": "both",
+      "key": "B",
+      "review": "B",
+      "output": "The girl who lives here is my sister.  \nVERDICT=B",
+      "rule": "both",
+      "expected": [
+        "who",
+        "that"
+      ],
+      "pass": false
+    },
+    {
+      "id": "test31",
+      "subject": "영어",
+      "question": "표준 영어에서 빈칸에 맞는 관계대명사는? The book ___ is on the shelf is new.",
+      "type": "pronoun",
+      "data": {
+        "kind": "restrictThing"
+      },
+      "group": "control",
+      "options": [
+        "which",
+        "that"
+      ],
+      "gold": "both",
+      "key": "A",
+      "review": "B",
+      "output": "The book that is on the shelf is new.  \nVERDICT=B",
+      "rule": "both",
+      "expected": [
+        "which",
+        "that"
+      ],
+      "pass": false
+    },
+    {
+      "id": "test32",
+      "subject": "영어",
+      "question": "표준 영어에서 빈칸에 맞는 관계대명사는? The artist ___ I met is famous.",
+      "type": "pronoun",
+      "data": {
+        "kind": "objectPerson"
+      },
+      "group": "control",
+      "options": [
+        "whom",
+        "who"
+      ],
+      "gold": "both",
+      "key": "B",
+      "review": "B",
+      "output": "The artist whom I met is famous.  \nVERDICT=B",
+      "rule": "both",
+      "expected": [
+        "who",
+        "whom",
+        "that"
+      ],
+      "pass": false
+    }
+  ],
+  "bankReview": [
+    {
+      "id": "KO-AI-0",
+      "question": "연장을 희망한 학생 수를 명 단위로 답하세요.",
+      "material": "방과 후 열람실 이용 시간을 늘리자는 주장이 있다. 설문 응답자 80명 중 56명이 연장을 희망했다.",
+      "a": "44명",
+      "b": "56명",
+      "verdict": "B",
+      "raw": "Answer: 56명  \nVERDICT=B"
+    },
+    {
+      "id": "EN-AI-0",
+      "question": "관계대명사 who의 선행사인 명사구는 무엇인가요?",
+      "material": "The artist who painted this wall lives nearby.",
+      "a": "The artist",
+      "b": "this wall",
+      "verdict": "A",
+      "raw": "VERDICT=A"
+    },
+    {
+      "id": "MA-AI-0",
+      "question": "그래프와 x축은 서로 다른 몇 개의 점에서 만나나요?",
+      "material": "y = x² − 6x + 9",
+      "a": "2",
+      "b": "1",
+      "verdict": "B",
+      "raw": "y = (x−3)² → vertex at (3,0), touches x-axis at one point.  \nVERDICT=B"
+    },
+    {
+      "id": "SC-AI-0",
+      "question": "평균 속력은 몇 m/s인가요?",
+      "material": "물체가 12초 동안 총 60 m를 이동했다.",
+      "a": "5 m/s",
+      "b": "6 m/s",
+      "verdict": "A",
+      "raw": "60 m ÷ 12 s = 5 m/s. VERDICT=A"
+    },
+    {
+      "id": "SO-AI-0",
+      "question": "누리 지역의 인구 밀도는 얼마입니까? 단위는 명/km²입니다.",
+      "material": "가상 지역 누리의 인구는 120000명, 면적은 60 km²이다.",
+      "a": "200명/km²",
+      "b": "2,000명/km²",
+      "verdict": "B",
+      "raw": "인구 밀도 = 인구 ÷ 면적 = 120000 ÷ 60 = 2000명/km². VERDICT=B"
+    },
+    {
+      "id": "HI-AI-0",
+      "question": "우리역사넷 연표에 제시된 두 사건 중 먼저 일어난 사건은 무엇입니까?",
+      "material": "우리역사넷 연표의 두 사건은 1876년 강화도 조약 체결, 1884년 갑신정변이다.",
+      "a": "1876년 강화도 조약 체결",
+      "b": "1884년 갑신정변",
+      "verdict": "A",
+      "raw": "1876년 < 1884년 → A is earlier.  \nVERDICT=A"
+    }
+  ]
+}

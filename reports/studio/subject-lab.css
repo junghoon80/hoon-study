@@ -1,0 +1,39 @@
+.subjectLab{display:grid;gap:16px;min-width:0}
+.subjectLab :is(.card,.stack,.twins){min-width:0}
+.subjectLab .card{padding:22px;border-radius:18px}
+.subjectLab h2,.subjectLab h3,.subjectLab p{margin:0}
+.subjectLab h3{font-size:21px;line-height:1.5}
+.subjectLab small{color:#435a78;line-height:1.6}
+.subjectLab button{min-height:44px}
+.subjectLab .labOption,.subjectLab .lineMark{text-align:left;justify-content:flex-start;line-height:1.6;white-space:normal}
+.labDoc{display:grid;gap:12px;font-size:17px}
+.labDoc svg{width:100%;max-height:250px}
+.labDoc .lineMark{display:flex;gap:14px;align-items:start;padding:12px}
+.lineMark.chosen{background:#e0f4ed;color:#125542;border-color:#258164}
+.subjectLab :is(textarea,input,audio){width:100%;margin-top:6px;min-width:0}
+.subjectLab textarea{padding:14px;border:1px solid #a3b6cc;border-radius:12px;font:inherit}
+.subjectLab p[lang]{font-size:22px;line-height:1.8}
+.subjectLab #labError{color:#a12b21}
+.subjectLab #labError:empty,.subjectLab audio[hidden]{display:none}
+.labReview{padding:16px;border-radius:14px;background:#e5f5ee;color:#144f42;display:grid;gap:8px}
+.miniMap{display:grid;grid-template-columns:1fr 1.2fr;gap:4px;padding:10px;background:#eaf2fc;border-radius:18px}
+.miniMap .region{border:0;display:grid;gap:0;justify-items:center;align-content:center;min-height:72px;font-size:22px;border-radius:10px;opacity:1}
+.miniMap .region:first-child{grid-row:span 2}
+.miniMap .tone3{background:#154d73;color:#fff}
+.miniMap .tone2{background:#74c7c1;color:#123652}
+.miniMap .tone1{background:#daefe2;color:#113d38}
+.miniMap .region small{color:inherit;letter-spacing:3px;font-size:10px}
+.miniMap .picked{outline:3px solid #cf6711;outline-offset:-4px}
+.labDoc .legend{font-size:13px;color:#354c67}
+.subjectLab table{width:100%;font-variant-numeric:tabular-nums}
+.subjectLab td,.subjectLab th{padding:6px}
+@media(max-width:850px){.subjectLab .twins{display:grid;grid-template-columns:1fr}.subjectLab .card{padding:14px}.subjectLab .row{flex-wrap:wrap}.subjectLab h3{font-size:18px}}
+
+.pad:has(.subjectLab) .bodyHead{display:none}
+.pad:has(.subjectLab) .content{padding-top:14px}
+.pad .subjectLab{gap:10px}
+.pad .subjectLab .card{padding:16px}
+.pad .subjectLab .labDoc{gap:8px}
+.pad .subjectLab .labDoc svg{max-height:205px}
+.pad .subjectLab .region{min-height:60px}
+@media(max-width:640px){.subjectLab .line{flex-wrap:wrap}.subjectLab .labDoc{font-size:15px}}

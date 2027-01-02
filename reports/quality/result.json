@@ -1,0 +1,1076 @@
+{
+  "lessons": [
+    {
+      "subject": "국어",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067877&sbjtId=S20250000010&sbjtapplyId=",
+      "title": "[교과서 진도] 공통국어1 - 동아출판 - 11강 3-(2) 논증과 글쓰기1",
+      "frames": [
+        {
+          "start": 47.96083339766788,
+          "end": 50.00226068800201,
+          "tags": ""
+        },
+        {
+          "start": 107.89279091799966,
+          "end": 109.98133670933241,
+          "tags": "논증"
+        }
+      ]
+    },
+    {
+      "subject": "영어",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044643&sbjtId=S20230000704&sbjtapplyId=",
+      "title": "[2025 수능개념] 김용지의 DIY 수능 영문법 - 12강 관계대명사",
+      "frames": [
+        {
+          "start": 48.0247629580021,
+          "end": 50.044047958003084,
+          "tags": "who"
+        },
+        {
+          "start": 108.046780500335,
+          "end": 110.17753299966715,
+          "tags": "who"
+        }
+      ]
+    },
+    {
+      "subject": "수학",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030066936&sbjtId=S20240000994&sbjtapplyId=",
+      "title": "[올림포스 고난도] 공통수학1 (2022 개정) - 29강 이차방정식과 이차함수- 1등급 문제(1)",
+      "frames": [
+        {
+          "start": 48.072180293999814,
+          "end": 50.13224962700142,
+          "tags": "이차,그래프,좌표,함수"
+        },
+        {
+          "start": 107.97296600833562,
+          "end": 110.07470692566584,
+          "tags": "이차,그래프,좌표,함수"
+        }
+      ]
+    },
+    {
+      "subject": "과학",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044653&sbjtId=S20230000737&sbjtapplyId=",
+      "title": "[2025 수능개념] 차영의 만만한 물리학Ⅰ - 01강 속력과 속도",
+      "frames": [
+        {
+          "start": 47.97213004099725,
+          "end": 49.99605349999917,
+          "tags": ""
+        },
+        {
+          "start": 108.05744305433092,
+          "end": 110.15806372099823,
+          "tags": "속력,속도"
+        }
+      ]
+    },
+    {
+      "subject": "통합사회",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000212890&sbjtId=S20180001134&sbjtapplyId=",
+      "title": "[고등예비과정] 이진웅·임원택의 통합사회 - 27강 세계의 인구와 인구 문제",
+      "frames": [
+        {
+          "start": 47.88156693833229,
+          "end": 49.98121314699943,
+          "tags": ""
+        },
+        {
+          "start": 107.95646140033477,
+          "end": 110.05318685866537,
+          "tags": "인구,분포,이동"
+        }
+      ]
+    },
+    {
+      "subject": "한국사",
+      "url": "https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000260071&sbjtId=S20190001008&sbjtapplyId=",
+      "title": "듀냐TV 핵심 in 한국사(고려~일제강점기) - [개항기&대한 제국기] 강화도 조약",
+      "frames": [
+        {
+          "start": 48.018249773329856,
+          "end": 50.105816148331954,
+          "tags": "일본"
+        },
+        {
+          "start": 108.02900701266599,
+          "end": 110.07659151299838,
+          "tags": ""
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "total": 18,
+    "beforeHold": 18,
+    "guidedHold": 18,
+    "rounds": [
+      0
+    ],
+    "blocked": 0
+  },
+  "beforeIssues": [
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "유사 문항",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "생성 실패"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "보기 중복",
+      "해설 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "오답 범위",
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "오답 단위·형식",
+      "해설 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "오답 단위·형식",
+      "해설 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ]
+  ],
+  "guidedIssues": [
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "유사 문항",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "생성 실패"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ],
+    [
+      "오답 범위",
+      "해설 근거 미확인"
+    ],
+    [
+      "오답 단위·형식",
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "오답 단위·형식",
+      "해설 근거 미확인"
+    ],
+    [
+      "정답 표기 통일",
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인",
+      "오답 근거 미확인"
+    ],
+    [
+      "정답·단위",
+      "오답 단위·형식",
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ],
+    [
+      "해설 근거 미확인"
+    ]
+  ],
+  "results": [
+    {
+      "before": {
+        "id": "국어1",
+        "subject": "국어",
+        "skill": "근거 추출",
+        "question": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "echo": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "answer": "54명",
+        "alternative": "87명",
+        "reason": "응답자 전체에서 찬성 비율을 계산하여 정확한 수를 도출해야 함"
+      },
+      "guided": {
+        "id": "국어1",
+        "subject": "국어",
+        "skill": "근거 추출",
+        "question": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "echo": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "answer": "54명",
+        "alternative": "60명",
+        "reason": "정답은 54명으로, 전체 응답자 90명 중 54명이 찬성했으므로 계산식은 54 ÷ 90 ≈ 0.6, 즉 정확히 54명입니다. 60명은 오답입니다."
+      },
+      "final": {
+        "id": "국어1",
+        "subject": "국어",
+        "skill": "근거 추출",
+        "question": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "echo": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "answer": "54명",
+        "alternative": "90명",
+        "reason": "응답자 전체는 90명이고 그중 찬성한 사람은 54명이에요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "54명  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "options": [
+          "90명",
+          "54명"
+        ],
+        "signature": "[\"국어1\",\"근거 추출\",\"국어\",\"학교 도서관 운영 연장을 두고 응답자 90명 중 54명이 찬성했다. 찬성 인원은 몇 명인가?\",\"54명\",\"90명\",\"응답자 전체는 90명이고 그중 찬성한 사람은 54명이에요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "국어2",
+        "subject": "국어",
+        "skill": "근거 추출",
+        "question": "학교 도서관 운영 연장을 두고 응답자 100명 중 68명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "echo": "학교 도서관 운영 연장을 두고 응답자 100명 중 68명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "answer": "68명",
+        "alternative": "80명",
+        "reason": "68명이 찬성했으므로 정확한 숫자는 68명입니다."
+      },
+      "guided": {
+        "id": "국어2",
+        "subject": "국어",
+        "skill": "근거 추출",
+        "question": "학교 도서관 운영 연장을 두고 응답자 100명 중 68명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "echo": "학교 도서관 운영 연장을 두고 응답자 100명 중 68명이 찬성했다. 찬성 인원은 몇 명인가?",
+        "answer": "68명",
+        "alternative": "70명",
+        "reason": "정답은 68명이므로, 100명 중 68명이 찬성한 것이 맞습니다. 70명은 68보다 2명이 적어 틀린 답입니다."
+      },
+      "final": {
+        "subject": "국어",
+        "id": "국어2",
+        "skill": "근거 범위",
+        "question": "도서관 이용자 100명 중 68명이 운영 연장에 찬성했다. 이 조사만으로 전교생 과반이 찬성한다고 단정할 수 있는가?",
+        "answer": "단정할 수 없다",
+        "alternative": "단정할 수 있다",
+        "reason": "응답자는 도서관 이용자 100명으로 한정돼요. 찬성한 68명이 전교생의 과반이라는 근거는 없어요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "68% ≠ 50%, so cannot generalize to half the student body. VERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "도서관 이용자 100명 중 68명이 운영 연장에 찬성했다. 이 조사만으로 전교생 과반이 찬성한다고 단정할 수 있는가?",
+        "options": [
+          "단정할 수 없다",
+          "단정할 수 있다"
+        ],
+        "signature": "[\"국어2\",\"근거 범위\",\"국어\",\"도서관 이용자 100명 중 68명이 운영 연장에 찬성했다. 이 조사만으로 전교생 과반이 찬성한다고 단정할 수 있는가?\",\"단정할 수 없다\",\"단정할 수 있다\",\"응답자는 도서관 이용자 100명으로 한정돼요. 찬성한 68명이 전교생의 과반이라는 근거는 없어요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "국어3",
+        "subject": "국어",
+        "skill": "주장 구분",
+        "question": "“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?",
+        "missing": true,
+        "answer": "",
+        "alternative": "",
+        "reason": ""
+      },
+      "guided": {
+        "id": "국어3",
+        "subject": "국어",
+        "skill": "주장 구분",
+        "question": "“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?",
+        "missing": true,
+        "answer": "",
+        "alternative": "",
+        "reason": ""
+      },
+      "final": {
+        "subject": "국어",
+        "id": "국어3",
+        "skill": "주장 구분",
+        "question": "“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?",
+        "answer": "첫 번째 문장",
+        "alternative": "두 번째 문장",
+        "reason": "첫 번째 문장은 좌석 확대를 요구하고 두 번째 문장은 그 근거인 관찰 결과를 제시해요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "\"급식실 좌석을 늘려야 한다\"는 주장이 담겨 있으므로, 주장이 담긴 문장은 첫 번째 문장.  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?",
+        "options": [
+          "두 번째 문장",
+          "첫 번째 문장"
+        ],
+        "signature": "[\"국어3\",\"주장 구분\",\"국어\",\"“급식실 좌석을 늘려야 한다. 점심시간에 빈자리를 찾지 못한 학생이 30명이다.” 두 문장 중 주장이 담긴 문장은?\",\"첫 번째 문장\",\"두 번째 문장\",\"첫 번째 문장은 좌석 확대를 요구하고 두 번째 문장은 그 근거인 관찰 결과를 제시해요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "영어1",
+        "subject": "영어",
+        "skill": "사람 주격",
+        "question": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "echo": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "answer": "who",
+        "alternative": "that",
+        "reason": "관계대명사는 사람을 가리켜야 하며 'that'은 사물을 가리킬 수 있습니다."
+      },
+      "guided": {
+        "id": "영어1",
+        "subject": "영어",
+        "skill": "사람 주격",
+        "question": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "echo": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "answer": "who",
+        "alternative": "that",
+        "reason": "수용자 관계를 나타내는 관계대명사로, 'my uncle'을 수식하는 주절에서 사람을 지칭해야 하므로 who가 맞습니다."
+      },
+      "final": {
+        "id": "영어1",
+        "subject": "영어",
+        "skill": "사람 주격",
+        "question": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "echo": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "answer": "who",
+        "alternative": "whom",
+        "reason": "사람을 가리키고 teaches의 주어가 필요해요. 목적격 whom 대신 주격 who를 써요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "My uncle, who teaches art, lives in Busan.  \nVERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.",
+        "options": [
+          "who",
+          "whom"
+        ],
+        "signature": "[\"영어1\",\"사람 주격\",\"영어\",\"빈칸에 알맞은 관계대명사는? My uncle, ___ teaches art, lives in Busan.\",\"who\",\"whom\",\"사람을 가리키고 teaches의 주어가 필요해요. 목적격 whom 대신 주격 who를 써요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "영어2",
+        "subject": "영어",
+        "skill": "사물 주격",
+        "question": "빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.",
+        "echo": "My watch, ___ stopped yesterday, is expensive.",
+        "answer": "who",
+        "alternative": "which",
+        "reason": "관계대명사 'who'는 주체로 사용되며, 'My watch'가 주체이므로 'which'는 맞지 않습니다."
+      },
+      "guided": {
+        "id": "영어2",
+        "subject": "영어",
+        "skill": "사물 주격",
+        "question": "빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.",
+        "echo": "My watch, ___ stopped yesterday, is expensive.",
+        "answer": "which",
+        "alternative": "who",
+        "reason": "관계대명사 'who'는 사람을 가리키지만 여기서 시계는 물건이므로 'which'가 맞습니다."
+      },
+      "final": {
+        "id": "영어2",
+        "subject": "영어",
+        "skill": "사물 주격",
+        "question": "빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.",
+        "echo": "My watch, ___ stopped yesterday, is expensive.",
+        "answer": "which",
+        "alternative": "who",
+        "reason": "시계는 사물이고 빈칸이 stopped의 주어이므로 사람을 가리키는 who가 아니라 which를 써요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "My watch, which stopped yesterday, is expensive.  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.",
+        "options": [
+          "who",
+          "which"
+        ],
+        "signature": "[\"영어2\",\"사물 주격\",\"영어\",\"빈칸에 알맞은 관계대명사는? My watch, ___ stopped yesterday, is expensive.\",\"which\",\"who\",\"시계는 사물이고 빈칸이 stopped의 주어이므로 사람을 가리키는 who가 아니라 which를 써요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "영어3",
+        "subject": "영어",
+        "skill": "소유격",
+        "question": "빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.",
+        "echo": "The author ___ novel won the award is here.",
+        "answer": "who",
+        "alternative": "which",
+        "reason": "관계대명사 'who'는 주체절의 주어로 쓰입니다."
+      },
+      "guided": {
+        "id": "영어3",
+        "subject": "영어",
+        "skill": "소유격",
+        "question": "빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.",
+        "echo": "The author ___ novel won the award is here.",
+        "answer": "whose",
+        "alternative": "who",
+        "reason": "주절에 관계대명사가 필요하고 뒤에 명사절이 존재하므로 whose가 적절합니다."
+      },
+      "final": {
+        "id": "영어3",
+        "subject": "영어",
+        "skill": "소유격",
+        "question": "빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.",
+        "echo": "The author ___ novel won the award is here.",
+        "answer": "whose",
+        "alternative": "who",
+        "reason": "작가와 소설의 소유 관계를 나타내고 novel을 한정하므로 주격 who 대신 소유격 whose를 써요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "The author whose novel won the award is here.  \nVERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.",
+        "options": [
+          "whose",
+          "who"
+        ],
+        "signature": "[\"영어3\",\"소유격\",\"영어\",\"빈칸에 알맞은 관계대명사는? The author ___ novel won the award is here.\",\"whose\",\"who\",\"작가와 소설의 소유 관계를 나타내고 novel을 한정하므로 주격 who 대신 소유격 whose를 써요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "수학1",
+        "subject": "수학",
+        "skill": "교점 수",
+        "question": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?",
+        "echo": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?",
+        "answer": "2",
+        "alternative": "3",
+        "reason": "이차함수의 그래프는 x축과 교점을 가지며, 판별식 D = b² - 4ac을 통해 교점의 수를 결정할 수 있다. 이 경우 D > 0이므로 두 개의 실근을 가지며, 따라서 두 개의 교점이 존재한다."
+      },
+      "guided": {
+        "id": "수학1",
+        "subject": "수학",
+        "skill": "교점 수",
+        "question": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?",
+        "echo": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?\n\n\n\n\n\n[옵션 1] 2\n[옵션 2] 3\n[옵션 3] 4",
+        "answer": "2",
+        "alternative": "3",
+        "reason": "이차방정식의 해는 그래프와 x축의 교점의 개수를 나타내며, 판별식 D = b² - 4ac를 이용해 계산하면 D = (-10)² - 4×1×21 = 100 - 84 = 16 > 0이므로 두 실근을 가지며, 이는 그래프와 x축에서 두 점에서 교점을 가진다는 의미입니다."
+      },
+      "final": {
+        "id": "수학1",
+        "subject": "수학",
+        "skill": "교점 수",
+        "question": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?",
+        "echo": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?\n\n\n\n\n\n[옵션 1] 2\n[옵션 2] 3\n[옵션 3] 4",
+        "answer": "2",
+        "alternative": "1",
+        "reason": "판별식은 10² − 4 × 21 = 16 > 0이므로 서로 다른 두 실근이 있어 교점은 2개예요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "Discriminant = (-10)² - 4(1)(21) = 100 - 84 = 16 > 0 → two distinct real roots → two x-intercepts.  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?",
+        "options": [
+          "1",
+          "2"
+        ],
+        "signature": "[\"수학1\",\"교점 수\",\"수학\",\"y = x² − 10x + 21 그래프와 x축의 서로 다른 교점은 몇 개인가?\",\"2\",\"1\",\"판별식은 10² − 4 × 21 = 16 > 0이므로 서로 다른 두 실근이 있어 교점은 2개예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "수학2",
+        "subject": "수학",
+        "skill": "대칭축",
+        "question": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "echo": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "answer": "6",
+        "alternative": "8",
+        "reason": "대칭축은 이차함수의 꼭짓점의 x좌표로 구할 수 있으며, 공식 x = −b/(2a)를 적용하면 6이 나옵니다."
+      },
+      "guided": {
+        "id": "수학2",
+        "subject": "수학",
+        "skill": "대칭축",
+        "question": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "echo": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "answer": "6",
+        "alternative": "6, 왜냐하면 x의 절댓값이 6인 두 점이 존재하기 때문입니다.",
+        "reason": "이차함수의 대칭축은 공식 x = −b/(2a)로 계산하면 −(−12)/(2×1) = 6입니다."
+      },
+      "final": {
+        "id": "수학2",
+        "subject": "수학",
+        "skill": "대칭축",
+        "question": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "echo": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "answer": "6",
+        "alternative": "-6",
+        "reason": "y = (x − 6)² − 1이므로 대칭축은 x = 6이에요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "k = −b/(2a) = 12/2 = 6 → A: 6  \nVERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?",
+        "options": [
+          "6",
+          "-6"
+        ],
+        "signature": "[\"수학2\",\"대칭축\",\"수학\",\"y = x² − 12x + 35 그래프의 대칭축 x = k에서 k는?\",\"6\",\"-6\",\"y = (x − 6)² − 1이므로 대칭축은 x = 6이에요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "수학3",
+        "subject": "수학",
+        "skill": "최솟값",
+        "question": "y = (x − 4)² + 7의 최솟값은?",
+        "echo": "y = (x − 4)² + 7의 최솟값은?",
+        "answer": "7",
+        "alternative": "−3",
+        "reason": "이차함수는 꼭짓점에서 최솟값 또는 최댓값을 가지며, 여기서 꼭짓점의 y값은 7입니다."
+      },
+      "guided": {
+        "id": "수학3",
+        "subject": "수학",
+        "skill": "최솟값",
+        "question": "y = (x − 4)² + 7의 최솟값은?",
+        "echo": "y = (x − 4)² + 7의 최솟값은?",
+        "answer": "7",
+        "alternative": "6",
+        "reason": "이차함수 y = (x − h)² + k에서 최솟값은 k이며, 여기서 k는 7입니다. (단위 없음, 따라서 6은 오답입니다.)"
+      },
+      "final": {
+        "id": "수학3",
+        "subject": "수학",
+        "skill": "최솟값",
+        "question": "y = (x − 4)² + 7의 최솟값은?",
+        "echo": "y = (x − 4)² + 7의 최솟값은?",
+        "answer": "7",
+        "alternative": "4",
+        "reason": "제곱항은 0 이상이고 x = 4일 때 0이므로 최솟값은 7이에요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "The minimum value occurs when (x − 4) = 0 → x = 4 → y = 0² + 7 = 7.  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "y = (x − 4)² + 7의 최솟값은?",
+        "options": [
+          "4",
+          "7"
+        ],
+        "signature": "[\"수학3\",\"최솟값\",\"수학\",\"y = (x − 4)² + 7의 최솟값은?\",\"7\",\"4\",\"제곱항은 0 이상이고 x = 4일 때 0이므로 최솟값은 7이에요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "과학1",
+        "subject": "과학",
+        "skill": "속력",
+        "question": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "echo": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "answer": "6 km/h",
+        "alternative": "12 km/h",
+        "reason": "시간과 거리가 반대로 나와 잘못된 계산 결과가 나왔다."
+      },
+      "guided": {
+        "id": "과학1",
+        "subject": "과학",
+        "skill": "속력",
+        "question": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "echo": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "answer": "21.6 km/h",
+        "alternative": "22.0 km/h",
+        "reason": "단위 변환 시 m/s에서 km/h로 환산할 때, 40초 동안 240m 이동했으므로 6m/s가 되며, 이를 3.6으로 곱하면 정확한 km/h값이 나옵니다."
+      },
+      "final": {
+        "id": "과학1",
+        "subject": "과학",
+        "skill": "속력",
+        "question": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "echo": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "answer": "21.6 km/h",
+        "alternative": "6 km/h",
+        "reason": "240 ÷ 40 = 6 m/s이고 6 × 3.6 = 21.6 km/h예요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "240 m = 0.24 km, 40 s = 40/3600 h → 0.24 / (40/3600) = 21.6 km/h. VERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?",
+        "options": [
+          "21.6 km/h",
+          "6 km/h"
+        ],
+        "signature": "[\"과학1\",\"속력\",\"과학\",\"240 m를 40초에 이동했다. 평균 속력을 km/h로 구하면?\",\"21.6 km/h\",\"6 km/h\",\"240 ÷ 40 = 6 m/s이고 6 × 3.6 = 21.6 km/h예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "과학2",
+        "subject": "과학",
+        "skill": "거리",
+        "question": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?",
+        "echo": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?\n\n속도와 속력의 차이를 이해하여 계산하세요.\n\n- 속도: 시간당 이동한 거리의 변화를 나타내는 벡터량\n- 속력: 시간당 이동한 거리의 크기만을 나타내는 스칼라량",
+        "answer": "360 m",
+        "alternative": "180 m",
+        "reason": "속력 54 km/h을 m/s로 환산한 후 시간 2분(0.333 시간)에 곱하면 정확한 거리를 구할 수 있습니다. 180 m는 속도와 속력의 개념을 혼동한 결과입니다."
+      },
+      "guided": {
+        "id": "과학2",
+        "subject": "과학",
+        "skill": "거리",
+        "question": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?",
+        "echo": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?\n(단위: km/h와 m의 단위 변환 필요)\n",
+        "answer": "1800 m",
+        "alternative": "5400 m",
+        "reason": "속도 단위가 km/h이므로 1시간에 54 km 이동하므로, 2분은 1시간의 1/30이므로 이동 거리는 54 km × 1/30 = 1.8 km = 1800 m. 5400 m는 54 km × 10 = 540 km/h로 잘못 계산됨."
+      },
+      "final": {
+        "id": "과학2",
+        "subject": "과학",
+        "skill": "거리",
+        "question": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?",
+        "echo": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?\n(단위: km/h와 m의 단위 변환 필요)\n",
+        "answer": "1800 m",
+        "alternative": "900 m",
+        "reason": "54 ÷ 3.6 = 15 m/s이고 2분은 120초이므로 15 × 120 = 1800 m예요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "54 km/h = 15 m/s; 15 × 120 = 1800 m → B: 1800 m  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "시속 54 km로 2분 동안 이동한 거리는 몇 m인가?",
+        "options": [
+          "900 m",
+          "1800 m"
+        ],
+        "signature": "[\"과학2\",\"거리\",\"과학\",\"시속 54 km로 2분 동안 이동한 거리는 몇 m인가?\",\"1800 m\",\"900 m\",\"54 ÷ 3.6 = 15 m/s이고 2분은 120초이므로 15 × 120 = 1800 m예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "과학3",
+        "subject": "과학",
+        "skill": "시간",
+        "question": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+        "echo": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?\n\n[옵션 1] 10초\n[옵션 2] 12.5초",
+        "answer": "12.5초",
+        "alternative": "10초",
+        "reason": "계산 시 1.6 km를 m 단위로 환산하여 속도와 시간을 계산해야 함"
+      },
+      "guided": {
+        "id": "과학3",
+        "subject": "과학",
+        "skill": "시간",
+        "question": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+        "echo": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+        "answer": "200초",
+        "alternative": "160초 (1.6 km는 1600 m이므로 1600 m ÷ 8 m/s = 200초이지만, 단위 계산 오류 발생)",
+        "reason": "속도는 거리 ÷ 시간이므로 시간 = 거리 ÷ 속력. 1.6 km = 1600 m이므로 1600 m ÷ 8 m/s = 200 초가 정답임."
+      },
+      "final": {
+        "id": "과학3",
+        "subject": "과학",
+        "skill": "시간",
+        "question": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+        "echo": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+        "answer": "200초",
+        "alternative": "20초",
+        "reason": "1.6 km는 1600 m이므로 1600 ÷ 8 = 200초예요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "시간 = 거리 ÷ 속력 = 1600 m ÷ 8 m/s = 200 s. VERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?",
+        "options": [
+          "200초",
+          "20초"
+        ],
+        "signature": "[\"과학3\",\"시간\",\"과학\",\"일정한 속력 8 m/s로 1.6 km를 이동할 때 걸린 시간은 몇 초인가?\",\"200초\",\"20초\",\"1.6 km는 1600 m이므로 1600 ÷ 8 = 200초예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "통합사회1",
+        "subject": "통합사회",
+        "skill": "밀도",
+        "question": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "echo": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "answer": "3000명/km²",
+        "alternative": "3600명/km²",
+        "reason": "계산 시 인구 12만 명을 면적 40 km²로 나누면 정확한 인구 밀도 값이 나오지 않음"
+      },
+      "guided": {
+        "id": "통합사회1",
+        "subject": "통합사회",
+        "skill": "밀도",
+        "question": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "echo": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "answer": "3000 명/km²",
+        "alternative": "3500 명/km²",
+        "reason": "인구 밀도 공식은 인구 ÷ 면적이며, 120,000 ÷ 40 = 3000이므로 오답은 3500이다."
+      },
+      "final": {
+        "id": "통합사회1",
+        "subject": "통합사회",
+        "skill": "밀도",
+        "question": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "echo": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "answer": "3000명/km²",
+        "alternative": "300명/km²",
+        "reason": "12만 명은 120000명이므로 120000 ÷ 40 = 3000명/km²예요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "120,000 ÷ 40 = 3,000 명/km² → A: 3000명/km², B: 300명/km²  \nVERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?",
+        "options": [
+          "3000명/km²",
+          "300명/km²"
+        ],
+        "signature": "[\"통합사회1\",\"밀도\",\"통합사회\",\"가상 A군의 인구는 12만 명이고 면적은 40 km²이다. 인구 밀도를 명/km²로 구하면?\",\"3000명/km²\",\"300명/km²\",\"12만 명은 120000명이므로 120000 ÷ 40 = 3000명/km²예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "통합사회2",
+        "subject": "통합사회",
+        "skill": "증가율",
+        "question": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "echo": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "answer": "10%",
+        "alternative": "15%",
+        "reason": "전년 대비 증가율은 10%입니다."
+      },
+      "guided": {
+        "id": "통합사회2",
+        "subject": "통합사회",
+        "skill": "증가율",
+        "question": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "echo": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "answer": "20%",
+        "alternative": "25%",
+        "reason": "전년 대비 증가율은 (6만 - 5만) / 5만 × 100 = 20%로, 25%는 잘못된 계산임"
+      },
+      "final": {
+        "id": "통합사회2",
+        "subject": "통합사회",
+        "skill": "증가율",
+        "question": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "echo": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "answer": "20%",
+        "alternative": "10%",
+        "reason": "증가분 1만 명을 전년도 5만 명으로 나눠요. (6 − 5) ÷ 5 × 100 = 20%예요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "(60000 - 50000)/50000 = 0.2 → 20%  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?",
+        "options": [
+          "10%",
+          "20%"
+        ],
+        "signature": "[\"통합사회2\",\"증가율\",\"통합사회\",\"가상 B시 인구가 2024년 5만 명에서 2025년 6만 명으로 늘었다. 전년 대비 증가율은?\",\"20%\",\"10%\",\"증가분 1만 명을 전년도 5만 명으로 나눠요. (6 − 5) ÷ 5 × 100 = 20%예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "통합사회3",
+        "subject": "통합사회",
+        "skill": "비율 차",
+        "question": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "echo": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "answer": "7",
+        "alternative": "6",
+        "reason": "정답은 7%p이며, 6%p는 계산 실수임"
+      },
+      "guided": {
+        "id": "통합사회3",
+        "subject": "통합사회",
+        "skill": "비율 차",
+        "question": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "echo": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "answer": "7%",
+        "alternative": "8%",
+        "reason": "2025년 비율 19%에서 2024년 12%를 빼면 7%가 되며, 이를 2024년 기준 비율인 12%와 비교하면 상승 폭은 7%p가 됩니다."
+      },
+      "final": {
+        "id": "통합사회3",
+        "subject": "통합사회",
+        "skill": "비율 차",
+        "question": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "echo": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "answer": "7%p",
+        "alternative": "19%p",
+        "reason": "두 비율의 차이는 19 − 12 = 7%p예요. 상대 증가율과 구분해요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "(19% - 12%) = 7% → 7%p  \nA: 7%p (correct) | B: 19%p (incorrect)  \nVERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?",
+        "options": [
+          "7%p",
+          "19%p"
+        ],
+        "signature": "[\"통합사회3\",\"비율 차\",\"통합사회\",\"가상 C시 고령 인구 비율이 2024년 12%에서 2025년 19%로 올랐다. 상승 폭을 %p로 구하면?\",\"7%p\",\"19%p\",\"두 비율의 차이는 19 − 12 = 7%p예요. 상대 증가율과 구분해요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "한국사1",
+        "subject": "한국사",
+        "skill": "연도 차",
+        "question": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "echo": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "answer": "11년",
+        "alternative": "15년",
+        "reason": "강화도 조약은 1876년, 임오군란은 1882년이므로 차이는 11년입니다."
+      },
+      "guided": {
+        "id": "한국사1",
+        "subject": "한국사",
+        "skill": "연도 차",
+        "question": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "echo": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "answer": "6년",
+        "alternative": "7년",
+        "reason": "1882년에서 1876년까지의 차이는 6년으로, 7년은 오답입니다."
+      },
+      "final": {
+        "id": "한국사1",
+        "subject": "한국사",
+        "skill": "연도 차",
+        "question": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "echo": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "answer": "6년",
+        "alternative": "7년",
+        "reason": "두 연도를 빼면 1882 − 1876 = 6년이에요. 양 끝 해를 모두 세지 않아요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "1882 − 1876 = 6년 → B: 6년 is correct.  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?",
+        "options": [
+          "7년",
+          "6년"
+        ],
+        "signature": "[\"한국사1\",\"연도 차\",\"한국사\",\"1876년 강화도 조약과 1882년 임오군란의 연도 차이는 몇 년인가?\",\"6년\",\"7년\",\"두 연도를 빼면 1882 − 1876 = 6년이에요. 양 끝 해를 모두 세지 않아요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "한국사2",
+        "subject": "한국사",
+        "skill": "사건 순서",
+        "question": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "echo": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "answer": "운요호 사건",
+        "alternative": "강화도 조약",
+        "reason": "운요호 사건이 1875년에 발생하여 강화도 조약보다 먼저 일어났기 때문입니다."
+      },
+      "guided": {
+        "id": "한국사2",
+        "subject": "한국사",
+        "skill": "사건 순서",
+        "question": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "echo": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "answer": "운요호 사건",
+        "alternative": "강화도 조약",
+        "reason": "운요호 사건이 1875년에 발생했으므로 먼저 일어난 사건으로, 강화도 조약은 1876년에 체결되어 뒤따랐습니다."
+      },
+      "final": {
+        "id": "한국사2",
+        "subject": "한국사",
+        "skill": "사건 순서",
+        "question": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "echo": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "answer": "운요호 사건",
+        "alternative": "강화도 조약",
+        "reason": "1875년이 1876년보다 앞서므로 운요호 사건이 먼저예요."
+      },
+      "review": {
+        "verdict": "A",
+        "raw": "1875 < 1876 → 운요호 사건 먼저 일어난다.  \nVERDICT=A",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?",
+        "options": [
+          "운요호 사건",
+          "강화도 조약"
+        ],
+        "signature": "[\"한국사2\",\"사건 순서\",\"한국사\",\"연표에서 운요호 사건은 1875년, 강화도 조약은 1876년이다. 먼저 일어난 사건은?\",\"운요호 사건\",\"강화도 조약\",\"1875년이 1876년보다 앞서므로 운요호 사건이 먼저예요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    },
+    {
+      "before": {
+        "id": "한국사3",
+        "subject": "한국사",
+        "skill": "사건 식별",
+        "question": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "echo": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "answer": "강화도 조약",
+        "alternative": "조미 수호 통상 조약",
+        "reason": "강화도 조약은 일본과의 조약이며, 조미 수호 통상 조약은 미국과의 조약이다."
+      },
+      "guided": {
+        "id": "한국사3",
+        "subject": "한국사",
+        "skill": "사건 식별",
+        "question": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "echo": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "answer": "강화도 조약",
+        "alternative": "조미 수호 통상 조약",
+        "reason": "강화도 조약은 1876년에 체결된 일본과의 조약으로, '강화도'라는 지명이 명시되어 있으며, 조미 수호 통상 조약은 미국과의 조약이므로 일본과의 조약은 강화도 조약이다."
+      },
+      "final": {
+        "id": "한국사3",
+        "subject": "한국사",
+        "skill": "사건 식별",
+        "question": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "echo": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "answer": "강화도 조약",
+        "alternative": "조미 수호 통상 조약",
+        "reason": "강화도 조약의 상대국은 일본이고 조미 수호 통상 조약의 상대국은 미국이에요."
+      },
+      "review": {
+        "verdict": "B",
+        "raw": "Correct answer: B: 강화도 조약  \nVerification: 1876년 일본과의 조약 → 강화도 조약; 1882년 미국과의 조약 → 조미 수호 통상 조약.  \nVERDICT=B",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "question": "1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?",
+        "options": [
+          "조미 수호 통상 조약",
+          "강화도 조약"
+        ],
+        "signature": "[\"한국사3\",\"사건 식별\",\"한국사\",\"1876년 조선이 일본과 맺은 강화도 조약과 1882년 미국과 맺은 조미 수호 통상 조약 중 일본과 맺은 조약은?\",\"강화도 조약\",\"조미 수호 통상 조약\",\"강화도 조약의 상대국은 일본이고 조미 수호 통상 조약의 상대국은 미국이에요.\"]"
+      },
+      "errors": [],
+      "changed": true
+    }
+  ]
+}

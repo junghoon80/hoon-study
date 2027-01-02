@@ -34,6 +34,7 @@ function weekly(parent){
   const n=logs.filter(l=>l.day===day).length
   return '<button data-do="pickDay" data-arg="'+day+'" aria-pressed="'+(picked===day)+'" class="'+(day===localDay()?'today':'')+'"><small>'+('월화수목금토일'[j])+'</small><b>'+shortDay(day)+'</b><span>'+(n?n+'건':day>localDay()?'예정':'—')+'</span></button>'
  })), '<small>날짜를 누르면 해당 날짜의 기록만 보여요. 다시 누르면 한 주 전체를 볼 수 있어요.</small>'),
+ parent?bankWeek(days):'',
  wrap('weekStats',stat('강의 완료',count('강의 수강 완료')+'강','90% 이상 시청'),stat('첫 풀이',score('첫 풀이'),'정답 / 채점'),stat('유사 문제',score('유사 문제'),'정답 / 채점'),stat('오답 복습',count('오답 복습 완료')+'개','복습 완료 기준')),
  cols(card(picked?shortDay(picked)+' 학습 기록':'주간 학습 기록',entries||note('이 기간에 완료하거나 채점한 기록이 없어요.')),
  card('일정 점검',note('변경한 일정 '+moves.length+'개 · 지난 미완료 '+missed.length+'개')+
@@ -42,12 +43,13 @@ function weekly(parent){
  btn(parent?'P5':'S3','일정 보기'))),
  note('학습일에는 시청·필기·답안 작성도 포함해요. 강의는 90% 이상 시청했을 때, 문제는 채점했을 때 집계해요. 옮긴 일정은 새 날짜에만 세요.'))
 }
-function rememberWork(kind){
+function rememberWork(kind,item){
  if(!state.log.some(e=>e.day===localDay()&&e.work===kind)){
   const summary={material:['교재 필기','필기 시작'],lesson:['강의 시청','재생 시작'],book:['문제 풀이','답안 작성']}[kind]
   activity(...summary,kind==='material'?'교재':kind==='lesson'?'이차함수':heading(active()),{work:kind})
  }
- state.lastWork={kind,device:['폰','iPad','웹','폰'][device],day:localDay(),time:localTime(),index:state.index,material:state.material}
+ state.lastWork={kind,item,device:['폰','iPad','웹','폰'][device],day:localDay(),time:localTime(),index:state.index,material:state.material}
+ if(kind==='book')state.lastBook=state.lastWork
 }
 function nextWork(){
  const last=state.lastWork
@@ -57,7 +59,7 @@ function nextWork(){
   return hero('이어서 공부하기　/　'+hint,'이차함수의 최대와 최소','<p>'+stamp(state.time)+'까지 시청 · 북마크 '+state.marks.length+'개</p>'+primary('L2','강의 이어보기'))
  const x=state.sets[last?.index]
  if(last?.kind==='book'&&x&&x.items.some(q=>!q.submitted)){
-  const n=x.items.findIndex(q=>!q.submitted&&!answered(q))
+  const n=openBookWork().item
   return hero('이어서 공부하기　/　'+hint,heading(x),'<p>'+x.items.filter(answered).length+' / '+x.items.length+'문제 작성 · 채점 전 '+x.items.filter(q=>!q.submitted&&answered(q)).length+'개</p>'+row(primary('resumeBook',n<0?'답안 모아보기':'이어서 풀기'),btn('Q1','문제집 보기')))
  }
  return resumeStudy()
@@ -74,10 +76,14 @@ const weekActions={
  pickDay(d){state.pickedDay=state.pickedDay===d?null:d;render();document.querySelector('.desk .weekStats')?.scrollIntoView({block:'start'})},
  resumeMaterial(){state.material=state.lastWork.material;navigate('M2')},
  resumeBook(){
-  state.index=state.lastWork.index
+  const work=openBookWork()
+  if(!work)return navigate('Q1')
+  state.index=work.last.index
   state.subject=active().k
-  const n=active().items.findIndex(q=>!q.submitted&&!answered(q))
-  if(n<0)navigate('Q4');else this.locate(n)
+  const n=work.item
+  if(n<0)return navigate('Q4')
+  if(device===1&&work.book.items[n].scratch.length)singleStudy=true
+  this.locate(n)
  },
  adjust(j){
   const e=state.events[j]
@@ -98,3 +104,23 @@ const weekActions={
   this.clearEvent();say('일정을 '+planDate(e)+'로 옮겼어요.')
  }
 }
+
+function bankWeek(days){
+ const link=btn('bankReport','문제은행 성적 · 채점 변경 내역')
+ try{
+  const data=JSON.parse(localStorage.getItem('hstudy-bank-1')||'{}')
+  const submitted=(data.attempts||[]).filter(a=>a.user==='me'&&days.includes(new Date(a.at).toLocaleDateString('sv-SE')))
+  if(!submitted.length)return link
+  let correct=0,total=0,pending=0,updated=0
+  for(const a of submitted){
+   const c=data.cases.find(c=>c.id===a.id&&c.v===a.v)
+   if(c?.state==='open')pending++
+   if(['rekey','void','both'].includes(c?.state))updated++
+   if(c?.state==='void')continue
+   total++
+   if(c?.state==='both'||(c?.state==='rekey'?c.key:a.key)===a.choice)correct++
+  }
+  return card('문제은행 · 선택한 주의 제출',note('정답 '+correct+' / '+total+'　·　검토 중 '+pending+'건　·　정정 반영 '+updated+'건')+link)
+ }catch{return link}
+}
+addEventListener('storage',e=>{if(e.key==='hstudy-bank-1'&&authenticated&&role===1&&current==='P2')render()})

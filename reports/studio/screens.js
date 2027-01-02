@@ -39,7 +39,7 @@ function content(i,d,r,preview=false){
  const s=state,k=i[0]==='K'?Number(i[1])-1:s.subject
  const topic=topics[k],subject=subjects[k];const page=workbook(i,d,preview);if(page!==undefined)return page
  const score=s.corrected?'20개 확인':'19개 확인 · 1개 보류'
- const scan=wrap('page','<small>공통수학 1　 /　중간고사　·　4쪽</small><h3>이름　'+(s.mask?'█████':'김예시')+'</h3><hr>'+math+'<hr>18. 나의 답　'+(s.corrected?'②':'③')+'　　 정답　②')
+ const scan=wrap('page','<small>공통수학 1　 /　중간고사　·　4쪽</small><h3>이름　'+(i!=='M4'||s.mask?'█████':'김예시')+'</h3><hr>'+math+'<hr>18. 나의 답　'+(i!=='M4'&&s.corrected?'②':'③')+'　　 정답　②')
 
  switch(i){
  case 'A1':return login('공부를 이어가요',note('데모 계정으로 로그인해요. 실제 Google 계정은 사용하지 않아요.')+primary('A2','Google로 계속하기')+btn('privacy','개인정보 처리 안내'))
@@ -58,7 +58,7 @@ function content(i,d,r,preview=false){
  case 'U2':case 'U3':case 'U4':case 'U5':case 'U6':{
  const n=tools.indexOf(i)===4&&k===5?5:tools.indexOf(i)
  return cols(card(topics[n],(n===2?curve+math:note(lessons[n]))+(n===3?table([['시간','거리'],['0초','0m'],['5초','50m'],['10초','100m']]):'')+btn('toggle',s.reveal?'근거 접기':'단서 보기','subtle','reveal')+(s.reveal?note(hints[n]):'')),card('내 근거',field('evidence','생각한 이유')+go('L4','노트에 기록')+primary('practice','문제 풀기',n)))}
- case 'L1':return twins(hero('자체 강의 · 45초','이차함수의 최대와 최소',curve+note(lectureStatus())+btn('L2',s.complete?'다시 보기':s.time?'▶　이어서 보기':'▶　강의 보기')),card('다른 방법으로 공부하기',go('L3','EBS 공식 강의','외부 강의 시점 남기기')+go('U1','단원으로 돌아가기')))
+ case 'L1':return twins(hero('EBSi 연계 체험 · 자체 영상 45초','이차함수의 최대와 최소',curve+note('자체 강의로 AI 문제 준비를 시연해요. 실제 EBS 영상은 공식 사이트에서 봐요.')+(s.complete?primary('pickCourse','5 · 15 · 30문항 선택하기'):primary('beginCourse','강의 보며 문제 준비하기'))+btn('L2',s.complete?'다시 보기':s.time?'▶　이어서 보기':'영상만 보기')),card('강의 서비스',(s.links?.[0]?go('linkedClass','EBSi · 29강 맞춤 연습','이차방정식과 이차함수'):'')+go('services','강의 서비스 연결',linkedLabel())+go('L3','EBS 공식 강의','외부 강의 시점 남기기')+go('U1','단원으로 돌아가기')))
  case 'L2':{
  const mobile=d===0||d===3
  const closed=preview||!s.notesOpen
@@ -67,15 +67,15 @@ function content(i,d,r,preview=false){
  const bar=wrap('lectureBar'+(left?' left':''),btn('back','‹ 이전','subtle'),left?toggle:'','<h1>이차함수의 최대와 최소</h1>',btn('mark','북마크'),btn('L6','강의 정리'),left?'':toggle)
  const film=wrap('lesson',preview?hero('공통수학 1','이차함수의 최대와 최소',curve):'<video controls playsinline preload="metadata" aria-label="이차함수 강의"></video>',s.prefs['0-3']?'':'<div class="note" id="caption">'+subs[0].text+'</div>',wrap('line','<small id="viewProgress">'+lectureStatus()+'</small>',btn('L5','북마크 목록')))
  const notes='<aside '+(preview?'':'id="lectureNotes"')+' aria-label="강의 필기장">'+book()+btn('L4','필기장 크게 보기')+'</aside>'
- return bar+wrap('lectureLayout cols'+(closed?' folded':'')+(left?' left':''),left?notes+film:film+notes)}
+ return bar+(s.courseDemo?'<div id="courseMeter">AI 문제 준비 시연 · 자체 강의</div>':'')+wrap('lectureLayout cols'+(closed?' folded':'')+(left?' left':''),left?notes+film:film+notes)}
  case 'L3':return card('외부 강의 · 연결 예시',note('원본 사이트에서 강의를 시청한 뒤 시점을 직접 기록해요. 외부 로그인과 재생은 이 시안에서 생략해요.')+field('external','예시 12:08')+go('L5','시점 기록 보기'))
  case 'L4':return stack(book(),row(primary('back','열었던 화면으로'),btn('L5','북마크 목록')))
  case 'L5':return card('강의 북마크',(s.marks.length?s.marks.map(t=>go('seek',stamp(t)+'부터 재생','이차함수의 최대와 최소',t)).join(''):go('L2','강의에서 북마크를 눌러 보세요','현재 재생 위치를 저장해요'))+go('L3',esc(s.external||'12:08')+'　원본 강의')+go('L4','연결된 필기'))
- case 'L6':return card('강의 핵심',note(lectureStatus())+note('최댓값을 찾을 때는 꼭짓점과 두 끝값을 모두 비교해요.')+field('memo','내 질문 남기기')+primary('practice','확인 문제 풀기',2))
- case 'M1':return stack(row(primary('M3','＋ 자료 가져오기'),btn('E1','시험 등록')),field('search','제목 검색'),wrap('stack',...['공통수학 1 · 교재','학교 중간고사','이차함수 · 강의',...s.library].map((v,j)=>go('material',esc(v),'자료 열기',j))))
+ case 'L6':if(s.courseDemo)return coursePicker();return card('강의 핵심',note(lectureStatus())+note('최댓값을 찾을 때는 꼭짓점과 두 끝값을 모두 비교해요.')+field('memo','내 질문 남기기')+primary('practice','확인 문제 풀기',2))
+ case 'M1':return stack(row(primary('M3','＋ 자료 가져오기'),btn('E1','시험 등록')),row(field('search','제목 검색'),(s.search?btn('clearSearch','검색어 지우기','subtle'):'<button hidden data-do="clearSearch" class="subtle">검색어 지우기</button>')),'<div id="materialStatus" role="status"></div>',wrap('stack',...['공통수학 1 · 교재','학교 중간고사','이차함수 · 강의',...s.library].map((v,j)=>go('material',esc(v),'자료 열기',j))))
  case 'M2':return sourcePage()
  case 'M3':return card('자료 종류를 선택해요',go('M4',(d===0||d===3)?'카메라 촬영 예시':'사진 또는 PDF 예시','가상 시험지 6쪽')+go('M5','공식 강의 주소')+go('M1','취소'))
- case 'M4':return cols(card('예시 사진 · 4 / 6쪽',scan),card('전송할 사본 정리',note('실제 학생 사진을 보내지 않아요. 이름과 번호를 가린 예시 자료를 사용해요.')+btn('toggle',s.mask?'가림 취소':'이름 가리기','subtle','mask')+primary('checkMask','시험 분석으로')+btn('M6','교재로 등록')))
+ case 'M4':return cols(card('예시 사진 · 4 / 6쪽',scan),card('전송할 사본 정리',note(s.mask?'예시 사본에서 이름을 가렸어요. 전송 전에 다시 확인해 주세요.':'예시 사본에서 이름을 가려 주세요. 실제 학생 사진은 사용하지 않아요.')+btn('toggle',s.mask?'가림 취소':'이름 가리기','subtle','mask')+primary('checkMask','시험 분석으로')+btn('M6','교재로 등록')))
  case 'M5':return card('원본 링크를 보관해요',field('url','https://www.ebsi.co.kr/')+note('구독 정보와 영상 파일은 복사하지 않아요.')+primary('linkCheck','주소 확인'))
  case 'M6':return card('자료 등록',field('title','자료 제목')+note('같은 제목으로 다시 등록하면 먼저 알려드려요.')+primary('addMaterial','자료함에 저장'))
  case 'E1':return card('학교 시험 정보',field('newExam','시험 이름')+field('date','시험일 예시 2027-05-14')+field('score','직접 입력할 점수 · 100점 만점')+row(primary('M4','시험지 선택'),btn('recordScore','점수만 기록')))
@@ -86,7 +86,7 @@ function content(i,d,r,preview=false){
  case 'E6':return examResult()
  case 'R4':return twins(studyChart(),card('확인할 조건',(s.reason?note('내 의견 · '+esc(s.reason)):'')+bar('지난 예시 · 혼자 맞힌 문제',7,10)+go('R5','추천 근거와 수정','5월 12일 기준')))
  case 'R5':return card('추천 근거와 내 의견',note('기록　최근 두 번 끝값을 빠뜨렸어요.')+note('AI 추정　정의역을 놓쳤을 수 있어요.')+field('reason','내 생각을 적어 주세요')+primary('recalc','요약에 반영'))
- case 'T1':return twins(card('내 학습',preferences(0,[0,1])+go('T2','기기와 접근성')+go('T3','개인 AI 연결')),card('기록과 계정',go('T4','동기화',s.pending?'전송 대기 중':'저장 완료')+go('T6','기록 관리')+go('R6','성적과 학습 기록')+btn('A6','로그아웃')))
+ case 'T1':return twins(card('내 학습',preferences(0,[0,1])+go('T2','기기와 접근성')+go('T3','개인 AI 연결')+go('services','강의 서비스 연결',linkedLabel())),card('기록과 계정',go('T4','동기화',s.pending?'전송 대기 중':'저장 완료')+go('T6','기록 관리')+go('R6','성적과 학습 기록')+btn('A6','로그아웃')))
  case 'T2':return card('이 기기의 학습 환경',preferences(0,[2,3,4,5])+go('A5','필기 입력 시험'))
  case 'T3':return card('개인 AI · 연결 예시',note('가족 분석 계정을 대신 사용하지 않아요. 추가 결제는 없어요.')+btn('toggle',s.off?'개인 AI 다시 연결':'연결 끊기','subtle','off')+go('Q3','AI 선생님')+go('Q2','직접 풀기'))
  case 'T4':return card('이 기기의 보관함',note(s.pending?'기기 저장 완료 · 서버 전송 대기':s.copies?'두 사본을 보관했어요.':'최근 기록을 모두 보냈어요.')+row(primary('sync','동기화 예시'),btn('T5','충돌 체험'))+go('L4','필기 계속하기')+go('Q2','풀이 복귀'))
@@ -94,7 +94,7 @@ function content(i,d,r,preview=false){
  case 'T6':return card('개인 기록',note('이 시안에서 남긴 가상 기록만 내보내요.')+primary('exportData','학습 기록 내려받기')+btn('A6','로그아웃'))
  case 'P1':return parentHome(d)
  case 'P4':return card('준호 · 연결 기기',table([['기기','권한','상태'],['iPhone','학생','접속 중'],['iPad','학생',s.locked?'잠금':'연결됨'],['Web','부모','현재 계정']])+btn('lock',s.locked?'iPad 잠금 해제':'iPad 원격 잠금 예시'))
- case 'P6':return twins(card('가족과 알림',go('P4','가족 기기와 권한')+preferences(1,[0,1,2,4])),card('분석과 보관',note('시험지 전송 즉시 자동 분석')+go('B5','가족 분석 계정')+preferences(1,[3])+go('B6','백업과 복원')+btn('A6','로그아웃')))
+ case 'P6':return twins(card('가족과 알림',go('P4','가족 기기와 권한')+preferences(1,[0,1,2,4])),card('분석과 보관',go('bankReview','문제은행 검토','검산 · 출처 대조 · 승인 이력')+note('시험지 전송 즉시 자동 분석')+go('B5','가족 분석 계정')+preferences(1,[3])+go('B6','백업과 복원')+btn('A6','로그아웃')))
  case 'B2':return card('작업 대기열',note(jobStatus())+bar('처리량',s.job===2?6:s.job?4:0,6)+table([['작업','상태'],['학습 서버','HP · 실행 중'],['시험 분석',s.paused?'일시 중지':'실행 중']])+go('B5','시험 분석 설정'))
  case 'B3':return card('공식 정답표 대조',table([['문항','공식 답','등록 답'],['17','①','①'],['18','②',s.key?'②':'③']])+note('학생이 입력한 답은 바꾸지 않아요.')+primary('correctKey',s.key?'정정 완료':'정답표만 ②로 수정'))
  case 'B5':return card('HP · 시험지 분석',note('분석만 잠시 멈춰도 강의와 필기는 계속 사용할 수 있어요. 대기 중인 분석은 다시 시작하면 이어져요.')+btn('worker',s.paused?'분석 다시 시작':'분석 일시 중지')+go('B2','작업 현황'))

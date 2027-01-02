@@ -1,0 +1,182 @@
+{
+ "4": {
+  "expected": "비음",
+  "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=313220&searchCondition=&searchKeyword=",
+  "source": "국립국어원",
+  "rule": "공기가 코로 빠져나가는 ㅁ, ㄴ, ㅇ은 비음이고 ㄹ은 유음이다."
+ },
+ "9": {
+  "expected": "순행",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제20항",
+  "rule": "물놀이의 발음은 [물로리]이다. 앞소리가 뒷소리에 영향을 주면 순행, 반대면 역행이다."
+ },
+ "11": {
+  "expected": "7개",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제8항",
+  "rule": "받침으로 발음되는 자음은 ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ이다."
+ },
+ "15": {
+  "expected": "ㅈ",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제17항",
+  "rule": "구개음화에서 ㄷ과 ㅌ은 조사나 접미사의 이 앞에서 각각 ㅈ과 ㅊ이 된다."
+ },
+ "17": {
+  "expected": "ㄴ",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제29항",
+  "rule": "합성어의 뒤 요소가 이로 시작할 때 [니]로 발음되는 사례가 있다."
+ },
+ "21": {
+  "expected": "ㅊ",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제17항",
+  "rule": "조사 이 앞에서 ㄷ은 ㅈ, ㅌ은 ㅊ으로 구개음화한다."
+ },
+ "22": {
+  "expected": "ㄴ 첨가",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제29항",
+  "rule": "여가 [녀]가 되면 없던 자음 하나가 추가된 것이다."
+ },
+ "23": {
+  "expected": "ㅁ",
+  "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+  "source": "국립국어원 제18항",
+  "rule": "받침 ㄱ ㄷ ㅂ은 ㄴ 앞에서 각각 ㅇ ㄴ ㅁ으로 발음된다."
+ },
+ "30": {
+  "expected": "따님",
+  "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15064",
+  "source": "국립국어원 한국어기초사전",
+  "rule": "딸의 높임말은 어간 끝 ㄹ이 빠진 형태로 적는다."
+ },
+ "31": {
+  "expected": "문장 성분",
+  "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=76976",
+  "source": "국립국어원 한국어기초사전",
+  "rule": "품사는 단어의 종류이고 주어는 문장에서 서술의 주체를 나타내는 역할이다."
+ },
+ "37": {
+  "expected": "단수·복수",
+  "url": "https://somwritinglab.utdallas.edu/studentsuccess/files/Subject_Verb_Agreement.pdf#page=1",
+  "source": "UT Dallas 수 일치",
+  "rule": "Whether절 전체가 하나의 주어이다. 그 절 안에서는 players가 agree의 주어다."
+ },
+ "41": {
+  "expected": "12개",
+  "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-tense",
+  "source": "EBSi 강의 분류와 British Council 상 구분",
+  "rule": "이 강의에서만 쓰는 분류로 시간대 3개마다 형태 4개를 모두 센다. 3과 4를 곱한다."
+ },
+ "43": {
+  "expected": "현재완료진행",
+  "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-perfect?page=1",
+  "source": "British Council",
+  "rule": "현재완료진행은 have 또는 has 뒤에 been과 동사의 ing형이 온다."
+ },
+ "49": {
+  "expected": "when절이 wonder의 목적어인 명사절이라서",
+  "url": "https://learnenglish.britishcouncil.org/comment/162539",
+  "source": "British Council",
+  "rule": "wonder 뒤에서 언제인지 묻는 간접의문절은 시간 부사절과 달리 미래의 일을 will로 표현할 수 있다."
+ },
+ "60": {
+  "expected": "lock을 locked로 바꾼다",
+  "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/c1/advanced-passives-review",
+  "source": "British Council",
+  "rule": "수동태는 주어에 맞는 be와 과거분사로 구성한다. doors는 복수이다."
+ },
+ "62": {
+  "expected": "계산을 묶는 순서",
+  "url": "https://openstax.org/books/prealgebra/pages/7-2-commutative-and-associative-properties",
+  "source": "Rice OpenStax",
+  "rule": "다항식 덧셈의 결합법칙은 항과 부호를 유지하면서 괄호 위치를 바꾼다."
+ },
+ "69": {
+  "expected": "2/3",
+  "url": "https://openstax.org/books/college-algebra-corequisite-support/pages/1-5-factoring-polynomials",
+  "source": "Rice OpenStax · 직접 전개",
+  "rule": "x³−y³=(x−y)³+3xy(x−y)이므로 12=8+6xy이다."
+ },
+ "72": {
+  "expected": "3",
+  "url": "https://openstax.org/books/college-algebra-corequisite-support/pages/1-5-factoring-polynomials",
+  "source": "Rice OpenStax · 대입",
+  "rule": "a의 계수 x−3을 0으로 만들고 b의 계수는 0이 아니어야 한다."
+ },
+ "86": {
+  "expected": "(x−1)(x+5)",
+  "url": "https://openstax.org/books/college-algebra-corequisite-support/pages/1-5-factoring-polynomials",
+  "source": "Rice OpenStax",
+  "rule": "두 일차인수의 상수항 합은 4, 곱은 −5여야 한다."
+ },
+ "88": {
+  "expected": "x²−x−6",
+  "url": "https://openstax.org/books/college-algebra/pages/5-4-dividing-polynomials",
+  "source": "Rice OpenStax",
+  "rule": "몫과 x−1의 곱에서 x² 계수가 −2인지 확인한다. 나머지는 0이다."
+ },
+ "99": {
+  "expected": "4 m",
+  "url": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+  "source": "Rice OpenStax",
+  "rule": "방향이 일정하면 이동 거리는 속도의 절댓값 곱하기 시간이다."
+ },
+ "109": {
+  "expected": "0 m/s",
+  "url": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+  "source": "Rice OpenStax",
+  "rule": "각 구간의 가속도와 시간을 곱한 값을 부호를 유지해 더한다."
+ },
+ "125": {
+  "expected": "두 지표의 동반 상승",
+  "url": "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/correlation-and-causation",
+  "source": "호주 통계청",
+  "rule": "두 변수의 동반 변화만으로 인과관계나 다른 요인의 부재를 단정할 수 없다."
+ },
+ "126": {
+  "expected": "각 축의 단위와 눈금",
+  "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines",
+  "source": "영국 통계청",
+  "rule": "그래프의 기울기와 크기는 축의 단위와 범위에 영향을 받는다."
+ },
+ "140": {
+  "expected": "산업별 취업자 비중",
+  "url": "https://ilostat.ilo.org/databases/lfs/description/",
+  "source": "국제노동기구",
+  "rule": "고용 구조는 경제 활동별 취업자 분포로 비교한다."
+ },
+ "150": {
+  "expected": "혁신을 통한 경쟁",
+  "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2005/11/oslo-manual_g1gh5dba/9789264013100-en.pdf#page=58",
+  "source": "OECD 오슬로 매뉴얼",
+  "rule": "새로운 제품을 시장에 도입하는 것은 제품 혁신이고 가격 담합에는 기업 사이의 합의가 필요하다."
+ },
+ "159": {
+  "expected": "서경",
+  "url": "https://contents.history.go.kr/mobile/tg/view.do?levelId=tg_002_1100&pageUnit=10&subjectCode=tg_age_40",
+  "source": "국사편찬위원회",
+  "rule": "고려 초 평양을 서쪽 도읍인 서경으로 승격했다."
+ },
+ "162": {
+  "expected": "정종",
+  "url": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_n200800",
+  "source": "국사편찬위원회",
+  "rule": "광종은 고려 4대 왕이며 바로 앞 3대 왕은 그 형 정종이다."
+ },
+ "169": {
+  "expected": "과거제",
+  "url": "https://contents.history.go.kr/front/tg/view.do?ganada=&levelId=tg_002_0510&pageUnit=10&treeId=0104",
+  "source": "국사편찬위원회",
+  "rule": "958년 쌍기의 건의로 시험을 통해 인재를 뽑는 과거를 도입했다."
+ },
+ "175": {
+  "expected": "정동행성 이문소",
+  "url": "https://encykorea.aks.ac.kr/Article/E0044283",
+  "source": "한국학중앙연구원",
+  "rule": "원의 간섭에 이용된 이문소를 공민왕 때 폐지했다."
+ }
+}

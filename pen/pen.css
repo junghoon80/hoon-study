@@ -34,6 +34,7 @@ button:disabled {opacity:.46;cursor:default}
 [hidden] {display:none!important}
 .top {display:flex;align-items:center;gap:12px;padding:8px max(4vw,15px);border-bottom:1px solid var(--border);background:var(--surface);font-size:14px}
 .brand {display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:750;font-size:21px;letter-spacing:-1px}
+.brand b::before {content:"H"}
 .brand b {display:grid;place-items:center;width:31px;height:31px;border-radius:8px 8px 8px 2px;background:var(--selection);color:var(--accent);font:700 21px Georgia,serif}
 .back {margin-left:auto;text-decoration:none;color:var(--muted);min-height:36px;display:flex;align-items:center}
 main {max-width:1280px;margin:0 auto;padding:22px clamp(16px,3.4vw,44px) 48px}

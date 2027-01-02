@@ -89,7 +89,7 @@ async function day(width,height,title){
  await exit(true);await time('21:10');await login(false);await check(/내일 19:00/);await check(/부모 등록/)
  await capture('21:10　학생이 부모가 추가한 내일 일정을 확인해요')
  await exit(false)
- await time('07:20','13');await login(false);await check(/0 \/ 1 완료/);await check(/채점하면 여기에/)
+ await time('07:20','13');await login(false);await check(/0 \/ 1 완료/);await check(width===1180?/오늘 기록 없음/:/채점하면 여기에/)
  await exit(false);assert.deepEqual(errors,[]);console.log(title,'하루 동선과 다음 날 확인 완료')
  await p.close()
 }

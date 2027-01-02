@@ -189,3 +189,27 @@
 .sceneTop .row{min-width:0}
 .sceneTop select{max-width:min(440px,85vw)}
 body:has(.sceneTop) #bar,body:has(.sceneTop) .controls{display:none}
+
+/* 휴대폰 하단 탭 */
+.screen.phone .nav{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));order:3;
+ position:sticky;bottom:0;z-index:4;margin-top:auto;
+ padding:5px 3px calc(5px + env(safe-area-inset-bottom));gap:0;
+ box-shadow:0 -3px 12px #18284108
+}
+.screen.phone .nav button{
+ display:grid;justify-items:center;align-content:center;gap:3px;
+ min-width:0;min-height:54px;padding:4px 0;font-size:12px;line-height:1.35;
+ white-space:nowrap;text-align:center;border-radius:12px
+}
+.phone .nav svg{width:21px;height:21px}
+.phone .content :is(button,input,select,canvas){scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom))}
+.phone:has(.lectureBar,.sourceTools.writingOn) .nav,
+.phone:has(input:focus,textarea:focus) .nav{position:static}
+body:has(.desk .phone) #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+.screen .answerError{color:#a51d31;font-weight:600}
+.answerError:empty,#materialStatus:empty{display:none}
+.desk [data-field=search]{flex:1;min-width:120px}
+@media(max-width:599px){
+ #dialog:has([data-do=S3]){margin:auto auto 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}

@@ -1,0 +1,75 @@
+.tabletExample :is(#bar,.controls,.under){display:none}
+.tabletExample #studio{padding:0}
+.tabletExample .desk .screen.pad{border:none;border-radius:0;width:100%;min-height:100dvh}
+.pad:has(.studyDesk) .apphead,.pad:has(.problem) .apphead{padding-block:7px}
+.pad:has(.studyDesk) .nav,.pad:has(.problem) .nav{padding:2px 8px 8px}
+.pad:has(.studyDesk) .bodyHead h1{font-size:25px;letter-spacing:-.03em}
+.pad:has(.studyDesk) .content{gap:16px;padding:20px 32px}
+.studyDesk{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(310px,1fr);gap:24px;align-items:start}
+.studyRail{display:grid;gap:14px;min-width:0}
+.studyRail .card{padding:18px}
+.studyRail .planLine{padding:15px 0;border-radius:0;background:none;border-top:1px solid #e0e6f0}
+.studyRail .planLine:last-child{padding-bottom:0}
+.studyRail .planInfo b{font-size:17px}
+.studyRail .go{padding:15px 19px}
+.studyDesk .hero{min-height:260px}
+.folio{background:white;border-radius:20px;box-shadow:0 5px 18px #1c3a650a;overflow:hidden;border:1px solid #d8e1ed}
+.folioTop{background:#182f57;color:white;padding:22px 26px 20px}
+.folioTop h2{font-size:23px;margin:0;letter-spacing:-.03em}
+.folioTop span{font-size:14px;color:#e1eafa}
+.folioProgress{display:flex;gap:5px;margin-top:16px}
+.folioProgress i{height:5px;border-radius:4px;background:#506487;flex:1}
+.folioProgress .wrote{background:#adccff}
+.folioProgress .here{background:#89f4cf}
+.folioBody{padding:20px 26px 24px}
+.folioBody strong{font-size:23px;color:#1c50b0}
+.folioBody strong span,.folioBody small,.folioBody b{font-size:14px;color:#526581}
+.folioBody p{margin:11px 0 21px;font-size:20px;font-weight:600;line-height:1.5;letter-spacing:-.02em}
+.paper{display:block;width:100%;height:auto;aspect-ratio:4/1;margin:8px 0 20px;background:repeating-linear-gradient(#f8faff 0 31px,#e1e9f5 31px 32px);border-radius:10px;border:1px solid #dce6f4}
+.emptyPaper{display:grid;place-items:center;color:#526581}
+.folioBody .primary{width:100%;min-height:55px;background:#194da9;color:white;font-size:18px;border-radius:12px}
+.folioBody .primary:hover{background:#153d89}
+.pad .problem{scroll-margin-top:92px;position:relative}
+.pad .problem:focus{outline:none}
+.pad .problem:focus-visible{outline:2px solid #2156bc}
+.pad .problem .twins{grid-template-columns:minmax(0,2fr) minmax(286px,1fr);gap:24px;align-items:start}
+.pad .problem .scratch canvas{aspect-ratio:4/1;max-height:none}
+.pad .problem h3{font-size:20px}
+.response{min-width:0;position:relative}
+.hintBox{background:#edf4ff;color:#183965;padding:15px;border-radius:14px;position:absolute;inset:0;min-height:285px;overflow:auto}
+.hintBox:not([hidden])+.stack{visibility:hidden;min-height:285px}
+.hintBox p{font-size:16px;margin:8px 0 12px;line-height:1.6}
+.hintBox small{color:#315883}
+.hintBox summary{padding:12px 0;cursor:pointer;border-top:1px solid #c6d6ec;color:#1b4a9a;font-weight:650;min-height:44px}
+.pad .gradebar [aria-current]{outline:3px solid #2452b2;outline-offset:2px}
+.pad .gradebar button{min-width:44px}
+.pad .gradebar .row{gap:9px}
+.pad .problem:has(.hintBox:not([hidden])) [data-do=ask]{background:#1b4fac;color:white}
+.pad .problem .response>.stack{min-height:285px;align-content:start}
+.pad .problem .response>.stack canvas{height:auto}
+@container(max-width:940px){
+ .studyDesk{grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:14px}
+ .pad:has(.studyDesk) .content{padding:16px}
+ .folioBody,.folioTop{padding:18px}
+}
+@container(max-width:740px){
+ .studyDesk,.pad .problem .twins{grid-template-columns:minmax(0,1fr)}
+}
+.pad .gradebar [data-ink=true][data-filled=false]{position:relative}
+.pad .gradebar [data-ink=true][data-filled=false]::after{content:"";position:absolute;width:12px;height:3px;bottom:4px;left:calc(50% - 6px);background:#057964;border-radius:3px}
+.pad .gradebar{background:#e6eefb;box-shadow:0 3px 6px #1734660c}
+.pad .gradebar [data-do=S1]{background:white;color:#1c4997}
+.tabletExample .pad .apphead .brand::after{content:"체험";font-size:12px;color:#556781;font-weight:500;letter-spacing:0}
+@container(max-width:920px){.pad .problem{scroll-margin-top:160px}}
+.oneProblem .gradebar+.note{display:none}
+.pad.oneProblem .content{gap:12px;padding-top:14px}
+.pad.oneProblem .bodyHead h1{font-size:23px}
+.pad.oneProblem .content>.stack{gap:14px}
+.pad.oneProblem .problem{border-radius:18px;padding:24px;box-shadow:0 4px 14px #1b365009}
+.pad.oneProblem .problem h3{font-size:21px;line-height:1.5}
+.pad.oneProblem .problem .scratch canvas{border-radius:12px}
+.pad.oneProblem .hintBox,.pad.oneProblem .problem .response>.stack{min-height:320px}
+.pad.oneProblem .hintBox{padding:18px}
+.pad.oneProblem .hintBox p{font-size:17px}
+.pad.oneProblem .gradebar{position:static}
+.pad .problem [data-do=ask]{transition:none}

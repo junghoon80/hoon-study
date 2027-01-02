@@ -33,7 +33,7 @@ function dailyPlan(parent){
  const late=all.filter(e=>!e.done&&e.date.slice(0,10)<localDay())
  const next=all.find(e=>e.date.slice(0,10)>localDay())
  const n=today.filter(e=>e.done).length
- return card('',wrap('line','<h3>오늘 일정'+(today.length?' · '+n+' / '+today.length+' 완료':'')+'</h3>',btn(parent?'P5':'S3','일정 보기','subtle'))+
+ return card('',wrap('line','<h3>오늘 일정'+(today.length?' · '+n+' / '+today.length+' 완료':'')+'</h3>',btn(parent?'P5':'S3',all.length?'일정 보기':'첫 일정 추가','subtle'))+
  (today.length?today.map(e=>planLine(e,parent)).join(''):note('오늘 등록한 일정이 없어요.'))+
  (late.length?'<small class="upcoming">지난 미완료 일정 '+late.length+'개</small>'+planLine(late[0],parent):'')+
  (next?'<small class="upcoming">다음 일정</small>'+planLine(next,parent):''))
@@ -67,7 +67,8 @@ function resumeStudy(){
  const title=!left.length?'채점을 마쳤어요':ready===left.length?'답을 모두 적었어요':ready||left.length<x.items.length?'남은 '+(left.length-ready)+'문제 이어 풀기':left.length+'문제 풀기'
  return hero((x.source?'유사 문제':'나의 문제집')+'　/　'+heading(x),title,'<p>'+statusText(x)+(ready?' · 채점 전 '+ready+'개':'')+'</p>'+row(!left.length?primary('Q5','채점 결과 보기'):ready===left.length?primary('Q4','답안 모아보기'):primary('locate',ready?'이어서 풀기':'문제집 열기',next),btn('Q1','＋ 문제 만들기')))
 }
-function home(){
+function home(d){
+ if(d===1)return tabletHome()
  const s=state
  return stack(cols(dailyPlan(false),nextWork()),trio(
   go('L1','영상 강의','이차함수 · '+(s.complete?'수강 완료':watched()+'% 시청')),
@@ -99,7 +100,7 @@ const dayActions={
   const e=state.events[j]
   state.started[e.target]=e.id
   if(e.target==='L2'&&state.complete){state.time=0;state.replaying=true}
-  if(e.target==='Q1'&&state.lastWork?.kind==='book'&&state.sets[state.lastWork.index].items.some(q=>!q.submitted))return this.resumeBook()
+  if(e.target==='Q1'&&openBookWork())return this.resumeBook()
   navigate(e.target)
  },
  finishEvent(j){const e=state.events[j];e.done=!e.done;if(state.started[e.target]===e.id)delete state.started[e.target];render()}

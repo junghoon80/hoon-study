@@ -1,0 +1,31 @@
+.courseIntro{padding:24px;border-radius:18px;background:#e2f5ee;color:#143f38}
+.courseIntro h2{margin:15px 0 6px}
+.courseIntro p{margin:0}
+button.courseChoice{display:grid;gap:10px;text-align:left;padding:22px;border-radius:16px;background:white;border:1px solid #b9c8df;color:#17365f}
+button.courseChoice strong{font-size:28px}
+button.courseChoice:hover,button.courseChoice:focus-visible{background:#edf5ff;border-color:#2760bd}
+#courseMeter{background:#def6ed;color:#115645;border-radius:10px;padding:10px 16px;font-weight:650}
+.courseBar{flex-wrap:wrap;gap:6px}
+.courseBar button{min-height:44px;white-space:nowrap}
+dialog:has(.courseGrid){width:min(94vw,570px);max-height:94dvh;overflow:auto}
+.courseGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.courseGrid button{display:grid;padding:6px 0;min-height:50px;font-variant-numeric:tabular-nums}
+.courseGrid small{font-size:12px;color:inherit}
+dialog:has(.services){width:min(94vw,570px);max-height:94dvh;overflow:auto}
+.services,.providerList{display:grid;gap:12px}
+.services h2,.services p{margin:0}
+.services small,.serviceLine small{color:#566985;font-size:14px}
+.services button{min-height:44px}
+.serviceLine{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}
+.serviceLine>.stack{gap:1px}
+.serviceLine button{min-width:76px}
+.providerList{gap:0}
+.providerList .serviceLine{border-bottom:1px solid #dce4ef}
+.mixBox{padding:18px;background:#edf4fc;border-radius:16px}
+.mixTrack{display:flex;gap:3px;margin:14px 0;height:10px;border-radius:8px;overflow:hidden}
+.mixTrack i{background:#40a790}
+.mixTrack i:nth-child(2){background:#5489de}
+.mixTrack i:last-child{background:#253f74}
+.boardFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.boardFields input{width:100%;min-width:0}
+.services #boardError{color:#ac2532}

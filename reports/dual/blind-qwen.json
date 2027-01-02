@@ -1,0 +1,335 @@
+{
+ "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+ "answers": [
+  {
+   "verdict": "A",
+   "raw": "A: 유음 (correct; ㅁ and ㄴ share the \"yung\" sound method)  \nB: 비음 (incorrect; \"bieum\" is not shared by ㅁ and ㄴ)  \nVERDICT=A",
+   "id": "4",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "ㅁ과 ㄴ이 공유하는 조음 방법은?",
+   "choices": [
+    "유음",
+    "비음"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "정답: 순행 (물놀이에서 앞의 ㄹ이 뒤의 ㄴ을 바꾸는 것은 음운 이동 방향에 따라 순행)  \nVERDICT=B",
+   "id": "9",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "‘물놀이’에서 앞의 ㄹ이 뒤의 ㄴ을 바꾸는 방향은?",
+   "choices": [
+    "역행",
+    "순행"
+   ]
+  },
+  {
+   "verdict": "none",
+   "raw": "발음 가능한 자음: 10개 (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ) → 10개.  \nVERDICT=NONE",
+   "id": "11",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "음절 끝에서 실제로 발음될 수 있는 자음은 몇 개일까요?",
+   "choices": [
+    "7개",
+    "19개"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "소리 ㄷ → ㅊ, ㅈ → ㅊ. VERDICT=A",
+   "id": "15",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "‘곧이’에서 ㄷ이 바뀐 소리는?",
+   "choices": [
+    "ㅊ",
+    "ㅈ"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "New phoneme formed: ㄴ.  \nVERDICT=A",
+   "id": "17",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "‘솜이불’이 [솜니불]이 될 때 새로 생긴 음운은?",
+   "choices": [
+    "ㄴ",
+    "ㄹ"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "받침 ㅌ는 음절 끝에서 ㄷ으로 변형됨. VERDICT=A",
+   "id": "21",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "일기 예보의 ‘끝이’에서 받침 ㅌ은 어떻게 실현될까요?",
+   "choices": [
+    "ㄷ",
+    "ㅊ"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "한여름 → 한녀름: ㄴ(ㄴ) 첨가 → 한녀름. VERDICT=A",
+   "id": "22",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "‘한여름’이 [한녀름]이 되는 데 필요한 과정은?",
+   "choices": [
+    "ㄴ 첨가",
+    "ㅎ 탈락"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "‘아쉽네’에서 ㅂ이 비음화로 바뀌는 소리는 ㅁ이다.  \nVERDICT=A",
+   "id": "23",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "‘아쉽네’에서 ㅂ이 비음화로 바뀌는 소리는?",
+   "choices": [
+    "ㅁ",
+    "ㅇ"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "Correct: 딸님 (ㄹ → ㄹ 탈락은 없음, -님은 일반적으로 ㄹ → ㄴ 변형)  \nVERDICT=B",
+   "id": "30",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "‘딸’에 ‘-님’이 붙을 때 ㄹ 탈락을 반영한 표기는?",
+   "choices": [
+    "딸님",
+    "따님"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "주어는 문장에서 역할을 하는 성분으로, 문장 성분에 속함. VERDICT=A",
+   "id": "31",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "명사인 단어가 문장 안에서 수행하는 ‘주어’는 어떤 분류일까요?",
+   "choices": [
+    "문장 성분",
+    "품사"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "Whether the players agree (subject: \"players\" → plural) → main clause (주절) = plural; subordinate clause (종속절) = \"agree\" → singular.  \nVERDICT=B",
+   "id": "37",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "Whether the players agree ___ unclear. 주절과 종속절 동사의 수는 각각?",
+   "choices": [
+    "복수·단수",
+    "단수·복수"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "(단순/진행/완료/완료진행) × (과거/현재/미래) = 4 × 3 = 12개  \nVERDICT=A",
+   "id": "41",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "단순·진행·완료·완료진행을 과거·현재·미래와 조합하면 기본 시제 형태는 몇 개일까요?",
+   "choices": [
+    "12개",
+    "7개"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "Correct: 현재완료진행 (they have been studying → present perfect continuous)  \nVERDICT=A",
+   "id": "43",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "They have been studying for two hours. 시제와 상의 조합은?",
+   "choices": [
+    "현재완료진행",
+    "현재진행"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "will을 쓸 수 있는 이유는 when절이 wonder의 목적어인 명사절이라서  \nVERDICT=B",
+   "id": "49",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "I wonder when she will arrive.에서 will을 쓸 수 있는 이유는?",
+   "choices": [
+    "시간 부사절이라서",
+    "when절이 wonder의 목적어인 명사절이라서"
+   ]
+  },
+  {
+   "verdict": "error",
+   "raw": "VERDICT=B  \n(수동태에서 \"were locked\"이어야 하며, \"lock\"은 동사 원형, \"locked\"은 과거분사. \"were\" → \"was\"는 주어에 맞지 않음. A는 맞음. B는 오류.)",
+   "id": "60",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "The doors were lock at noon. 수동태의 오류를 바로잡는 방법은?",
+   "choices": [
+    "lock을 locked로 바꾼다",
+    "were를 was로 바꾼다"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "No change in sign of each term; only the order of operations changes.  \nVERDICT=B",
+   "id": "62",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "(A+B)+C를 A+(B+C)로 바꿀 때 달라지는 것은?",
+   "choices": [
+    "각 항의 부호",
+    "계산을 묶는 순서"
+   ]
+  },
+  {
+   "verdict": "error",
+   "raw": "From x − y = 2 and x³ − y³ = 12, use identity x³ − y³ = (x − y)(x² + xy + y²).  \nSubstitute: 12 = 2(x² + xy + y²) → x² + xy + y² = 6.  \nAlso, (x − y)² = 4 → x² − 2xy + y² = 4.  \nSubtract: (x² + xy + y²) − (",
+   "id": "69",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "x−y=2이고 x³−y³=12일 때 xy는?",
+   "choices": [
+    "2/3",
+    "3/2"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "x=2 → a(2−3)+b(2−2)=1 → -a + 0 =1 → a=-1, b arbitrary → b remains.  \nx=3 → a(0)+b(1)=1 → b=1, b fixed.  \nVERDICT=A",
+   "id": "72",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "a(x−3)+b(x−2)=1에서 b만 남기려면 x에 무엇을 넣을까요?",
+   "choices": [
+    "2",
+    "3"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "Solution: x²+4x−5 = (x+5)(x−1) → A: (x+1)(x−5)=x²−4x−5 ≠ original; B: (x−1)(x+5)=x²+4x−5 ✓  \nVERDICT=B",
+   "id": "86",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "x²+4x−5를 인수분해한 식은?",
+   "choices": [
+    "(x+1)(x−5)",
+    "(x−1)(x+5)"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "Verification: (x²−x−6)(x−1) = x³−2x²−5x+6 → correct.  \nVERDICT=A",
+   "id": "88",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "x³−2x²−5x+6을 x−1로 나눈 몫은?",
+   "choices": [
+    "x²−x−6",
+    "x²+x−6"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "이동 거리 = 속도 × 시간 = (−1 m/s) × 4 s = −4 m → 방향 포함하므로 거리의 크기는 4 m, 그러나 거리는 절대값.  \nVERDICT=A",
+   "id": "99",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "직선 위에서 속도가 −1 m/s로 4초간 일정하다면 이동 거리는?",
+   "choices": [
+    "−4 m",
+    "4 m"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "Δv = a₁t₁ + a₂t₂ = (4 m/s²)(1 s) + (−4 m/s²)(1 s) = 0 m/s  \nVERDICT=A",
+   "id": "109",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "가속도가 +4 m/s²로 1초, 이어서 −4 m/s²로 1초 작용하면 전체 속도 변화량은?",
+   "choices": [
+    "0 m/s",
+    "8 m/s"
+   ]
+  },
+  {
+   "verdict": "both",
+   "raw": "VERDICT=BOTH",
+   "id": "125",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "평균 기온과 이산화 탄소 농도가 함께 오른 그래프만으로 확정할 수 있는 것은?",
+   "choices": [
+    "다른 요인이 전혀 없다는 사실",
+    "두 지표의 동반 상승"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "A: 각 축의 단위와 눈금 확인 필요. B: 색상만으로는 비교 불가. VERDICT=A",
+   "id": "126",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "평균 기온과 이산화 탄소 농도의 그래프를 비교하기 전 확인할 것은?",
+   "choices": [
+    "각 축의 단위와 눈금",
+    "곡선의 색이 같은지 여부만"
+   ]
+  },
+  {
+   "verdict": "error",
+   "raw": "VERDICT=A  \nA: 산업별 취업자 비중 → 고용 구조를 직접 반영; B: 기온과 고용 구조 무관.",
+   "id": "140",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "산업화에 따른 고용 구조 변화를 직접 보여주는 자료는?",
+   "choices": [
+    "산업별 취업자 비중",
+    "연평균 기온"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "Correct answer: B: 혁신을 통한 경쟁  \nVERDICT=B",
+   "id": "150",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "기업이 신제품을 개발해 새로운 수요를 얻으려는 활동은?",
+   "choices": [
+    "공급자끼리의 가격 담합",
+    "혁신을 통한 경쟁"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "Answer: 동경 (Wang Geon's northern expansion policy led to the renaming of Pyongyang as Dongjing)  \nVERDICT=B",
+   "id": "159",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "왕건이 북진 정책을 추진하면서 평양을 부른 이름은?",
+   "choices": [
+    "서경",
+    "동경"
+   ]
+  },
+  {
+   "verdict": "B",
+   "raw": "혜종 후에 즉위한 왕은 정종. A: 성종 → 오답, B: 정종 → 맞음. VERDICT=B",
+   "id": "162",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "고려 왕위 계승 순서에서 혜종과 광종 사이에 즉위한 왕은?",
+   "choices": [
+    "성종",
+    "정종"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "A: 과거제 (Correct; \"과거제\" is the system where candidates are selected based on past records, used in exams like the Gwangjong era)  \nB: 사심관제 (Incorrect; \"사심관제\" is not a known exam system from that period)  \nVERDICT=A",
+   "id": "169",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "광종이 시험으로 관리 후보자를 선발하기 위해 시행한 제도는?",
+   "choices": [
+    "과거제",
+    "사심관제"
+   ]
+  },
+  {
+   "verdict": "A",
+   "raw": "정동행성 이문소 (공민왕 시기 제도 폐지)  \nVERDICT=A",
+   "id": "175",
+   "material": "교과 지식으로 직접 판단하세요.",
+   "question": "공민왕이 원의 내정 간섭을 줄이기 위해 없앤 기구는?",
+   "choices": [
+    "정동행성 이문소",
+    "의정부"
+   ]
+  }
+ ]
+}

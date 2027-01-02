@@ -26,17 +26,18 @@ function exercise(k,n,hard=false){
   prompt=q+'　① '+(n%2?no:yes)+'　② '+(n%2?yes:no);key=n%2+1
   hint=hints[k];steps=[ex,'정답은 '+yes+'예요.'];why=ex
  }
- return {prompt,errors,key:String(key),hint,steps,why,value:'',choice:[0,1,5].includes(k),ink:[],scratch:[],memo:[],reason:''}
+ return {prompt,errors,unit:k===3?'m/s':k===4?'명/km²':undefined,key:String(key),hint,steps,why,value:'',choice:[0,1,5].includes(k),ink:[],scratch:[],memo:[],reason:''}
 }
 function sheet(k=2,count=5,seed=0,hard=false){
  return {k,hard,seed,items:Array.from({length:count},(_,j)=>exercise(k,j+seed,hard))}
 }
 const active=()=>state.sets[state.index]
 const answered=q=>q.value.trim()!==''
-const right=q=>answered(q)&&Number(q.value)===+q.key
+const validAnswer=(q,s)=>q.unit?matchQuantity(q,s)!==null:(q.choice?/^[12]$/:/^\d+$/).test(s.trim())
+const right=q=>answered(q)&&(q.unit?matchQuantity(q,q.value)===true:Number(q.value)===+q.key)
 const wrong=q=>q.submitted&&!right(q)
 const remaining=()=>state.sets.flatMap(x=>x.items).filter(q=>wrong(q)&&!q.reviewed)
-const heading=x=>x.exam?'시험 오답 · 19번':subjects[x.k]+' · '+topics[x.k]+(x.hard?' 심화':'')
+const heading=x=>x.adaptive?'EBSi · 이차방정식과 이차함수':x.exam?'시험 오답 · 19번':subjects[x.k]+' · '+topics[x.k]+(x.hard?' 심화':'')
 const statusText=x=>x.items.filter(q=>q.submitted).length+' / '+x.items.length+'문제 채점'
 function startSet(k,count,hard=false,retry=false){
  const seed=state.sets.reduce((v,x)=>x.k===k?Math.max(v,x.seed+x.items.length):v,0)
@@ -54,24 +55,31 @@ function startSet(k,count,hard=false,retry=false){
   x.seed=0;x.items=sheet(k,count,0,hard).items;state.sets=[]
  }
  state.index=state.sets.push(x)-1;state.focus=0;state.subject=k
+ if(compactSet(x))markCursor(0)
  historyStack=['S1','Q1'];enter('Q2')
 }
 function pad(q,j,type,title){
  return '<div class="writing '+type+'"><div class="line"><small>'+title+'</small>'+btn('eraseLine','한 획 취소','subtle',j+'-'+type)+'</div><canvas data-writing="'+type+'" data-n="'+j+'" width="'+(type==='ink'?360:720)+'" height="180" aria-label="'+(j+1)+'번 '+title+'"></canvas></div>'
 }
 function bindWriting(){
+ paperObserver.disconnect()
  updateCount()
  document.querySelectorAll('.desk [data-writing]').forEach(c=>{
   const j=+c.dataset.n,type=c.dataset.writing,q=active().items[j],lines=q[type],g=c.getContext('2d')
+  if(c.closest('.mathPaper'))return bindPaper(c,q,j)
+  if(type==='scratch'&&(sheetHeight(lines)>180||sheetWidth(lines)>720)){
+   c.width=sheetWidth(lines)
+   c.height=Math.min(8192,sheetHeight(lines));c.style.maxHeight='none'
+  }
   function draw(){
    g.clearRect(0,0,c.width,c.height);g.strokeStyle='#204b9b';g.lineCap=g.lineJoin='round';g.lineWidth=4
    for(const l of lines){g.beginPath();for(const p of l)g.lineTo(p.x,p.y);g.stroke()}
   }
   function point(e){const r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
   if(c.closest('details')){draw();return}
-  c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);lines.push([point(e)]);if(type!=='memo')rememberWork('book')}
+  c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);lines.push([point(e)]);if(type!=='memo')rememberWork('book',j)}
   c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){lines.at(-1).push(point(e));draw()}}
-  c.onpointerup=e=>{if(!c.hasPointerCapture(e.pointerId))return;lines.at(-1).push(point(e));draw();if(type==='ink')readAnswer(q,j)}
+  c.onpointerup=e=>{if(!c.hasPointerCapture(e.pointerId))return;lines.at(-1).push(point(e));draw();if(type==='ink')readAnswer(q,j);else if(type==='scratch')updateCount()}
   draw()
  })
 }
@@ -80,21 +88,30 @@ function readAnswer(q,j){
  q.unclear=q.ink.length>0&&!/^\d+$/.test(result)
  q.value=q.unclear?'':result
  const input=$('answer'+j)
- if(input){input.setAttribute('aria-invalid',String(q.unclear));input.value=q.value;input.placeholder=q.unclear?'다시 써 주세요':'답'}
+ if(input){$('error'+j).textContent=q.unclear?answerError(q):'';input.setAttribute('aria-invalid',String(q.unclear));input.value=q.value;input.placeholder=q.unclear?'다시 써 주세요':'답'}
  updateCount()
 }
 function updateCount(){
  const n=active().items.filter(q=>!q.submitted&&answered(q)).length
- document.querySelectorAll('.gradebar [data-do=locate]').forEach(b=>b.dataset.filled=answered(active().items[b.dataset.arg]))
+ document.querySelectorAll('.desk .gradebar [data-do=locate]').forEach(b=>{
+  const q=active().items[b.dataset.arg]
+  if(b.closest(".courseBar"))return
+  b.dataset.filled=answered(q)
+  b.dataset.ink=!!q.scratch.length
+  b.setAttribute('aria-description',(q.submitted?'채점 완료':answered(q)?'답 작성':q.scratch.length?'풀이 있음':'미응답'))
+ })
  const grade=document.querySelector('.desk [data-do=grade]')
  if(grade)grade.disabled=!n&&!active().items.some(q=>!q.submitted&&q.unclear)
  if($('filled'))$('filled').textContent=n?n+'문제 채점하기':'한 번에 채점'
 }
+function answerError(q){
+ return q.unit?'숫자와 단위('+q.unit+')를 확인해 주세요.':q.choice?'1 또는 2를 입력해 주세요.':'숫자로 다시 입력해 주세요.'
+}
 function problem(q,j,d){
  const num=j+1
  if(q.submitted)return '<div id="problem'+j+'">'+go('explain',num+'번 · '+(right(q)?'정답':'오답'),q.prompt,j)+'</div>'
- const input='<input id="answer'+j+'" aria-label="'+num+'번 답" inputmode="numeric" data-answer="'+j+'" placeholder="'+(q.unclear?'다시 써 주세요':'답')+'" value="'+esc(q.value)+'">'
- return '<section class="problem" id="problem'+j+'">'+twins(stack(row(pill(String(num).padStart(2,'0')),q.choice?'객관식':'단답형',btn('ask','AI 힌트','subtle',j)),'<h3>'+q.prompt+'</h3>',pad(q,j,'scratch','풀이 공간')),stack(d===1||state.penAnswers?pad(q,j,'ink','손글씨 답 · 숫자만'):'',row(q.choice?['①','②'].map((s,i)=>btn('choose',s,q.value==i+1?'on':'',j+'-'+(i+1))).join(''):'',input),d===1||state.penAnswers?'<small>인식된 답은 직접 고칠 수 있어요.</small>':'<small>숫자로 답을 적어 주세요.</small>'))+'</section>'
+ const input='<input aria-describedby="error'+j+'" id="answer'+j+'" aria-label="'+num+'번 답" inputmode="'+(q.unit?'text':'numeric')+'" data-answer="'+j+'" placeholder="'+(q.unclear?'다시 써 주세요':'답')+'" value="'+esc(q.value)+'">'
+ return '<section class="problem" id="problem'+j+'">'+twins(stack(row(pill(String(num).padStart(2,'0')),q.choice?'객관식':q.written?'서술형':'단답형',(d===1?btn('ask','AI 힌트','subtle',j).replace('<button ','<button aria-expanded="false" aria-controls="hint'+j+'" '):btn('ask','AI 힌트','subtle',j))),'<h3>'+q.prompt+(q.written?' 풀이 과정을 함께 쓰세요.':'')+'</h3>',d===1&&active().k===2?mathPaper(j):pad(q,j,'scratch','풀이 공간')),wrap('response',d===1?hintBox(q,j):'',stack(d===1||state.penAnswers?pad(q,j,'ink','손글씨 답 · 숫자만'):'',row(q.choice?['①','②'].map((s,i)=>btn('choose',s,q.value==i+1?'on':'',j+'-'+(i+1))).join(''):'',input),'<small role="alert" class="answerError" id="error'+j+'"></small>',d===1||state.penAnswers?'<small>인식된 답은 직접 고칠 수 있어요.</small>':'<small>숫자로 답을 적어 주세요.</small>')))+'</section>'
 }
 function summaryCards(){
  const all=state.sets.filter(x=>!x.starter||x.items.some(q=>answered(q)||q.scratch.length||q.ink.length)).flatMap(x=>x.items),done=all.filter(q=>q.submitted),miss=done.filter(wrong)
@@ -135,13 +152,13 @@ function workbook(i,d,preview){
  const history=s.sets.map((a,n)=>go('openSet',n+1+'권　'+heading(a),statusText(a),n)).reverse().join('')
  const similar=primary('similar','비슷한 문제 3개 만들기')
  const reviewList=arr=>arr.map(a=>go('explain',(items.indexOf(a)+1)+'번　'+(right(a)?'정답':'오답')+'　내 답 '+esc(a.value)+' → 정답 '+a.key,a.prompt,items.indexOf(a))).join('')
- const lesson=card((j+1)+'번　'+q.prompt,q.submitted?note('내 답 '+esc(q.value)+'　/　정답 '+q.key+(q.help?' · 힌트 사용':''))+(q.scratch.length?'<details><summary>내 풀이 펼치기</summary><div class="writing"><canvas data-writing="scratch" data-n="'+j+'" width="720" height="180"></canvas></div></details>':''):'')
+ const lesson=card((j+1)+'번　'+q.prompt,q.submitted?note('내 답 '+esc(q.value)+'　/　정답 '+q.key+(q.help?' · 힌트 사용':''))+(q.scratch.length?'<details><summary>내 풀이 펼치기</summary>'+reviewPaper(q.scratch)+'</details>':''):'')
  const steps=()=>stack(...q.steps.map((t,n)=>note((n+1)+'　'+t)),note('헷갈리기 쉬운 부분　'+q.why))
  const showResult=()=>go('Q2','아직 채점한 문제가 없어요','먼저 문제집을 풀어 보세요.')
  switch(i){
- case 'Q1':return twins(card('문제 만들기',stack(row(...subjects.map((v,n)=>btn('subject',v,s.subject===n?'on':'',n))),'<h2>'+topics[s.subject]+'</h2>',s.subject===2?row(btn('level','기본',!s.hard?'on':'','0'),btn('level','심화',s.hard?'on':'','1')):'',row(...([0,5].includes(s.subject)?[3]:[3,5]).map(n=>primary('practice',n+'문제 만들기',s.subject+'-'+n))),note('교과별 예시 문제를 조합해요. 수학은 숫자와 난이도를 바꿔 출제해요.'))),card('내 문제집',history+go('Q3','AI 선생님에게 질문하기')))
- case 'Q2':return stack(wrap('line',pill(heading(x)),row(d===1?'':btn('toggle',s.penAnswers?'답 필기 닫기':'손글씨로 답 쓰기','','penAnswers'),btn('Q4','답안 모아보기'))),'<div class="gradebar">'+row(...items.map((a,n)=>btn('locate',String(n+1),answered(a)?'on':'',n)))+(done.length===items.length?primary('Q5','결과 보기'):primary('grade','<span id="filled">'+items.filter(a=>!a.submitted&&answered(a)).length+'문제 채점하기</span>'))+'</div>',note('푼 문제만 한 번에 채점해요. 빈칸은 나중에 이어 풀 수 있어요.'),...items.map((a,n)=>problem(a,n,d)))
- case 'Q4':return card('내 답안',items.map((a,n)=>go('locate',n+1+'번　'+esc(a.value||'미응답'),a.submitted?'채점 완료':'문제로 돌아가기',n)).join('')+row(btn('Q2','이어서 풀기'),done.length===items.length?primary('Q5','결과 보기'):primary('grade','한 번에 채점')))
+ case 'Q1':if(!preview&&state.labOpen)return labPanel();return twins(card('문제 만들기',stack(row(...subjects.map((v,n)=>btn('subject',v,s.subject===n?'on':'',n))),go('bankStudy','승인 문제은행','오답 맞춤 · 15 또는 30문항',s.subject),go('labGo','강의 단원 연습 · 5문항',lessonUnits[s.subject],s.subject),'<h2>'+topics[s.subject]+'</h2>',s.subject===2?row(btn('level','기본',!s.hard?'on':'','0'),btn('level','심화',s.hard?'on':'','1')):'',row(...([0,5].includes(s.subject)?[3]:s.subject===2&&d===1?[3,5,10,15,25,30]:[3,5]).map(n=>primary('practice',n+'문제 만들기',s.subject+'-'+n))),note('교과별 예시 문제를 조합해요. 수학은 숫자와 난이도를 바꿔 출제해요.'))),card('내 문제집',history+go('Q3','AI 선생님에게 질문하기')))
+ case 'Q2':if(compactSet(x))return compactPractice(x,d);return stack(wrap('line',pill(heading(x)),row(d===1?btn('studyMode','한 문제씩 보기','subtle'):btn('toggle',s.penAnswers?'답 필기 닫기':'손글씨로 답 쓰기','','penAnswers'),btn('Q4','답안 모아보기'))),'<div class="gradebar">'+row(...items.map((a,n)=>btn('locate',String(n+1),answered(a)?'on':'',n)))+(done.length===items.length?primary('Q5','결과 보기'):primary('grade','<span id="filled">'+items.filter(a=>!a.submitted&&answered(a)).length+'문제 채점하기</span>'))+'</div>',note('푼 문제만 한 번에 채점해요. 빈칸은 나중에 이어 풀 수 있어요.'),...items.map((a,n)=>problem(a,n,d)))
+ case 'Q4':return card('내 답안',items.map((a,n)=>go('locate',n+1+'번　'+esc(a.value||(a.scratch.length?'풀이 있음':'미응답')),a.submitted?'채점 완료':'문제로 돌아가기',n)).join('')+row(btn('Q2','이어서 풀기'),done.length===items.length?primary('Q5','결과 보기'):primary('grade','한 번에 채점')))
  case 'Q5':return !done.length?showResult():stack(x.source&&items.every(a=>a.submitted&&right(a))?go('R6','원래 오답까지 복습 완료','오늘의 학습 기록 보기'):'',trio(stat('정답',done.length-miss.length+' / '+done.length,'채점한 문제 기준'),stat('오답',miss.length,'문제를 눌러 해설 보기'),stat('미응답',items.length-done.length,'점수에서 제외')),row(miss.length?primary('explain','첫 오답부터 복습',items.indexOf(miss[0])):'',items.length>done.length?btn('locate','남은 문제 이어 풀기','',items.findIndex(a=>!a.submitted)):'',btn('Q1','내 문제집')),miss.length?card('틀린 문제',reviewList(miss)):'',card('맞힌 문제',reviewList(done.filter(right))||'아직 없어요.'))
  case 'Q3':return s.off?go('T3','개인 AI 다시 연결'):stack(row(pill('개인 과외 · 예시 답변'),btn('Q1','다른 단원 문제 만들기')),row(...items.map((a,n)=>btn('tutorItem',n+1+'번',n===j?'on':'',n))),twins(stack(lesson,row(btn('coach','어디서 시작해요?','','hint'),btn('coach','차근차근 설명해 주세요','','steps'),btn('coach',wrong(q)?'왜 틀렸어요?':'주의할 점은요?','','why'))),card('AI 선생님',stack(s.coach==='steps'?steps():s.coach==='why'?note((wrong(q)?'내 답 '+esc(q.value)+'과 정답 '+q.key+'를 비교해 봐요. ':'')+(q.errors[q.value]||q.why)):s.coach==='hint'?note(q.hint):note('막힌 부분을 골라 주세요. 풀이를 보거나 같은 유형을 더 연습할 수 있어요.'),row(btn(q.submitted?'Q6':'locate',q.submitted?'해설로':'이어서 풀기','',j),similar)))))
  case 'Q6':case 'R2':return !q.submitted?showResult():stack(lesson,twins(card('풀이와 해설',steps()+row(btn('ask','AI 선생님에게 질문','',j),similar)),card('다음에 기억할 점',stack(pad(q,j,'memo','틀린 이유 · 자유 필기'),'<input aria-label="틀린 이유" data-reason placeholder="원하면 글로도 남겨요" value="'+esc(q.reason)+'">',row(wrong(q)?btn('reviewed',q.reviewed?'복습 완료 ✓':'복습 완료로 표시'):'',btn('Q5','채점표'),btn('R1','모든 오답'))))))
@@ -166,18 +183,49 @@ const workActions={
  level(v){state.hard=v==='1';render()},
  practice(arg){const [k,n]=arg.split('-').map(Number);startSet(k,n||([0,5].includes(k)?3:5),k===2&&state.hard)},
  similar(){const a=active();if(state.off)return navigate('T3');startSet(a.k,3,a.hard,true)},
- openSet(n){state.index=+n;state.focus=0;state.subject=active().k;navigate(active().items.every(a=>a.submitted)?'Q5':'Q2')},
- locate(n){if(current!=='Q2')navigate('Q2');$('problem'+n)?.scrollIntoView({block:'center'})},
- choose(arg){const [j,v]=arg.split('-');const a=active().items[j];rememberWork('book');a.value=v;a.unclear=false;a.ink=[];render();this.locate(j)},
+ openSet(n){state.index=+n;state.focus=active().cursor||0;if(compactSet(active()))markCursor(state.focus);state.subject=active().k;navigate(active().items.every(a=>a.submitted)?'Q5':'Q2')},
+ locate(n){
+  if(!active().items[n])return
+  state.focus=+n
+  if(compactSet(active())){
+   markCursor(+n)
+   if(current!=='Q2')navigate('Q2')
+   else render()
+   document.querySelector('.desk .courseBar')?.scrollIntoView({block:'nearest'})
+   return
+  }
+  if(current!=='Q2')navigate('Q2')
+  const problem=$('problem'+n)
+  if(!problem)return
+  for(const b of document.querySelectorAll('.desk .gradebar [data-do=locate]')){
+   if(+b.dataset.arg===+n)b.setAttribute('aria-current','step')
+   else b.removeAttribute('aria-current')
+  }
+  problem.tabIndex=-1
+  problem.focus({preventScroll:true})
+  if(singleStudy&&device===1)applyStudyMode()
+  else problem.scrollIntoView({block:device===1?'start':'center'})
+ },
+ studyMode(){
+  singleStudy=!singleStudy
+  if(singleStudy){
+   const first=[...document.querySelectorAll('.desk .problem')].find(e=>e.getBoundingClientRect().bottom>100)
+   if(first)state.focus=Number(first.id.slice(7))
+  }
+  applyStudyMode()
+  this.locate(state.focus)
+ },
+ choose(arg){const [j,v]=arg.split('-');const a=active().items[j];rememberWork('book',+j);a.value=v;a.unclear=false;a.ink=[];render();this.locate(j)},
  eraseLine(arg){const [j,type]=arg.split('-'),a=active().items[j];a[type].pop();if(type==='ink')readAnswer(a,j);bindWriting()},
  grade(){
   const a=active(),pending=a.items.filter(q=>!q.submitted&&answered(q))
-  const bad=a.items.findIndex(q=>!q.submitted&&(q.unclear||answered(q)&&!(q.choice?/^[12]$/:/^\d+$/).test(q.value.trim())))
+  const bad=a.items.findIndex(q=>!q.submitted&&(q.unclear||answered(q)&&!validAnswer(q,q.value)))
   if(bad>=0){
    this.locate(bad)
    const input=$('answer'+bad)
+   if($('hint'+bad)&&!$('hint'+bad).hidden)setHint(bad,false)
    input.setAttribute('aria-invalid','true');input.focus({preventScroll:true})
-   return say((bad+1)+'번 답을 '+(a.items[bad].choice?'1 또는 2로':'숫자로')+' 다시 적어 주세요.')
+   $('error'+bad).textContent=answerError(a.items[bad]);return
   }
   if(!pending.length)return say('푼 문제의 답을 먼저 적어 주세요.')
   pending.forEach(q=>{q.submitted=true;if(!q.help)state.solo++})
@@ -189,11 +237,17 @@ const workActions={
  },
  explain(n){state.focus=+n;navigate('Q6')},
  openWrong(arg){[state.index,state.focus]=arg.split('-').map(Number);navigate('R2')},
- ask(n){state.focus=+n;state.coach='';navigate('Q3')},
+ ask(n){
+  if(current==='Q2'&&device===1&&$('hint'+n))return setHint(n,$('hint'+n).hidden)
+  state.focus=+n;navigate('Q3')
+ },
+ hideHint(n){setHint(n,false)},
  tutorItem(n){state.focus=+n;state.coach='';render()},
  coach(v){state.coach=v;if(!active().items[state.focus].submitted)active().items[state.focus].help=true;render()},
  reviewed(){markReviewed(state.index,state.focus,'직접 완료 표시');navigate('R1')},
- suggest(){const [title,,target]=recommend();Object.assign(state,{eventTitle:title,when:tomorrow(),target,edit:null});render();document.querySelector('[data-field=eventTitle]').focus()},
+ suggest(){
+  if((state.eventTitle||state.when!=null||state.target)&&!confirm('작성하던 제목과 시간, 연결 학습을 추천 일정으로 바꿀까요?'))return
+  const [title,,target]=recommend();Object.assign(state,{eventTitle:title,when:tomorrow(),target,edit:null});render();document.querySelector('[data-field=eventTitle]').focus()},
  clearEvent(){Object.assign(state,{eventTitle:'',when:null,target:null,edit:null});render()},
  saveEvent(){
   const s=state,title=s.eventTitle?.trim(),date=s.when??(localDay()+'T16:30')
@@ -224,7 +278,7 @@ const workActions={
  },
  registerExam(){
   if(state.job===1)return navigate('B1')
-  if(state.job===2&&!confirm('현재 시험 결과를 새 예시 시험지로 바꿀까요?'))return
+  if(!this.canReplaceExam())return
   for(const a of state.sets)a.exam=false
   Object.assign(state,{exam:state.examDraft?.trim()||'수학 중간고사',job:1,mask:true,recorded:null,corrected:false});queue();navigate('B1')
  },
@@ -240,7 +294,11 @@ const workActions={
 document.addEventListener('input',e=>{
  const el=e.target
  if(el.hasAttribute('data-answer')){
-  rememberWork('book');el.removeAttribute('aria-invalid');const q=active().items[el.dataset.answer];q.value=el.value;q.unclear=false;updateCount()
+  rememberWork('book',+el.dataset.answer);const q=active().items[el.dataset.answer]
+  if(validAnswer(q,el.value)){
+   el.removeAttribute('aria-invalid');$('error'+el.dataset.answer).textContent=''
+  }
+  q.value=el.value;q.unclear=false;updateCount()
  }
  if(el.hasAttribute('data-reason'))active().items[state.focus].reason=el.value
 

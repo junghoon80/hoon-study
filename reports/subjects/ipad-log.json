@@ -1,0 +1,623 @@
+[
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 0,
+  "q": {
+   "title": "처음 5초 동안 평균 속력은 몇 m/s인가요?",
+   "key": 4,
+   "unit": "m/s",
+   "why": "20 m ÷ 5 s = 4 m/s예요.",
+   "kind": "계산"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 0,
+  "q": {
+   "title": "처음 5초 동안 평균 속력은 몇 m/s인가요?",
+   "key": 4,
+   "unit": "m/s",
+   "why": "20 m ÷ 5 s = 4 m/s예요.",
+   "kind": "계산",
+   "text": "4 kg"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 0,
+  "q": {
+   "title": "처음 5초 동안 평균 속력은 몇 m/s인가요?",
+   "key": 4,
+   "unit": "m/s",
+   "why": "20 m ÷ 5 s = 4 m/s예요.",
+   "kind": "계산",
+   "text": "4 kg",
+   "correct": null
+  },
+  "alert": "수치와 요청한 단위를 확인해 주세요. 오답으로 기록하지 않았어요.",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 0,
+  "q": {
+   "title": "처음 5초 동안 평균 속력은 몇 m/s인가요?",
+   "key": 4,
+   "unit": "m/s",
+   "why": "20 m ÷ 5 s = 4 m/s예요.",
+   "kind": "계산",
+   "text": "14.4 km/h",
+   "correct": null
+  },
+  "alert": "수치와 요청한 단위를 확인해 주세요. 오답으로 기록하지 않았어요.",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 0,
+  "q": {
+   "title": "처음 5초 동안 평균 속력은 몇 m/s인가요?",
+   "key": 4,
+   "unit": "m/s",
+   "why": "20 m ÷ 5 s = 4 m/s예요.",
+   "kind": "계산",
+   "text": "14.4 km/h",
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 1,
+  "q": {
+   "title": "그래프에서 멈춰 있던 구간을 표시하세요.",
+   "options": [
+    "0~5초",
+    "5~10초"
+   ],
+   "key": 1,
+   "why": "누적 이동 거리가 일정한 수평 구간이에요.",
+   "kind": "선택"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 1,
+  "q": {
+   "title": "그래프에서 멈춰 있던 구간을 표시하세요.",
+   "options": [
+    "0~5초",
+    "5~10초"
+   ],
+   "key": 1,
+   "why": "누적 이동 거리가 일정한 수평 구간이에요.",
+   "kind": "선택",
+   "pick": 1
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 1,
+  "q": {
+   "title": "그래프에서 멈춰 있던 구간을 표시하세요.",
+   "options": [
+    "0~5초",
+    "5~10초"
+   ],
+   "key": 1,
+   "why": "누적 이동 거리가 일정한 수평 구간이에요.",
+   "kind": "선택",
+   "pick": 1,
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 4,
+  "index": 0,
+  "q": {
+   "title": "인구 밀도가 가장 높은 지역을 지도에서 고르세요.",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "key": 0,
+   "why": "지역별 인구를 면적으로 나누고 범례와 대조해요.",
+   "kind": "선택"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 4,
+  "index": 0,
+  "q": {
+   "title": "인구 밀도가 가장 높은 지역을 지도에서 고르세요.",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "key": 0,
+   "why": "지역별 인구를 면적으로 나누고 범례와 대조해요.",
+   "kind": "선택",
+   "pick": 0
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 4,
+  "index": 0,
+  "q": {
+   "title": "인구 밀도가 가장 높은 지역을 지도에서 고르세요.",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "key": 0,
+   "why": "지역별 인구를 면적으로 나누고 범례와 대조해요.",
+   "kind": "선택",
+   "pick": 0,
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 0,
+  "index": 0,
+  "q": {
+   "title": "글쓴이의 주장이 담긴 문장을 고르세요.",
+   "options": [
+    "첫째 문장",
+    "둘째 문장",
+    "셋째 문장"
+   ],
+   "key": 0,
+   "why": "첫 문장이 운영 시간 연장이라는 제안을 담고 있어요.",
+   "kind": "선택"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 0,
+  "index": 0,
+  "q": {
+   "title": "글쓴이의 주장이 담긴 문장을 고르세요.",
+   "options": [
+    "첫째 문장",
+    "둘째 문장",
+    "셋째 문장"
+   ],
+   "key": 0,
+   "why": "첫 문장이 운영 시간 연장이라는 제안을 담고 있어요.",
+   "kind": "선택",
+   "mark": 0,
+   "pick": 0
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 0,
+  "index": 0,
+  "q": {
+   "title": "글쓴이의 주장이 담긴 문장을 고르세요.",
+   "options": [
+    "첫째 문장",
+    "둘째 문장",
+    "셋째 문장"
+   ],
+   "key": 0,
+   "why": "첫 문장이 운영 시간 연장이라는 제안을 담고 있어요.",
+   "kind": "선택",
+   "mark": 0,
+   "pick": 0,
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 0.9511733763329541
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 2.2092340419998866
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 3.4664398336663425
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 4.722121208664988
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 4.8500625,
+   "heard": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 4.8500625,
+   "heard": true,
+   "pick": 1
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 0,
+  "q": {
+   "title": "음성을 듣고 경주에서 우승한 사람이 화자와 어떤 관계인지 고르세요.",
+   "options": [
+    "사촌",
+    "여자 형제",
+    "친구"
+   ],
+   "key": 1,
+   "why": "첫 문장의 who won the race가 the girl을 꾸미고, 그 소녀는 화자의 여자 형제예요.",
+   "kind": "듣기",
+   "position": 4.8500625,
+   "heard": true,
+   "pick": 1,
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 3,
+  "q": {
+   "title": "The girl sang. She is my friend. 두 문장을 who로 연결하세요.",
+   "why": "The girl who sang is my friend. 두 사실과 관계절의 주어를 확인해요.",
+   "kind": "영작"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 3,
+  "q": {
+   "title": "The girl sang. She is my friend. 두 문장을 who로 연결하세요.",
+   "why": "The girl who sang is my friend. 두 사실과 관계절의 주어를 확인해요.",
+   "kind": "영작",
+   "text": "The girl who sang is my friend."
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 3,
+  "q": {
+   "title": "The girl sang. She is my friend. 두 문장을 who로 연결하세요.",
+   "why": "The girl who sang is my friend. 두 사실과 관계절의 주어를 확인해요.",
+   "kind": "영작",
+   "text": "The girl who sang is my friend.",
+   "feedback": "핵심 표현 4개가 있어요. 예문과 어순을 비교해 보세요.",
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 1,
+  "index": 4,
+  "q": {
+   "kind": "말하기",
+   "title": "첫 문장을 따라 읽고 기준 음성과 비교하세요.",
+   "why": "who won the race를 한 덩어리로 읽고 sister가 분명하게 들리는지 확인해요."
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 5,
+  "index": 0,
+  "q": {
+   "title": "조약 체결에 앞서 일어난 사건은 무엇인가요?",
+   "options": [
+    "갑신정변",
+    "운요호 사건",
+    "갑오개혁"
+   ],
+   "key": 1,
+   "why": "연표에서 조약보다 앞선 1875년을 확인해요.",
+   "kind": "선택"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 5,
+  "index": 0,
+  "q": {
+   "title": "조약 체결에 앞서 일어난 사건은 무엇인가요?",
+   "options": [
+    "갑신정변",
+    "운요호 사건",
+    "갑오개혁"
+   ],
+   "key": 1,
+   "why": "연표에서 조약보다 앞선 1875년을 확인해요.",
+   "kind": "선택"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 5,
+  "index": 0,
+  "q": {
+   "title": "조약 체결에 앞서 일어난 사건은 무엇인가요?",
+   "options": [
+    "갑신정변",
+    "운요호 사건",
+    "갑오개혁"
+   ],
+   "key": 1,
+   "why": "연표에서 조약보다 앞선 1875년을 확인해요.",
+   "kind": "선택"
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 2,
+  "index": 0,
+  "q": {
+   "title": "y = x² + 18x + 81의 그래프와 x축의 교점은 몇 개인가요?",
+   "key": 1,
+   "unit": "",
+   "why": "판별식은 (18)² − 4 × (81) = 0예요. 서로 다른 실근은 1개예요.",
+   "kind": "계산",
+   "hint": "함숫값을 0으로 놓고 판별식의 부호를 확인해요."
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 1,
+  "q": {
+   "title": "그래프에서 멈춰 있던 구간을 표시하세요.",
+   "options": [
+    "0~5초",
+    "5~10초"
+   ],
+   "key": 1,
+   "why": "누적 이동 거리가 일정한 수평 구간이에요.",
+   "kind": "선택",
+   "pick": 1,
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ },
+ {
+  "errors": [],
+  "view": "Q1",
+  "k": 3,
+  "index": 1,
+  "q": {
+   "title": "그래프에서 멈춰 있던 구간을 표시하세요.",
+   "options": [
+    "0~5초",
+    "5~10초"
+   ],
+   "key": 1,
+   "why": "누적 이동 거리가 일정한 수평 구간이에요.",
+   "kind": "선택",
+   "pick": 1,
+   "correct": true,
+   "checked": true
+  },
+  "alert": "",
+  "overflow": 0
+ }
+]

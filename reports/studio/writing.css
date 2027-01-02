@@ -1,0 +1,42 @@
+.pad .mathPaper{display:grid;gap:6px;min-width:0}
+.mathPaper .paperBar,.mathPaper .paperFoot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+.mathPaper .paperBar .row{gap:5px}
+.mathPaper button{font-size:14px;min-width:44px;padding:7px 11px;white-space:nowrap}
+.mathPaper [data-do=paperReset]{min-width:67px;font-variant-numeric:tabular-nums}
+.mathPaper [data-do=paperPlus],.mathPaper [data-do=paperMinus],.mathPaper .paperFoot button{font-size:19px}
+.mathPaper [data-do=paperFull]{color:#204ea0;background:#eaf1ff}
+.mathPaper [aria-pressed=true]{background:#1b4fac;color:white}
+.mathPaper .paperFoot{justify-content:center;color:#49607e;gap:14px}
+.mathPaper .paperFoot button{color:#224682;border:0;background:#eef3fb}
+.mathPaper .paperFoot button:disabled{opacity:.52}
+.paperWindow{height:clamp(300px,39dvh,450px);position:relative;min-height:0}
+.desk .pad .problem .mathPaper canvas{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;background:#fcfdff;max-height:none;touch-action:none}
+.mathPaper.moving canvas{cursor:grab;outline:2px solid #2556bf}
+.mathPaper.moving canvas:active{cursor:grabbing}
+.pad.oneProblem:has(.mathPaper) .bodyHead{display:none}
+.pad.oneProblem:has(.mathPaper) .problem{padding:16px 20px}
+.pad.oneProblem:has(.mathPaper) .content{padding:8px 24px}
+.pad.oneProblem:has(.mathPaper) .content>.stack{gap:8px}
+.pad .problem:has(.mathPaper) .twins>.stack{gap:8px}
+.pad .problem:has(.mathPaper) h3{margin:0;font-size:19px;line-height:1.45}
+body:has(.paperFull){overflow:hidden}
+.desk .screen:has(.paperFull){container-type:normal;overflow:visible}
+.desk .pad .problem.paperFull{
+ position:fixed;inset:0;z-index:50;background:white;overflow:auto;
+ border:none;border-radius:0;padding:14px 24px max(12px,env(safe-area-inset-bottom));margin:0
+}
+.paperFull .response>.stack{display:none}
+.desk .pad .paperFull .twins{grid-template-columns:minmax(0,1fr);height:100%}
+.desk .pad .paperFull .twins:has(.hintBox:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(280px,29%)}
+.paperFull .response:has(.hintBox[hidden]){display:none}
+.paperFull .response{height:100%}
+.desk .pad .paperFull .twins>.stack{height:100%;display:grid;grid-template-rows:auto auto minmax(320px,1fr);align-content:stretch}
+.paperFull .mathPaper{grid-template-rows:auto minmax(220px,1fr) auto}
+.desk .pad .paperFull .paperWindow{height:auto}
+.paperFull .mathPaper .paperBar{padding-block:5px;border-top:1px solid #dce4f2}
+@media(max-width:760px){
+ .desk .pad .problem.paperFull{padding:8px}
+ .desk .pad .paperFull .twins:has(.hintBox:not([hidden])){grid-template-columns:1fr;grid-template-rows:minmax(420px,1fr) 210px}
+ .pad .paperFull .hintBox{min-height:0}
+ .mathPaper button{padding:6px}
+}

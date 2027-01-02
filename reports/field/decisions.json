@@ -1,0 +1,122 @@
+{
+ "4": {
+  "binding": "[\"00-1102|ㅁ과 ㄴ이 공유하는 조음 방법은?|비음|유음|두 소리 모두 공기가 코로 나가요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067879&sbjtId=S20250000010&sbjtapplyId=\",1102.17,\"자음 분류표의 예사소리·된소리·거센소리와 비음·유음\",[\"일치\",\"복수\"]]",
+  "reason": "두 자음 모두 코로 기류를 통과시켜요. ㄹ에 해당하는 유음은 제외해요."
+ },
+ "9": {
+  "binding": "[\"00-2885|‘물놀이’에서 앞의 ㄹ이 뒤의 ㄴ을 바꾸는 방향은?|순행|역행|앞의 소리가 뒤에 영향을 주어 [물로리]가 돼요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067879&sbjtId=S20250000010&sbjtapplyId=\",2885.2,\"물놀이와 신라에서 순행·역행 유음화로 ㄴ과 ㄹ이 ㄹㄹ로 실현\",[\"일치\",\"반대\"]]",
+  "reason": "물+놀이에서 ‘물’의 받침은 그대로 있고 뒤 음절의 초성이 바뀌어요. 앞에서 뒤로 작용하는 변화예요."
+ },
+ "11": {
+  "binding": "[\"01-302|음절 끝에서 실제로 발음될 수 있는 자음은 몇 개일까요?|7개|19개|ㄱ·ㄴ·ㄷ·ㄹ·ㅁ·ㅂ·ㅇ만 받침 소리로 실현돼요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067880&sbjtId=S20250000010&sbjtapplyId=\",302.28,\"끝소리 일곱 개와 ㄷ 계열의 대표음\",[\"없음\",\"일치\"]]",
+  "reason": "표준 발음법 제8항에 따른 받침 소리는 ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ이에요. 철자 수와 달라요."
+ },
+ "15": {
+  "binding": "[\"01-1580|‘곧이’에서 ㄷ이 바뀐 소리는?|ㅈ|ㅊ|형식 형태소 ‘이’ 앞에서 ㄷ이 구개음 ㅈ으로 바뀌어요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067880&sbjtId=S20250000010&sbjtapplyId=\",1580.2,\"구개음화로 ㄷ과 ㅌ이 형식 형태소 이 앞에서 각각 ㅈ과 ㅊ으로 교체\",[\"일치\",\"반대\"]]",
+  "reason": "표준 발음법 제17항의 ㄷ → ㅈ에 해당해요. ㅌ → ㅊ과 구별해요."
+ },
+ "17": {
+  "binding": "[\"01-2085|‘솜이불’이 [솜니불]이 될 때 새로 생긴 음운은?|ㄴ|ㄹ|합성어 내부에서 ‘이불’ 앞에 ㄴ이 첨가돼요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030067880&sbjtId=S20250000010&sbjtapplyId=\",2085.15,\"복합어에서 자음 뒤에 오는 이·야·여·요·유 앞의 ㄴ 첨가\",[\"반대\",\"반대\"]]",
+  "reason": "솜과 이불 사이에 들어간 소리를 [솜니불]과 대조하면 ‘니’의 초성 ㄴ이에요."
+ },
+ "21": {
+  "binding": "[\"02-296|일기 예보의 ‘끝이’에서 받침 ㅌ은 어떻게 실현될까요?|ㅊ|ㄷ|조사 ‘이’ 앞에서 구개음화되어 [끄치]예요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030068077&sbjtId=S20250000010&sbjtapplyId=\",296.22,\"일기 예보 발음 활동에서 끝이와 한여름의 음운 변화\",[\"반대\",\"반대\"]]",
+  "reason": "표준 발음법 제17항에 따라 ‘끝’의 ㅌ이 조사 이 앞에서 ㅊ으로 실현돼요."
+ },
+ "22": {
+  "binding": "[\"02-296|‘한여름’이 [한녀름]이 되는 데 필요한 과정은?|ㄴ 첨가|ㅎ 탈락|한과 여름 사이에 ㄴ이 더해져요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030068077&sbjtId=S20250000010&sbjtapplyId=\",296.22,\"일기 예보 발음 활동에서 끝이와 한여름의 음운 변화\",[\"반대\",\"없음\"]]",
+  "reason": "‘한’의 ㅎ은 남아 있고 ‘여’가 ‘녀’로 변했어요. 표준 발음법 제29항을 적용해요."
+ },
+ "23": {
+  "binding": "[\"02-692|‘아쉽네’에서 ㅂ이 비음화로 바뀌는 소리는?|ㅁ|ㅇ|입술소리인 ㅂ이 비음 ㅁ으로 바뀌어요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030068077&sbjtId=S20250000010&sbjtapplyId=\",692.2,\"대화 속 아쉽네와 비음화 등 교체 현상 구별\",[\"일치\",\"반대\"]]",
+  "reason": "표준 발음법 제18항에 따라 ㅂ은 ㄴ 앞에서 같은 양순 비음으로 변해요. ㅇ은 연구개음이에요."
+ },
+ "30": {
+  "binding": "[\"02-2934|‘딸’에 ‘-님’이 붙을 때 ㄹ 탈락을 반영한 표기는?|따님|딸님|딸의 끝소리 ㄹ이 ㄴ 앞에서 탈락해요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030068077&sbjtId=S20250000010&sbjtapplyId=\",2934.21,\"딸과 님의 결합 등 ㄹ 탈락 사례\",[\"일치\",\"반대\"]]",
+  "reason": "강의의 ㄹ 탈락 예시는 ‘딸+님 → 따님’이에요. 탈락을 표기에도 반영해요."
+ },
+ "31": {
+  "binding": "[\"10-247|명사인 단어가 문장 안에서 수행하는 ‘주어’는 어떤 분류일까요?|문장 성분|품사|품사는 단어의 종류이고 주어는 문장 속 역할이에요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044292&sbjtId=S20230000704&sbjtapplyId=\",247.45,\"품사와 문장 안에서의 기능 구별\",[\"일치\",\"복수\"]]",
+  "reason": "주어는 술어의 주체를 가리키는 문장 성분이에요. 명사라는 품사와 구별해요."
+ },
+ "37": {
+  "binding": "[\"10-1289|Whether the players agree ___ unclear. 주절과 종속절 동사의 수는 각각?|단수·복수|복수·단수|주절에서는 whether절을 단수로 보고 절 안에서는 players가 복수예요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044292&sbjtId=S20230000704&sbjtapplyId=\",1289.18,\"that과 whether로 이끄는 명사절 주어는 단수 취급\",[\"복수\",\"반대\"]]",
+  "reason": "주절은 Whether절 한 개를 받아 is, 절 안은 players를 받아 agree예요."
+ },
+ "41": {
+  "binding": "[\"11-572|단순·진행·완료·완료진행을 과거·현재·미래와 조합하면 기본 시제 형태는 몇 개일까요?|12개|7개|세 시간대와 네 형태를 곱하면 12예요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044293&sbjtId=S20230000704&sbjtapplyId=\",572.19,\"세 시간대와 네 형태를 조합한 시제표, 진행은 be와 현재분사\",[\"일치\",\"복수\"]]",
+  "reason": "세 시간대마다 네 형태가 있어요. 경우의 수는 합 7이 아니라 곱 12예요."
+ },
+ "43": {
+  "binding": "[\"11-927|They have been studying for two hours. 시제와 상의 조합은?|현재완료진행|현재진행|have been 뒤에 studying이 이어져 과거부터의 진행을 나타내요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044293&sbjtId=S20230000704&sbjtapplyId=\",927.2,\"완료는 have와 과거분사, 완료진행은 have been과 현재분사\",[\"일치\",\"복수\"]]",
+  "reason": "현재진행이라면 are studying이에요. have been studying에는 완료가 포함돼요."
+ },
+ "49": {
+  "binding": "[\"11-1691|I wonder when she will arrive.에서 will을 쓸 수 있는 이유는?|when절이 wonder의 목적어인 명사절이라서|시간 부사절이라서|도착 시각을 묻는 간접의문문이에요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044293&sbjtId=S20230000704&sbjtapplyId=\",1691.18,\"시간·조건 부사절은 미래에도 현재형, 명사절은 미래형 가능\",[\"반대\",\"반대\"]]",
+  "reason": "I wonder의 내용이 무엇인지 답하는 절이에요. 주절 사건의 시점을 나타내지 않아요."
+ },
+ "60": {
+  "binding": "[\"12-2414|The doors were lock at noon. 수동태의 오류를 바로잡는 방법은?|lock을 locked로 바꾼다|were를 was로 바꾼다|복수 주어와 were는 일치하므로 과거분사 형태만 고쳐요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044294&sbjtId=S20230000704&sbjtapplyId=\",2414.23,\"어법 문제에서 수 일치와 태 오류의 구별\",[\"반대\",\"일치\"]]",
+  "reason": "The doors에 복수 were가 이미 맞아요. 수동을 완성할 과거분사만 필요해요."
+ },
+ "62": {
+  "binding": "[\"20-274|(A+B)+C를 A+(B+C)로 바꿀 때 달라지는 것은?|계산을 묶는 순서|각 항의 부호|덧셈의 결합법칙은 항의 부호를 보존해요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030064536&sbjtId=S20240000994&sbjtapplyId=\",274.18,\"다항식 덧셈에서 항의 순서와 괄호 위치 변화\",[\"복수\",\"일치\"]]",
+  "reason": "양쪽 모두 A,B,C 순서와 부호가 같고 먼저 계산할 두 항만 달라져요."
+ },
+ "69": {
+  "binding": "[\"20-2713|x−y=2이고 x³−y³=12일 때 xy는?|2/3|3/2|12=2³+3xy×2이므로 6xy=4예요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030064536&sbjtId=S20240000994&sbjtapplyId=\",2713.17,\"차가 2이고 세제곱의 차가 12인 두 수의 곱과 제곱합\",[\"반대\",\"반대\"]]",
+  "reason": "x²+xy+y²=6에서 (x−y)²=4를 빼면 3xy=2예요."
+ },
+ "72": {
+  "binding": "[\"21-568|a(x−3)+b(x−2)=1에서 b만 남기려면 x에 무엇을 넣을까요?|3|2|x−3이 0이 되면 a가 있는 항이 사라져요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030064861&sbjtId=S20240000994&sbjtapplyId=\",568.19,\"인수가 0이 되도록 대입하여 항을 소거\",[\"반대\",\"일치\"]]",
+  "reason": "3을 넣으면 a의 계수가 0, b의 계수가 1이에요. 2를 넣으면 반대 항이 사라져요."
+ },
+ "86": {
+  "binding": "[\"22-1028|x²+4x−5를 인수분해한 식은?|(x−1)(x+5)|(x+1)(x−5)|곱이 −5이고 합이 4인 수는 −1과 5예요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030065355&sbjtId=S20240000994&sbjtapplyId=\",1028.38,\"x²+4x를 묶어 제곱의 차로 바꾸는 과정\",[\"반대\",\"일치\"]]",
+  "reason": "후보를 전개하면 일차항 계수가 각각 +4와 −4예요. 문제의 +4와 대조했어요."
+ },
+ "88": {
+  "binding": "[\"22-2298|x³−2x²−5x+6을 x−1로 나눈 몫은?|x²−x−6|x²+x−6|x²−x−6에 x−1을 곱하면 원래 다항식이 돼요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030065355&sbjtId=S20240000994&sbjtapplyId=\",2298.37,\"계수가 1, −2, −5, 6인 삼차식의 인수분해\",[\"복수\",\"일치\"]]",
+  "reason": "x²−x−6에 x−1을 곱하면 x³−2x²−5x+6으로 정확히 복원돼요."
+ },
+ "99": {
+  "binding": "[\"30-2143|직선 위에서 속도가 −1 m/s로 4초간 일정하다면 이동 거리는?|4 m|−4 m|이동 거리는 속력 1 m/s에 시간을 곱해요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044654&sbjtId=S20230000737&sbjtapplyId=\",2143.24,\"음의 일정한 속도와 이동 거리의 구분\",[\"반대\",\"반대\"]]",
+  "reason": "변위는 −4 m이지만 이동 거리는 음수가 될 수 없어요."
+ },
+ "109": {
+  "binding": "[\"31-2714|가속도가 +4 m/s²로 1초, 이어서 −4 m/s²로 1초 작용하면 전체 속도 변화량은?|0 m/s|8 m/s|같은 크기의 양과 음의 넓이가 상쇄돼요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS100030044656&sbjtId=S20230000737&sbjtapplyId=\",2714.4,\"양수와 음수인 가속도 그래프를 속도 그래프로 변환\",[\"일치\",\"복수\"]]",
+  "reason": "양과 음의 면적이 각각 +4와 −4이므로 합은 0이에요. 절댓값의 합을 묻지 않았어요."
+ },
+ "125": {
+  "binding": "[\"40-2026|평균 기온과 이산화 탄소 농도가 함께 오른 그래프만으로 확정할 수 있는 것은?|두 지표의 동반 상승|다른 요인이 전혀 없다는 사실|함께 움직였다는 관찰만으로 유일한 원인을 증명할 수 없어요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000210041&sbjtId=S20180001134&sbjtapplyId=\",2026.28,\"평균 기온과 이산화 탄소 농도 변화 그래프 비교\",[\"복수\",\"일치\"]]",
+  "reason": "관찰된 동반 상승만으로 교란 요인의 부재를 추론할 수 없어요."
+ },
+ "126": {
+  "binding": "[\"40-2026|평균 기온과 이산화 탄소 농도의 그래프를 비교하기 전 확인할 것은?|각 축의 단위와 눈금|곡선의 색이 같은지 여부만|측정 단위가 다르면 같은 높이가 같은 양을 뜻하지 않아요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000210041&sbjtId=S20180001134&sbjtapplyId=\",2026.28,\"평균 기온과 이산화 탄소 농도 변화 그래프 비교\",[\"일치\",\"복수\"]]",
+  "reason": "색상과 관계없이 눈금 간격과 단위가 다르면 같은 높이의 수치가 달라져요."
+ },
+ "140": {
+  "binding": "[\"41-631|산업화에 따른 고용 구조 변화를 직접 보여주는 자료는?|산업별 취업자 비중|연평균 기온|어떤 산업에서 일하는 사람의 비율이 바뀌었는지 보여줘요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000211137&sbjtId=S20180001134&sbjtapplyId=\",631.18,\"산업화 과정에서 산업 구조가 농업 중심에서 변화\",[\"일치\",\"복수\"]]",
+  "reason": "기온에는 종사 산업에 관한 정보가 없어요. 산업별로 일하는 사람의 분포를 비교해야 해요."
+ },
+ "150": {
+  "binding": "[\"42-2656|기업이 신제품을 개발해 새로운 수요를 얻으려는 활동은?|혁신을 통한 경쟁|공급자끼리의 가격 담합|제품을 차별화해 소비자의 선택을 얻으려는 활동이에요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000212699&sbjtId=S20180001134&sbjtapplyId=\",2656.18,\"신제품 개발을 통한 기업 경쟁 사례\",[\"복수\",\"일치\"]]",
+  "reason": "신제품 개발은 제품 차별화의 예이고 다른 회사와 가격을 합의했다는 조건이 없어요."
+ },
+ "159": {
+  "binding": "[\"50-266|왕건이 북진 정책을 추진하면서 평양을 부른 이름은?|서경|동경|평양에 서경이라는 이름을 붙여 북진의 거점으로 삼았어요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000259912&sbjtId=S20190001008&sbjtapplyId=\",266.29,\"불교 행사와 평양의 서경 명명, 북진 정책\",[\"일치\",\"반대\"]]",
+  "reason": "태조 왕건 영상 심화 설명에 평양을 서경으로 바꿨다고 명시돼 있어요."
+ },
+ "162": {
+  "binding": "[\"51-48|고려 왕위 계승 순서에서 혜종과 광종 사이에 즉위한 왕은?|정종|성종|혜종은 2대, 정종은 3대, 광종은 4대 왕이에요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000260044&sbjtId=S20190001008&sbjtapplyId=\",48.28,\"혜종과 정종의 재위 순서\",[\"반대\",\"반대\"]]",
+  "reason": "강의 자막에 2대 혜종, 3대 정종으로 제시됐어요. 4대 광종보다 성종은 나중이에요."
+ },
+ "169": {
+  "binding": "[\"51-180|광종이 시험으로 관리 후보자를 선발하기 위해 시행한 제도는?|과거제|사심관제|시험을 통해 새로운 인재가 관직에 나갈 기회를 얻었어요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000260044&sbjtId=S20190001008&sbjtapplyId=\",180.29,\"시험을 통한 관리 선발 제도의 도입\",[\"반대\",\"반대\"]]",
+  "reason": "광종 180초대의 화면은 과거제 실시를 소개해요. 사심관은 출신지 통제에 쓰인 제도예요."
+ },
+ "175": {
+  "binding": "[\"52-140|공민왕이 원의 내정 간섭을 줄이기 위해 없앤 기구는?|정동행성 이문소|의정부|정동행성 이문소는 원의 간섭에 이용됐어요.\",\"https://www.ebsi.co.kr/ebs/lms/player/retrieveLmsPlayerHtml5.ebs?lecGbn=V500&lessonId=LS000000264397&sbjtId=S20190001008&sbjtapplyId=\",140.28,\"정동행성 이문소 폐지\",[\"반대\",\"일치\"]]",
+  "reason": "공민왕 140초대의 자막에 정동행성 이문소 폐지가 나와요. 지문에 제시한 다른 기관은 조선의 의정부예요."
+ }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.hstudy.lessonprobe</string>
+<key>CFBundleExecutable</key><string>HStudyProbe</string>
+<key>CFBundleName</key><string>HStudyProbe</string>
+<key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>UIDeviceFamily</key><array><integer>2</integer></array>
+<key>UIRequiresFullScreen</key><true/><key>UILaunchScreen</key><dict/>
+<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationLandscapeRight</string><string>UIInterfaceOrientationLandscapeLeft</string></array>
+<key>UIInterfaceOrientation</key><string>UIInterfaceOrientationLandscapeRight</string>
+<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict><key>UIStatusBarHidden</key><true/></dict></plist>
